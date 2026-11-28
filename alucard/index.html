@@ -3,7 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");
+(function () {
+  var E = window.__errs = [];
+  addEventListener("error", function (e) { try { E.push({m: String(e.message || "error"), l: e.lineno || 0}); } catch (x) {} });
+  function ve(el) { return !!(el && el.getClientRects().length); }
+  function lleno(id) { var el = document.getElementById(id); return ve(el) && el.children.length > 0; }
+  function revisa() {
+    if (window.__revisado) return; window.__revisado = true;
+    var ok = lleno("fgrid") || lleno("grid") || ve(document.getElementById("empty"));
+    var diag = /[?&]diag=1/.test(location.search);
+    if (ok && !diag) return;
+    var oc = [], ids = ["cats", "count", "fgrid", "grid"];
+    for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && !el.hidden && el.innerHTML && !ve(el)) oc.push(ids[i]); }
+    var m = navigator.userAgent.match(/OS (\d+)[_.](\d+)/), so = m ? "iOS " + m[1] + "." + m[2] : ((navigator.userAgent.match(/Android [\d.]+/) || ["otro sistema"])[0]);
+    var w = window.__errs || [], er = w.length ? w[0].m + (w[0].p ? " (" + w[0].p + ")" : (w[0].l ? " (línea " + w[0].l + ")" : "")) : "";
+    var det = so + " · " + (window.innerWidth || 0) + " px · " + (er ? "error: " + er : "sin errores") + (oc.length ? " · ocultos: " + oc.join(", ") : "") + (w.length > 1 ? " · " + w.length + " errores" : "");
+    var a = document.querySelector('a[href*="wa.me/"]'), num = a ? a.getAttribute("href").split("wa.me/")[1].split("?")[0] : "";
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
+    var box = document.createElement("div"); box.id = "aviso"; box.setAttribute("role", ok ? "status" : "alert");
+    box.style.cssText = "margin:14px 0;padding:14px 16px;border:1px solid var(--acc,#e2662f);border-radius:12px;background:var(--card,#fff);color:var(--ink,#172126);font:15px/1.45 Inter,system-ui,sans-serif";
+    var bt = "display:inline-block;margin:10px 8px 0 0;padding:9px 14px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;";
+    box.innerHTML = ok ? "<b>Diagnóstico:</b> el catálogo se ve bien.<small style=\"display:block;margin-top:6px;opacity:.8\">" + esc(det) + "</small>" :
+      "<b style=\"display:block;font-size:16px;margin-bottom:4px\">No pudimos mostrar el catálogo en este teléfono.</b>Recarga la página. Si sigue igual, escríbenos por WhatsApp y te mandamos la lista con precios." +
+      (oc.length ? "<span style=\"display:block;margin-top:6px\">Tu navegador está ocultando partes de la página: en Safari toca «aA» y revisa si hay elementos ocultos o bloqueadores de contenido activos.</span>" : "") +
+      "<br><button type=\"button\" style=\"" + bt + "border:1px solid var(--line,#ccd3d7);background:transparent;color:inherit\" onclick=\"location.reload()\">Recargar</button>" +
+      (num ? "<a style=\"" + bt + "background:#1f9d55;color:#fff;border:0\" href=\"https://wa.me/" + esc(num) + "?text=" + encodeURIComponent("Hola ALUCARD, el catálogo no se ve en mi teléfono. ¿Me mandan la lista con precios?") + "\">Pedir la lista por WhatsApp</a>" : "") +
+      "<small style=\"display:block;margin-top:10px;opacity:.75\">Detalle para soporte: " + esc(det) + "</small>";
+    var c = document.getElementById("count"), bar = c && c.parentNode, sec = document.getElementById("catalogo");
+    if (bar && bar.parentNode) bar.parentNode.insertBefore(box, bar.nextSibling); else if (sec) sec.insertBefore(box, sec.firstChild); else document.body.insertBefore(box, document.body.firstChild);
+    try { if (!ok && window.umami && typeof window.umami.track === "function") window.umami.track("alucard-falla-catalogo", {detalle: det.slice(0, 200)}); } catch (x) {}
+  }
+  addEventListener("load", function () { setTimeout(revisa, 1200); });
+})();
+</script>
 <title>ALUCARD · Aluminio, herrajes y herramienta con precio · Tuxpan, Nayarit</title>
 <meta name="description" content="Catálogo de ALUCARD «La Escondida» en Tuxpan, Nayarit: perfiles de aluminio, herrajes y herramienta con precio y existencias. Remate a precio de proveedor, lotes para taller y cotización a la medida para casa y obra. Pedido por WhatsApp.">
 <meta name="theme-color" content="#172126">
@@ -684,6 +717,7 @@ const unitTxt = u => ({"Tramo":"tramo","Pieza":"pieza","Metro":"metro","Kg":"kg"
 const unitQ = (u, q) => { const s = unitTxt(u); return q === 1 || s === "kg" || s === "m²" ? s : ({"tramo":"tramos","pieza":"piezas","metro":"metros","par":"pares","rollo":"rollos"}[s] || s); };
 const step = u => (u === "Tramo" || u === "Metro" || u === "Kg") ? 0.5 : 1;
 const track = (n, d) => { try { if (window.umami && typeof window.umami.track === "function") window.umami.track(n, d); } catch (e) {} };
+const fallo = (paso, e) => { const m = String((e && e.message) || e).slice(0, 160); try { (window.__errs = window.__errs || []).push({m, p: paso}); } catch (x) {} track("alucard-error", {paso, m}); };
 const BASE = location.pathname + location.search;
 try { history.scrollRestoration = "manual"; } catch (e) {}
 const SW = {"blanco":"#f3f3f0","blanca":"#f3f3f0","blancas":"#f3f3f0","natural":"#c3c9ce","negro":"#24292d","negra":"#24292d","negras":"#24292d","negro textura":"#41474c","champagne":"#cdb68c","madera":"#8a5634","dorada":"#c9a227","verde":"#2e7d4f","azul":"#2f5fa8","humo":"#6b6f73","naranja":"#e8731a","gris":"#8d9499","chocolate":"#4a2c1a","transparente":"#e6eef2","galvanizado":"#aeb4b8","negro/azul":"#24292d"};
@@ -904,7 +938,7 @@ function hideTop() { const L = stack.pop(); if (!L) return; show(L.k, false); if
 function closeL() { if (!stack.length) return; try { history.back(); } catch (e) { hideTop(); } }
 function top_() { return stack.length ? stack[stack.length - 1].k : ""; }
 const setHash = h => { try { history.replaceState({d: stack.length}, "", "#" + h); } catch (e) {} };
-window.addEventListener("popstate", e => { const d = (e.state && e.state.d) || 0; while (stack.length > d) hideTop(); });
+try { window.addEventListener("popstate", e => { const d = (e.state && e.state.d) || 0; while (stack.length > d) hideTop(); }); } catch (e) { fallo("window popstate", e); }
 
 /* ---------- caja de compra (la comparten la hoja rápida y la ficha) ---------- */
 const B = {t: null, sel: null, qty: 1, mts: "", ctx: "sheet"};
@@ -998,7 +1032,7 @@ function openFam(f, t, v, swap) {
   if (top_() === "page") setHash(hash); else if (swap && stack.length) swapL("page", hash); else openL("page", hash);
   page.scrollTop = 0; track("alucard-ver-familia", {familia: f.id});
 }
-page.addEventListener("click", e => {
+try { page.addEventListener("click", e => {
   if (e.target.closest("[data-close],[data-open-order]")) return;
   if (e.target.closest("[data-share-fam]")) { share(B.t, B.sel); return; }
   const fi = e.target.closest("[data-fam-ir]"); if (fi) { const f2 = F.find(x => x.id === fi.dataset.famIr); if (f2) openFam(f2); return; }
@@ -1011,8 +1045,8 @@ page.addEventListener("click", e => {
   const s = e.target.closest("[data-sel]"); if (s) { pick(T[+s.dataset.sel]); drawGal(); drawAll(); setHash(`f-${FAM.id}-${B.sel[1]}`); page.scrollTo({top: 0, behavior: "smooth"}); track("alucard-ver-producto", {clave: B.sel[1]}); return; }
   const st = e.target.closest("[data-st]"); if (st) { const cod = Number(st.dataset.c), {t} = V[cod], it = inCart(cod), d = Number(st.dataset.st) * step(t.u); if (d > 0) addItem(cod, d); else setQty(cod, (it ? it.q : 0) + d); drawTable(); const b = page.querySelector(`[data-st="${st.dataset.st}"][data-c="${cod}"]`) || page.querySelector(`[data-st="1"][data-c="${cod}"]`); if (b) b.focus({preventScroll: true}); return; }
   buyClick(e);
-});
-page.addEventListener("input", buyInput);
+}); } catch (e) { fallo("page click", e); }
+try { page.addEventListener("input", buyInput); } catch (e) { fallo("page input", e); }
 
 /* ---------- zoom ---------- */
 const Z = {list: [], i: 0, s: 1, x: 0, y: 0}, stage = $("#zStage"), zin = $("#zIn");
@@ -1026,7 +1060,7 @@ function zShow() {
 function zAt(px, py, s1) { s1 = Math.max(1, Math.min(5, s1)); const r = stage.getBoundingClientRect(), p = {x: px - r.left - r.width / 2, y: py - r.top - r.height / 2}; Z.x = p.x - (p.x - Z.x) * (s1 / Z.s); Z.y = p.y - (p.y - Z.y) * (s1 / Z.s); Z.s = s1; if (s1 === 1) { Z.x = 0; Z.y = 0; } zApply(); }
 const zGo = d => { Z.i = (Z.i + d + Z.list.length) % Z.list.length; zShow(); };
 function openZoom(list, i) { Z.list = list; Z.i = i || 0; zShow(); openL("zoom"); track("alucard-zoom"); }
-{
+try { {
   const pts = new Map(); let st = null, moved = false, lastTap = 0;
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   stage.addEventListener("pointerdown", e => {
@@ -1055,7 +1089,7 @@ function openZoom(list, i) { Z.list = list; Z.i = i || 0; zShow(); openL("zoom")
     const c = e.target.closest("[data-zc]"), n = e.target.closest("[data-zn]"), r = stage.getBoundingClientRect();
     if (c) zAt(r.left + r.width / 2, r.top + r.height / 2, Z.s * (Number(c.dataset.zc) > 0 ? 1.6 : 1 / 1.6)); else if (n) zGo(Number(n.dataset.zn));
   });
-}
+} } catch (e) { fallo("zoom", e); }
 
 /* ---------- pedido ---------- */
 function msg() {
@@ -1083,12 +1117,12 @@ function orderSheet() {
 function sheetOpen(hash) { if (top_() === "sheet") setHash(hash); else if (top_() === "menu") swapL("sheet", hash); else openL("sheet", hash); panel.scrollTop = 0; }
 const SIN_LOTE = new Set([399]);   // clave con precio por confirmar: se vende por pieza, no entra a los lotes
 const lq = x => Math.floor(x.v[3] / step(x.t.u) + 1e-9) * step(x.t.u);
-const LOTES = [["Línea 3\"", "Madera"], ["Línea 3\"", "Champagne"], ["Puerta batiente 1 3/4\"", "Madera"], ["Línea 3\"", "Blanco"]].map(([s, c], i) => {
+const LOTES = (() => { try { return [["Línea 3\"", "Madera"], ["Línea 3\"", "Champagne"], ["Puerta batiente 1 3/4\"", "Madera"], ["Línea 3\"", "Blanco"]].map(([s, c], i) => {
   const items = [];
   T.forEach(t => { if (t.f.c === "Perfiles" && t.s === s) t.v.forEach(v => { const x = {t, v}; if (v[6] === c && v[5] && v[2] && lq(x) > 0 && !SIN_LOTE.has(v[1])) items.push(x); }); });
   items.sort((a, b) => b.v[3] - a.v[3] || a.t.id - b.t.id);
   return {i, s, c, items, q: r2(items.reduce((n, x) => n + lq(x), 0)), total: r2(items.reduce((n, x) => n + x.v[2] * lq(x), 0))};
-}).filter(l => l.items.length).sort((a, b) => b.total - a.total);
+}).filter(l => l.items.length).sort((a, b) => b.total - a.total); } catch (e) { fallo("lotes", e); return []; } })();
 let lotSee = -1;
 function lotsSheet() {
   B.ctx = "lots";
@@ -1136,7 +1170,7 @@ function openQuote(k) {
 function openWay(k) { track("alucard-entrada", {tipo: k}); if (k === "taller") openLots(); else if (QF[k]) openQuote(k); }
 
 /* ---------- eventos generales ---------- */
-document.addEventListener("click", e => {
+try { document.addEventListener("click", e => {
   const t = e.target;
   if (!document.documentElement.contains(t)) return;   // otra capa ya atendió el toque y redibujó
   if (t.closest("[data-open-order]")) { $("#toast").classList.remove("show"); if (top_() === "menu" || top_() === "zoom") return; orderSheet(); return; }
@@ -1157,8 +1191,8 @@ document.addEventListener("click", e => {
   else if (f) { fin = fin === f.dataset.fin ? "" : f.dataset.fin; chips(); render(true); }
   else if (vw) { view = vw.dataset.view; if (view === "fam" && (q || rem)) { q = ""; $("#q").value = ""; $("#qx").style.display = "none"; if (rem) { rem = false; sortBy = "disp"; $("#sort").value = sortBy; } chips(); } render(true); }
   else if (a) { const p = T[+a.dataset.add], v = vis(p); if (v.length === 1) addItem(v[0][1], 1); else openType(p); }
-});
-document.addEventListener("keydown", e => {
+}); } catch (e) { fallo("document click", e); }
+try { document.addEventListener("keydown", e => {
   if (e.key === "Escape" && stack.length) { closeL(); return; }
   if (top_() === "zoom" && (e.key === "ArrowLeft" || e.key === "ArrowRight") && Z.list.length > 1) { zGo(e.key === "ArrowLeft" ? -1 : 1); return; }
   if (e.key !== "Tab" || !stack.length) return;
@@ -1167,16 +1201,16 @@ document.addEventListener("keydown", e => {
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   else if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
-});
-$("#more").addEventListener("click", () => render(false));
-$("#sort").addEventListener("change", e => { sortBy = e.target.value; render(true); });
+}); } catch (e) { fallo("document keydown", e); }
+try { $("#more").addEventListener("click", () => render(false)); } catch (e) { fallo("more click", e); }
+try { $("#sort").addEventListener("change", e => { sortBy = e.target.value; render(true); }); } catch (e) { fallo("sort change", e); }
 let tq, tz;
-$("#q").addEventListener("input", e => { q = e.target.value; $("#qx").style.display = q ? "block" : "none"; clearTimeout(tq); clearTimeout(tz); tq = setTimeout(() => { if (q && (cat !== "Todo" || sub || fin)) { cat = "Todo"; sub = ""; fin = ""; chips(); } render(true); tz = setTimeout(() => { if (q.trim().length >= 3 && !res.length) track("alucard-sin-resultados", {q: q.trim().slice(0, 40)}); }, 900); }, 140); });
-$("#q").addEventListener("keydown", e => { if (e.key === "Enter") { e.target.blur(); if (q.trim()) track("alucard-buscar", {q: q.trim().slice(0, 40)}); } });
-$("#qx").addEventListener("click", () => { q = ""; $("#q").value = ""; $("#qx").style.display = "none"; render(true); $("#q").focus(); });
-$("#totop").addEventListener("click", () => window.scrollTo(0, 0));
+try { $("#q").addEventListener("input", e => { q = e.target.value; $("#qx").style.display = q ? "block" : "none"; clearTimeout(tq); clearTimeout(tz); tq = setTimeout(() => { if (q && (cat !== "Todo" || sub || fin)) { cat = "Todo"; sub = ""; fin = ""; chips(); } render(true); tz = setTimeout(() => { if (q.trim().length >= 3 && !res.length) track("alucard-sin-resultados", {q: q.trim().slice(0, 40)}); }, 900); }, 140); }); } catch (e) { fallo("q input", e); }
+try { $("#q").addEventListener("keydown", e => { if (e.key === "Enter") { e.target.blur(); if (q.trim()) track("alucard-buscar", {q: q.trim().slice(0, 40)}); } }); } catch (e) { fallo("q keydown", e); }
+try { $("#qx").addEventListener("click", () => { q = ""; $("#q").value = ""; $("#qx").style.display = "none"; render(true); $("#q").focus(); }); } catch (e) { fallo("qx click", e); }
+try { $("#totop").addEventListener("click", () => window.scrollTo(0, 0)); } catch (e) { fallo("totop click", e); }
 let ticking = false;
-window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { $("#totop").classList.toggle("show", window.scrollY > 1400); ticking = false; }); }, {passive: true});
+try { window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { $("#totop").classList.toggle("show", window.scrollY > 1400); ticking = false; }); }, {passive: true}); } catch (e) { fallo("window scroll", e); }
 function fromHash(h) {
   let m; const wh = {"#cotizar": "casa", "#lotes": "taller", "#obra": "obra"}[h];
   if (wh) { try { history.replaceState({d: 0}, "", BASE); } catch (e) {} openWay(wh); return true; }
@@ -1185,9 +1219,9 @@ function fromHash(h) {
   if ((m = h.match(/^#f-(.+?)(?:-(\d+))?$/))) { const f = F.find(x => x.id === m[1]); if (!f) return false; const hit = m[2] && V[+m[2]] && V[+m[2]].t.f === f ? V[+m[2]] : null; try { history.replaceState({d: 0}, "", BASE); } catch (e) {} openFam(f, hit ? hit.t : null, hit ? hit.v : null); return true; }
   return false;
 }
-window.addEventListener("hashchange", () => { if (!stack.length) fromHash(location.hash); });
+try { window.addEventListener("hashchange", () => { if (!stack.length) fromHash(location.hash); }); } catch (e) { fallo("window hashchange", e); }
 try { history.replaceState({d: 0}, "", location.href); } catch (e) {}
-chips(); menuCats(); render(true); totals(); fromHash(location.hash);
+[["filtros", chips], ["menú", menuCats], ["catálogo", () => render(true)], ["pedido", totals], ["enlace", () => fromHash(location.hash)]].forEach(([p, f]) => { try { f(); } catch (e) { fallo(p, e); } });
 }
 </script>
 </body>
