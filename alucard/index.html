@@ -398,6 +398,9 @@ textarea{width:100%;min-height:72px;border:1.5px solid var(--line);border-radius
 .ilu{position:absolute;right:5px;bottom:5px;background:rgba(16,23,26,.62);color:#fff;font:600 9.5px/1 Inter,sans-serif;letter-spacing:.02em;padding:3px 5px;border-radius:5px;pointer-events:none}
 .cred{margin:7px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .cred a.pf{color:var(--wa);font-weight:600;text-decoration:underline}
+/* imágenes: llenan su marco sin desbordar; la hoja rápida da más alto si hay imagen */
+.card .pic img,.art img{position:absolute;inset:0}
+.art:has(img){height:clamp(150px,40vw,230px)}
 /* zoom */
 .zoom{position:fixed;inset:0;z-index:45;background:#0b0f11;display:none;flex-direction:column;color:#fff}
 .zoom.show{display:flex}
