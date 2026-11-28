@@ -335,6 +335,10 @@ textarea{width:100%;min-height:72px;border:1.5px solid var(--line);border-radius
 .th[aria-current=true]{border-color:var(--acc)}
 .th img{width:100%;height:100%;object-fit:cover}
 .crumb{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.crumb button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:2px;padding:8px 2px;margin:-8px 0}
+.crumb button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.pg-more{margin-top:30px}
+.pg-more h2{font:700 20px/1.1 "Barlow Semi Condensed",sans-serif;margin:0 0 10px}
 .pg-info h1{font:700 28px/1.08 "Barlow Semi Condensed",sans-serif;margin:0 0 2px}
 .pg-desc{margin:18px 0 0;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:14.5px;color:var(--muted)}
 .pg-desc b{color:var(--ink)}
@@ -633,6 +637,7 @@ textarea{width:100%;min-height:72px;border:1.5px solid var(--line);border-radius
       <div class="pg-info" id="pgInfo"></div>
     </div>
     <section class="pg-all" id="pgAll" aria-label="Tipos y existencias"></section>
+    <nav class="pg-more" id="pgMore" aria-label="Otras familias"></nav>
   </div>
 </div>
 
@@ -693,6 +698,8 @@ F.forEach(f => f.t.forEach(t => {
   t.v.forEach(v => { V[v[1]] = {t, v}; });
   t.key = norm(t.n + " " + f.n + " " + f.c + " " + (t.s || "") + " " + (t.fab || "") + " " + t.v.map(v => v[0] + " " + v[1]).join(" "));
   t.words = new Set(t.key.replace(/["”(),·]/g, " ").split(/\s+/)); t.nn = norm(t.n);
+  t.nameW = new Set(norm(t.n + " " + (t.sn || "")).replace(/["”(),·]/g, " ").split(/\s+/));
+  t.words2 = new Set(norm(t.n + " " + f.n + " " + (t.s || "") + " " + t.v.map(v => v[0]).join(" ")).replace(/["”(),·]/g, " ").split(/\s+/));
   t.disp = t.v.some(v => v[3] > 0); t.rem = t.v.some(v => v[5]);
   const ps = t.v.map(v => v[2]).filter(Boolean); t.min = ps.length ? Math.min(...ps) : null; t.max = ps.length ? Math.max(...ps) : null;
   t.desc = Math.max(0, ...t.v.map(v => v[4] ? 1 - v[2] / v[4] : 0));
@@ -774,12 +781,29 @@ function slides(t, v) {
 }
 
 /* ---------- filtros y vistas ---------- */
+/* ---------- búsqueda: palabras de cliente → nombres de la tienda ---------- */
+const SINON = {rueda: ["carretilla"], rodaja: ["carretilla"], rodamiento: ["carretilla"], polea: ["carretilla"], roldana: ["carretilla"],
+  tornillo: ["chilillo", "pija"], cerradura: ["chapa"], chapa: ["cerradura"], cristal: ["vidrio"], vidrios: ["vidrio"],
+  empaque: ["vinil"], hule: ["vinil"], goma: ["vinil"], caucho: ["vinil"], vinilo: ["vinil"], malla: ["tela mosquitero"], mosquitera: ["mosquitero"],
+  burlete: ["felpa", "sella polvo"], cepillo: ["felpa"], guardapolvo: ["sella polvo"], barredor: ["sella polvo"],
+  jalador: ["jaladera"], tirador: ["jaladera"], asa: ["jaladera"], pistola: ["calafateadora", "remachadora"],
+  silicona: ["silicon"], silicon: ["sellador"], corredera: ["riel"], carril: ["riel"], flexo: ["flexometro"], metro: ["flexometro"],
+  chupon: ["ventosa"], sopapa: ["ventosa"], navaja: ["cuter", "cuchilla"], cutter: ["cuter"], exacto: ["cuter"],
+  lamina: ["plastico", "policarbonato"], acrilico: ["plastico"], techo: ["policarbonato"], domo: ["policarbonato"], ancla: ["taquete"],
+  visagra: ["bisagra"], mecha: ["broca"], piston: ["cierrapuertas"], hidraulico: ["cierrapuertas"], manivela: ["operador"],
+  cerrojo: ["pasador", "resbalon"], pestillo: ["pasador", "resbalon"], pop: ["remache"], formica: ["formaica"], aluminio: ["perfiles"]};
+const qws = s => norm(s).replace(/["”]/g, " ").split(/\s+/).filter(Boolean);
+const alts = w => { const o = new Set([w]); if (w.length > 4 && w.endsWith("es")) o.add(w.slice(0, -2)); if (w.length > 3 && w.endsWith("s")) o.add(w.slice(0, -1));
+  [...o].forEach(a => (SINON[a] || []).forEach(b => o.add(b))); return [...o]; };
+let QC = {q: null, a: []};
+const qAlts = () => { if (QC.q !== q) QC = {q, a: qws(q).map(alts)}; return QC.a; };
+const hitW = (t, a) => a.length <= 2 ? (t.words.has(a) || (/\d/.test(a) && [...t.words2].some(x => x.startsWith(a)))) : t.key.includes(a);
 function match(t) {
   if (cat !== "Todo" && t.f.c !== cat) return false;
   if (sub && t.s !== sub) return false;
   if (fin && !(t.f.c === "Perfiles" && t.v.some(v => v[6] === fin))) return false;
   if (rem && !t.rem) return false;
-  if (q) { const ws = norm(q).replace(/["”]/g, " ").split(/\s+/).filter(Boolean); if (!ws.every(w => w.length <= 2 ? t.words.has(w) || [...t.words].some(x => x.startsWith(w) && /\d/.test(w)) : t.key.includes(w))) return false; }
+  if (q) { if (!qAlts().every(as => as.some(a => hitW(t, a)))) return false; }
   return true;
 }
 function vis(t) { let vs = t.v; if (fin) { const a = vs.filter(v => v[6] === fin); if (a.length) vs = a; } if (rem) { const a = vs.filter(v => v[5]); if (a.length) vs = a; } return vs; }
@@ -791,7 +815,13 @@ function list() {
   else if (sortBy === "az") r.sort((a, b) => a.n.localeCompare(b.n, "es", {numeric: true}));
   else if (sortBy === "desc") r.sort((a, b) => b.desc - a.desc || a.id - b.id);
   else if (sortBy === "vend") r.sort((a, b) => (b.r || 0) - (a.r || 0) || (b.disp - a.disp) || a.id - b.id);
-  else if (q) { const nq = norm(q).trim(), sc = t => (t.nn.startsWith(nq) ? 4 : 0) + (t.nn.includes(nq) ? 2 : 0) + (t.disp ? 1 : 0); r.sort((a, b) => sc(b) - sc(a) || a.id - b.id); }
+  else if (q) { const nq = norm(q).trim(), QA = qAlts();
+    const sc = t => { let s = 0; const w0 = t.nn.split(" ")[0];
+      QA.forEach(as => { if (as.some(a => a === w0 || (a.length > 2 && w0.startsWith(a)))) s += 4;
+        if (as.some(a => a.length <= 2 ? t.nameW.has(a) : t.nn.includes(a))) s += 3;
+        else if (as.some(a => /\d/.test(a) && a.length <= 2 && [...t.nameW].some(x => x.startsWith(a)))) s += 1; });
+      return s * 4 + (t.nn.startsWith(nq) ? 4 : 0) + (t.nn.includes(nq) ? 2 : 0) + (t.disp ? 1 : 0); };
+    r.sort((a, b) => sc(b) - sc(a) || a.id - b.id); }
   else r.sort((a, b) => (b.disp - a.disp) || a.id - b.id);
   return r;
 }
@@ -854,7 +884,7 @@ const EL = {menu, sheet: panel, page, zoom};
 function show(k, on) {
   if (k === "menu") { menu.classList.toggle("open", on); velo.classList.toggle("open", on); burger.setAttribute("aria-expanded", String(on)); }
   else if (k === "sheet") { sheet.classList.toggle("show", on); sheet.setAttribute("aria-hidden", String(!on)); if (!on) { panel.innerHTML = ""; panel.onclick = null; panel.oninput = null; } }
-  else if (k === "page") { page.classList.toggle("show", on); if (!on) { FAM = null; ["#pgGal", "#pgInfo", "#pgAll"].forEach(x => { $(x).innerHTML = ""; }); } }
+  else if (k === "page") { page.classList.toggle("show", on); if (!on) { FAM = null; ["#pgGal", "#pgInfo", "#pgAll", "#pgMore"].forEach(x => { $(x).innerHTML = ""; }); } }
   else if (k === "zoom") zoom.classList.toggle("show", on);
   document.body.style.overflow = stack.length ? "hidden" : "";
 }
@@ -950,7 +980,7 @@ function drawGal() {
 const galIndex = () => { const tr = $("#galT"); return tr ? Math.max(0, Math.min(GAL.length - 1, Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)))) : 0; };
 function drawInfo() {
   const t = B.t;
-  $("#pgInfo").innerHTML = `<p class="crumb">${esc(FAM.c)} › ${esc(FAM.n)}</p><h1>${esc(t.n)}</h1><div class="sub2">Se vende por ${unitTxt(t.u)}${t.s ? ` · ${esc(t.s)}` : ""}${t.fab ? ` · núm. de perfil ${esc(t.fab)}` : ""}</div>${buyBox()}<p class="pg-desc"><b>${esc(FAM.n)}.</b> ${esc(FAM.d)}</p>`;
+  $("#pgInfo").innerHTML = `<p class="crumb"><button type="button" data-cat-go="${esc(FAM.c)}" aria-label="Ver todo ${esc(FAM.c)}">${esc(FAM.c)}</button> › ${esc(FAM.n)}</p><h1>${esc(t.n)}</h1><div class="sub2">Se vende por ${unitTxt(t.u)}${t.s ? ` · ${esc(t.s)}` : ""}${t.fab ? ` · núm. de perfil ${esc(t.fab)}` : ""}</div>${buyBox()}<p class="pg-desc"><b>${esc(FAM.n)}.</b> ${esc(FAM.d)}</p>`;
   upCalc(page);
 }
 function drawTable() {
@@ -959,9 +989,11 @@ function drawTable() {
   $("#pgAll").innerHTML = `<h2>Tipos y existencias de ${esc(FAM.n)}</h2><p>${FAM.t.length === 1 ? "1 tipo" : FAM.t.length + " tipos"} · existencias al 26-nov · toca un nombre para verlo arriba</p><div class="tt">${FAM.t.map(t => `<div class="tt-type${t === B.t ? " sel" : ""}" id="tt-${t.id}"><button class="tt-name" type="button" data-sel="${t.id}"><span>${esc(t.n)}</span><small>${t === B.t ? "Viendo" : "Ver ›"}</small></button>${t.v.map(v => row(t, v)).join("")}</div>`).join("")}</div>`;
 }
 function drawAll() { drawInfo(); drawTable(); }
+function drawMore(f) { const hs = F.filter(x => x.c === f.c && x.id !== f.id);
+  $("#pgMore").innerHTML = hs.length ? `<h2>Más ${esc(f.c.toLowerCase())}</h2><div class="tchips">${hs.map(x => `<button class="tchip" type="button" data-fam-ir="${x.id}">${esc(x.n)}</button>`).join("")}</div>` : ""; }
 function openFam(f, t, v, swap) {
   FAM = f; pick(t || [...f.t].sort((a, b) => (b.disp - a.disp) || ((b.r || 0) - (a.r || 0)) || a.id - b.id)[0], v); B.ctx = "page";
-  $("#pgName").textContent = f.n; drawGal(); drawAll();
+  $("#pgName").textContent = f.n; drawGal(); drawAll(); drawMore(f);
   const hash = `f-${f.id}` + (t ? `-${B.sel[1]}` : "");
   if (top_() === "page") setHash(hash); else if (swap && stack.length) swapL("page", hash); else openL("page", hash);
   page.scrollTop = 0; track("alucard-ver-familia", {familia: f.id});
@@ -969,6 +1001,11 @@ function openFam(f, t, v, swap) {
 page.addEventListener("click", e => {
   if (e.target.closest("[data-close],[data-open-order]")) return;
   if (e.target.closest("[data-share-fam]")) { share(B.t, B.sel); return; }
+  const fi = e.target.closest("[data-fam-ir]"); if (fi) { const f2 = F.find(x => x.id === fi.dataset.famIr); if (f2) openFam(f2); return; }
+  const cg = e.target.closest("[data-cat-go]");
+  if (cg) { const c = cg.dataset.catGo, fid = FAM.id; q = ""; $("#q").value = ""; $("#qx").style.display = "none";
+    if (rem) { rem = false; sortBy = "disp"; $("#sort").value = sortBy; } setCat(c); closeL(); track("alucard-camino-categoria", {cat: c});
+    setTimeout(() => { const el = view === "fam" && document.querySelector(`.fam-pic[data-fam="${fid}"]`); if (el) el.closest(".fam").scrollIntoView({block: "center"}); else goTo("#catalogo"); }, 160); return; }
   const z = e.target.closest("[data-zoom]"); if (z) { const i = Number(z.dataset.zoom); openZoom(GAL, i < 0 ? galIndex() : i); return; }
   const th = e.target.closest("[data-th]"); if (th) { const tr = $("#galT"); tr.scrollTo({left: Number(th.dataset.th) * tr.clientWidth, behavior: "smooth"}); return; }
   const s = e.target.closest("[data-sel]"); if (s) { pick(T[+s.dataset.sel]); drawGal(); drawAll(); setHash(`f-${FAM.id}-${B.sel[1]}`); page.scrollTo({top: 0, behavior: "smooth"}); track("alucard-ver-producto", {clave: B.sel[1]}); return; }
