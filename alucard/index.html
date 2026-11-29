@@ -38,9 +38,9 @@
 })();
 </script>
 <title>ALUCARD · Aluminio, herrajes y herramienta con precio · Tuxpan, Nayarit</title>
-<meta name="description" content="Catálogo de ALUCARD «La Escondida» en Tuxpan, Nayarit: perfiles de aluminio, herrajes y herramienta con precio y existencias. Remate a precio de proveedor, 10% abajo o con descuento, lotes y kits para taller de $10,000 a $20,000 y cotización a la medida para casa y obra. Pedido por WhatsApp.">
+<meta name="description" content="Catálogo de ALUCARD «La Escondida» en Tuxpan, Nayarit: perfiles de aluminio, herrajes y herramienta con precio y existencias. Liquidación y remate, lotes y kits para taller de $10,000 a $20,000 y cotización a la medida para casa y obra. Pedido por WhatsApp.">
 <meta name="theme-color" content="#141d22">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 <link rel="canonical" href="https://keyacuevaca-dot.github.io/certeza-operativa/alucard/">
 <link rel="icon" type="image/svg+xml" href="assets/icono-alucard.svg">
 <link rel="apple-touch-icon" href="assets/icono-alucard-180.png">
@@ -48,7 +48,7 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="ALUCARD">
 <meta property="og:title" content="ALUCARD · Catálogo con precios y existencias">
-<meta property="og:description" content="Aluminio, herrajes y herramienta en Tuxpan, Nayarit. Remate a precio de proveedor o con descuento. Arma tu pedido y mándalo por WhatsApp.">
+<meta property="og:description" content="Aluminio, herrajes y herramienta en Tuxpan, Nayarit. Liquidación y remate. Arma tu pedido y mándalo por WhatsApp.">
 <meta property="og:url" content="https://keyacuevaca-dot.github.io/certeza-operativa/alucard/">
 <meta property="og:image" content="https://keyacuevaca-dot.github.io/certeza-operativa/alucard/assets/compartir.jpg?v=18">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,7 @@
    COLOUR grafito #121212, blanco, naranja de la marca para precio y acción, rojo solo para el remate, verde solo para WhatsApp
    TYPE   Barlow Semi Condensed (letrero de ferretería) + Inter
    LAYOUT celular primero: barra fija, portada de dos renglones, buscador y filtros fijos, familias con sus tipos; ficha de familia con galería, zoom y tabla de existencias; pedido fijo abajo */
-:root{--bg:#ffffff;--soft:#f5f5f5;--card:#ffffff;--ink:#161616;--muted:#616161;--line:#e3e3e3;--dark:#121212;--deep:#0a0a0a;--acc:#c34519;--btn:#c34519;--wa:#157a43;--ok:#1b7f45;--promo:#b3261e;--shadow:0 1px 2px rgba(16,16,16,.05),0 6px 18px rgba(16,16,16,.06);color-scheme:light}
+:root{--bg:#ffffff;--soft:#f5f5f5;--card:#ffffff;--ink:#161616;--muted:#616161;--line:#e3e3e3;--dark:#121212;--deep:#0a0a0a;--acc:#c34519;--btn:#c34519;--wa:#157a43;--ok:#1b7f45;--promo:#b3261e;--shadow:0 1px 2px rgba(16,16,16,.05),0 6px 18px rgba(16,16,16,.06);color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
@@ -1095,6 +1095,78 @@ body:not(.v-home) .fb-contact#contacto{display:block!important}
 /* v23 actualizada · contraste */
 .ct-cols{color:#666}
 .ct-env small{color:#666}
+
+/* ===== v24 · preguntas frecuentes compactas y lupa fija en celular ===== */
+#preguntas .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:start;padding-top:16px;padding-bottom:12px;max-width:820px}
+#preguntas .head{grid-column:1/-1;margin:0 0 6px}
+#preguntas .head h2{font-size:clamp(19px,5vw,22px)}
+#preguntas .head h2::after{width:32px;height:2px;margin-top:6px}
+#preguntas details{margin:0;border-radius:10px}
+#preguntas details[open]{grid-column:1/-1}
+#preguntas summary{padding:11px 30px 11px 12px;font-size:13.5px;line-height:1.3}
+#preguntas summary::after{right:11px;font-size:18px}
+#preguntas details p{padding:0 12px 11px;font-size:13.5px;line-height:1.45}
+@media(max-width:600px){
+  #lupa{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:36;width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;background:#111;border:1px solid #5a5a5a;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  #lupa .ico{width:22px;height:22px}
+  #preguntas .wrap{grid-template-columns:1fr;gap:4px;padding-top:12px;padding-bottom:8px}
+  #preguntas .head{margin-bottom:4px}
+  #preguntas .head h2{font-size:18px}
+  #preguntas summary{padding:8px 30px 8px 12px}
+  body.has-order #lupa{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body .totop{bottom:calc(76px + env(safe-area-inset-bottom))}
+  body.has-order .totop{bottom:calc(144px + env(safe-area-inset-bottom))}
+}
+
+/* ===== v25 · portada con categorías, menú ordenado, preguntas centradas, mayoreo y remate con mínimo ===== */
+html:root{color-scheme:only light}
+#preguntas .head{display:block;text-align:center}
+#preguntas .head h2{display:block!important;text-align:center!important;margin-left:auto;margin-right:auto}
+/* portada: las categorías ocupan el lugar de las 3 entradas */
+.hero-cats{padding:16px 0 26px}
+.hero-cats::before{content:"";display:block;width:min(520px,78%);height:1px;margin:0 auto 18px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.42) 50%,rgba(255,255,255,0))}
+.hero .ctiles{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.hero .ctiles .ctile{grid-column:span 3}
+.hero .ctiles .ctile.dest{grid-column:span 6}
+.hero .ctile:not(.dest){background:rgba(22,22,22,.84);border-color:rgba(255,255,255,.18)}
+.hero .ctile:not(.dest):hover{border-color:#f77b22}
+@media(max-width:600px){.hero .ctiles{gap:10px}.hero .ctiles .ctile{grid-column:span 6;min-height:118px}.hero .ctiles .ctile.dest{min-height:172px}.hero-cats{padding:12px 0 20px}.hero-cats::before{margin-bottom:14px}}
+/* menú: 3 círculos arriba, catálogo y contacto que se abren */
+.m-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.m-ways button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;cursor:pointer;text-align:center;border-radius:14px}
+.m-ways .mc{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#e2551f;background:radial-gradient(circle at 50% 38%,rgba(247,123,34,.22),rgba(247,123,34,.05) 70%);box-shadow:inset 0 0 0 1.5px rgba(226,85,31,.55)}
+.m-ways .mc .ico2{width:34px;height:34px}
+.m-ways b{font:700 17px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.m-ways small{font-size:11.5px;color:var(--muted);line-height:1.2}
+.m-ways button:hover .mc{box-shadow:inset 0 0 0 2px #e2551f}
+.m-ways button:focus-visible{outline:3px solid #f77b22;outline-offset:2px}
+.menu .m-acc summary{font-size:16px}
+.menu .m-links a{font-weight:600}
+.menu .m-cont li a{justify-content:flex-start;gap:10px;font-size:14.5px}
+.menu .m-cont li a .ico{width:18px;height:18px;flex:none;color:#555}
+.menu .m-cont li a span{flex:1}
+/* liquidación: aviso del mínimo */
+.rail-h .ofe-s{display:block;max-width:640px;margin:8px auto 0;text-align:center;font-size:13px;color:#555;line-height:1.4}
+/* mayoreo */
+.may{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 6px;padding:5px 11px;border-radius:12px;background:rgba(255,216,77,.12);border:1px solid rgba(255,216,77,.5);color:#ffe28a;font-size:12.5px;line-height:1.25}
+.may span{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.may b{font:700 15px/1 var(--disp);color:#ffd84d}
+.may small{color:#e9d9a0;font-size:11.5px}
+.pb .may,.ld .may{background:#fff8dc;border-color:#e7c64a;color:#5a4500;margin-top:8px}
+.pb .may b,.ld .may b{color:#111;font-size:18px}
+.pb .may small{color:#6b5a1d}
+.pb .may.on{background:#ffe9a3;border-color:#d4a20f}
+.tag.mm{background:#111!important;color:#ffd84d!important;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.opt .p small,.tt-row .pr small{display:block;font-size:11px;font-weight:600;color:#7a6200}
+.remtxt{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#8f1d12}
+/* carrito: aviso del remate */
+.ct-rem{display:flex;gap:10px;align-items:flex-start;margin:0 20px 10px;padding:11px 14px;border:1px solid #f1c3c3;background:#fff6f6;border-radius:12px}
+.ct-rem svg{width:20px;height:20px;flex:none;color:var(--red);margin-top:1px}
+.ct-rem p{margin:0;font-size:13.5px;line-height:1.4;color:#3b2222}
+.ct-rem p b{color:var(--red)}
+.ct-rem.on{border-color:#b9e4c9;background:#eefaf2}
+.ct-rem.on svg,.ct-rem.on p b{color:#1b7f45}
+.line .promo.pt{color:#7a5a00}
 </style>
 </head>
 <body class="v-home">
@@ -1108,7 +1180,7 @@ body:not(.v-home) .fb-contact#contacto{display:block!important}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="t-perfiles" viewBox="0 0 256 256"><g transform="translate(0,-8)"><polygon fill="currentColor" opacity=".25" stroke="none" points="30,150 30,226 106,226 106,150 88,150 88,208 48,208 48,150"/><polygon fill="currentColor" opacity=".12" stroke="none" points="106,150 222,60 222,136 106,226"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><polygon points="30,150 30,226 106,226 106,150 88,150 88,208 48,208 48,150"/><polyline points="30,150 146,60 164,60 48,150"/><polyline points="88,150 204,60 222,60 106,150"/><polyline points="222,60 222,136 106,226"/></g></g></symbol><symbol id="t-herrajes" viewBox="0 0 256 256"><rect fill="currentColor" opacity=".2" stroke="none" x="36" y="52" width="80" height="152" rx="14"/><rect fill="currentColor" opacity=".2" stroke="none" x="140" y="52" width="80" height="152" rx="14"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="52" width="80" height="152" rx="14"/><rect x="140" y="52" width="80" height="152" rx="14"/><rect x="108" y="36" width="40" height="184" rx="20" fill="#161616"/><line x1="108" y1="98" x2="148" y2="98"/><line x1="108" y1="158" x2="148" y2="158"/></g><g fill="currentColor" stroke="none"><circle cx="72" cy="92" r="11"/><circle cx="72" cy="164" r="11"/><circle cx="184" cy="92" r="11"/><circle cx="184" cy="164" r="11"/></g></symbol><symbol id="t-herramienta" viewBox="0 0 256 256"><path fill="currentColor" opacity=".2" stroke="none" d="M44,64H164a16,16,0,0,1,16,16v28a16,16,0,0,1-16,16H44a12,12,0,0,1-12-12V76A12,12,0,0,1,44,64Z"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M44,64H164a16,16,0,0,1,16,16v28a16,16,0,0,1-16,16H44a12,12,0,0,1-12-12V76A12,12,0,0,1,44,64Z"/><path d="M180,76l24,8v20l-24,8"/><line x1="204" y1="94" x2="238" y2="94"/><path d="M84,124l14,72"/><path d="M128,124l-6,72"/><rect x="72" y="196" width="72" height="28" rx="8"/><line x1="64" y1="84" x2="64" y2="104"/></g></symbol><symbol id="t-lotes" viewBox="0 0 256 256"><g fill="currentColor" opacity=".2" stroke="none"><rect x="28" y="60" width="200" height="40" rx="10"/><rect x="28" y="108" width="200" height="40" rx="10"/><rect x="28" y="156" width="200" height="40" rx="10"/></g><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="60" width="200" height="40" rx="10"/><rect x="28" y="108" width="200" height="40" rx="10"/><rect x="28" y="156" width="200" height="40" rx="10"/></g><g fill="currentColor" stroke="none"><rect x="70" y="48" width="20" height="160" rx="5"/><rect x="166" y="48" width="20" height="160" rx="5"/></g></symbol><symbol id="t-remate" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.64,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.64-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.73,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.27,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.14,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.14,214.31,142.11ZM120,96a24,24,0,1,0-24,24A24,24,0,0,0,120,96ZM88,96a8,8,0,1,1,8,8A8,8,0,0,1,88,96Zm72,40a24,24,0,1,0,24,24A24,24,0,0,0,160,136Zm0,32a8,8,0,1,1,8-8A8,8,0,0,1,160,168Zm13.66-74.34-80,80a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="t-casa" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M216,116.69V216H152V152H104v64H40V116.69l82.34-82.35a8,8,0,0,1,11.32,0Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"/></symbol><symbol id="t-taller" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M232,120v72a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V120Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V80A16,16,0,0,0,224,64ZM96,56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM32,80H224v32H192v-8a8,8,0,0,0-16,0v8H80v-8a8,8,0,0,0-16,0v8H32ZM224,192H32V128H64v8a8,8,0,0,0,16,0v-8h96v8a8,8,0,0,0,16,0v-8h32v64Z"/></symbol><symbol id="t-obra" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M104,51.31V160H40V136A88,88,0,0,1,104,51.31Zm48,0V160h64V136A88,88,0,0,0,152,51.31Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z"/></symbol><symbol id="t-estrella" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M229.06,108.79l-48.7,42,14.88,62.79a8.4,8.4,0,0,1-12.52,9.17L128,189.09,73.28,222.74a8.4,8.4,0,0,1-12.52-9.17l14.88-62.79-48.7-42A8.46,8.46,0,0,1,31.73,94L95.64,88.8l24.62-59.6a8.36,8.36,0,0,1,15.48,0l24.62,59.6L224.27,94A8.46,8.46,0,0,1,229.06,108.79Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.8-4.5 6.5-.8z"/></symbol>
+  <symbol id="t-perfiles" viewBox="0 0 256 256"><g transform="translate(0,-8)"><polygon fill="currentColor" opacity=".25" stroke="none" points="30,150 30,226 106,226 106,150 88,150 88,208 48,208 48,150"/><polygon fill="currentColor" opacity=".12" stroke="none" points="106,150 222,60 222,136 106,226"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><polygon points="30,150 30,226 106,226 106,150 88,150 88,208 48,208 48,150"/><polyline points="30,150 146,60 164,60 48,150"/><polyline points="88,150 204,60 222,60 106,150"/><polyline points="222,60 222,136 106,226"/></g></g></symbol><symbol id="t-herrajes" viewBox="0 0 256 256"><rect fill="currentColor" opacity=".2" stroke="none" x="36" y="52" width="80" height="152" rx="14"/><rect fill="currentColor" opacity=".2" stroke="none" x="140" y="52" width="80" height="152" rx="14"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="52" width="80" height="152" rx="14"/><rect x="140" y="52" width="80" height="152" rx="14"/><rect x="108" y="36" width="40" height="184" rx="20" fill="#161616"/><line x1="108" y1="98" x2="148" y2="98"/><line x1="108" y1="158" x2="148" y2="158"/></g><g fill="currentColor" stroke="none"><circle cx="72" cy="92" r="11"/><circle cx="72" cy="164" r="11"/><circle cx="184" cy="92" r="11"/><circle cx="184" cy="164" r="11"/></g></symbol><symbol id="t-herramienta" viewBox="0 0 256 256"><path fill="currentColor" opacity=".2" stroke="none" d="M44,64H164a16,16,0,0,1,16,16v28a16,16,0,0,1-16,16H44a12,12,0,0,1-12-12V76A12,12,0,0,1,44,64Z"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M44,64H164a16,16,0,0,1,16,16v28a16,16,0,0,1-16,16H44a12,12,0,0,1-12-12V76A12,12,0,0,1,44,64Z"/><path d="M180,76l24,8v20l-24,8"/><line x1="204" y1="94" x2="238" y2="94"/><path d="M84,124l14,72"/><path d="M128,124l-6,72"/><rect x="72" y="196" width="72" height="28" rx="8"/><line x1="64" y1="84" x2="64" y2="104"/></g></symbol><symbol id="t-lotes" viewBox="0 0 256 256"><g fill="currentColor" opacity=".2" stroke="none"><rect x="28" y="60" width="200" height="40" rx="10"/><rect x="28" y="108" width="200" height="40" rx="10"/><rect x="28" y="156" width="200" height="40" rx="10"/></g><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="60" width="200" height="40" rx="10"/><rect x="28" y="108" width="200" height="40" rx="10"/><rect x="28" y="156" width="200" height="40" rx="10"/></g><g fill="currentColor" stroke="none"><rect x="70" y="48" width="20" height="160" rx="5"/><rect x="166" y="48" width="20" height="160" rx="5"/></g></symbol><symbol id="t-remate" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.64,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.64-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.73,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.27,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.14,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.14,214.31,142.11ZM120,96a24,24,0,1,0-24,24A24,24,0,0,0,120,96ZM88,96a8,8,0,1,1,8,8A8,8,0,0,1,88,96Zm72,40a24,24,0,1,0,24,24A24,24,0,0,0,160,136Zm0,32a8,8,0,1,1,8-8A8,8,0,0,1,160,168Zm13.66-74.34-80,80a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="t-materiales" viewBox="0 0 256 256"><path fill="currentColor" opacity=".2" stroke="none" d="M72 56h144v144H72z"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M72 56h144v144H72"/><ellipse cx="72" cy="128" rx="32" ry="72" fill="#161616"/><ellipse cx="72" cy="128" rx="10" ry="22"/><line x1="140" y1="96" x2="188" y2="96"/><line x1="140" y1="128" x2="188" y2="128"/><line x1="140" y1="160" x2="168" y2="160"/></g></symbol><symbol id="t-casa" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M216,116.69V216H152V152H104v64H40V116.69l82.34-82.35a8,8,0,0,1,11.32,0Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"/></symbol><symbol id="t-taller" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M232,120v72a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V120Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V80A16,16,0,0,0,224,64ZM96,56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM32,80H224v32H192v-8a8,8,0,0,0-16,0v8H80v-8a8,8,0,0,0-16,0v8H32ZM224,192H32V128H64v8a8,8,0,0,0,16,0v-8h96v8a8,8,0,0,0,16,0v-8h32v64Z"/></symbol><symbol id="t-obra" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M104,51.31V160H40V136A88,88,0,0,1,104,51.31Zm48,0V160h64V136A88,88,0,0,0,152,51.31Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z"/></symbol><symbol id="t-estrella" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M229.06,108.79l-48.7,42,14.88,62.79a8.4,8.4,0,0,1-12.52,9.17L128,189.09,73.28,222.74a8.4,8.4,0,0,1-12.52-9.17l14.88-62.79-48.7-42A8.46,8.46,0,0,1,31.73,94L95.64,88.8l24.62-59.6a8.36,8.36,0,0,1,15.48,0l24.62,59.6L224.27,94A8.46,8.46,0,0,1,229.06,108.79Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.8-4.5 6.5-.8z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 10.6L12 3.2l9 7.4"/><path d="M5.2 9v11.3h13.6V9"/><path d="M9.8 20.3v-5.8h4.4v5.8"/></symbol>
@@ -1179,24 +1251,20 @@ body:not(.v-home) .fb-contact#contacto{display:block!important}
 <div class="velo" id="velo"></div>
 <nav class="menu" id="menu" aria-label="Menú">
   <div class="menu-head"><svg class="logo-full" viewBox="0 0 373.7 85.2" role="img" aria-label="ALUCARD, aluminios y herrajes"><use href="#logo-completo"/></svg><button class="icon-btn" type="button" data-close aria-label="Cerrar menú"><svg class="ico"><use href="#i-x"/></svg></button></div>
-  <p class="menu-t">¿Qué buscas?</p>
-  <ul>
-    <li><a href="#cotizar" data-way="casa">Puerta o ventana a la medida</a></li>
-    <li><a href="#lotes" data-way="taller">Lotes y kits para taller</a></li>
-    <li><a href="#obra" data-way="obra">Cotización para obra</a></li>
-  </ul>
-  <p class="menu-t">Catálogo</p>
-  <div id="menuCats"></div>
-  <p class="menu-t">La tienda</p>
-  <ul>
-    <li><a href="#ofertas" data-rail="ofertas">Ofertas: abajo del precio de proveedor</a></li>
-    <li><a href="#preguntas">Preguntas frecuentes</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-  </ul>
-  <div class="menu-contact">
-    <a class="btn wa" href="https://wa.me/523232828267?text=Hola%20ALUCARD%2C%20vi%20su%20cat%C3%A1logo%20y%20quiero%20informes.%0ARef.%20%23MTF" data-umami-event="alucard-whatsapp-menu"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp (323) 282 82 67</a>
-    <a class="btn line" href="tel:+523232828267" data-umami-event="alucard-llamar-menu"><svg class="ico"><use href="#i-phone"/></svg>Llamar</a>
+  <div class="m-ways" role="group" aria-label="¿Qué buscas?">
+    <button type="button" data-way="obra"><span class="mc"><svg class="ico2" aria-hidden="true"><use href="#t-obra"/></svg></span><b>Obra</b><small>Cotiza por volumen</small></button>
+    <button type="button" data-way="casa"><span class="mc"><svg class="ico2" aria-hidden="true"><use href="#t-casa"/></svg></span><b>Hogar</b><small>Puerta o ventana</small></button>
+    <button type="button" data-way="taller"><span class="mc"><svg class="ico2" aria-hidden="true"><use href="#t-taller"/></svg></span><b>Taller</b><small>Lotes y kits</small></button>
   </div>
+  <div id="menuCats"></div>
+  <details class="m-acc m-cont"><summary><span>Contacto</span></summary><ul>
+    <li><a href="https://wa.me/523232828267?text=Hola%20ALUCARD%2C%20vi%20su%20cat%C3%A1logo%20y%20quiero%20informes.%0ARef.%20%23MTF" data-umami-event="alucard-whatsapp-menu"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp (323) 282 82 67</span></a></li>
+    <li><a href="tel:+523232828267" data-umami-event="alucard-llamar-menu"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Llamar (323) 282 82 67</span></a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Amado%20Nervo%20305%20Sur%2C%20Tuxpan%2C%20Nayarit" data-umami-event="alucard-como-llegar-menu"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Cómo llegar: Amado Nervo #305 Sur, Tuxpan</span></a></li>
+    <li><a href="https://wa.me/523114469363?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20ALUCARD%20y%20quiero%20informes.%0ARef.%20%23MTF" data-umami-event="alucard-whatsapp-secundario-menu"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>También por WhatsApp (311) 446 93 63</span></a></li>
+    <li><a href="tel:+523231306603" data-umami-event="alucard-llamar-fabricacion-menu"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Fabricación e instalación (323) 130 66 03</span></a></li>
+  </ul></details>
+  <ul class="m-links"><li><a href="#preguntas">Preguntas frecuentes</a></li></ul>
 </nav>
 
 <main id="inicio">
@@ -1206,27 +1274,16 @@ body:not(.v-home) .fb-contact#contacto{display:block!important}
       <h1 id="t-hero">Aluminio y herrajes <span>con precio</span></h1>
       <p class="lead"><span id="nPre">Más de</span> <b class="n-ex" id="nEx">400</b> productos con existencia</p>
     </div>
-    <nav class="ways" aria-label="¿Qué buscas?">
-      <div class="wrap">
-        <button class="way" type="button" data-way="casa"><svg class="ico2" aria-hidden="true"><use href="#t-casa"/></svg><span><b>Para mi casa</b><small>Puerta o ventana</small></span><svg class="ico chev" aria-hidden="true"><use href="#i-back"/></svg></button>
-        <button class="way" type="button" data-way="taller"><svg class="ico2" aria-hidden="true"><use href="#t-taller"/></svg><span><b>Tengo taller</b><small>Lotes y kits</small></span><svg class="ico chev" aria-hidden="true"><use href="#i-back"/></svg></button>
-        <button class="way" type="button" data-way="obra"><svg class="ico2" aria-hidden="true"><use href="#t-obra"/></svg><span><b>Tengo obra</b><small>Cotiza por volumen</small></span><svg class="ico chev" aria-hidden="true"><use href="#i-back"/></svg></button>
-      </div>
-    </nav>
-  </section>
-
-  <section class="cats-home" aria-labelledby="t-cats">
-    <div class="wrap">
-      <h2 class="sec-t" id="t-cats">Categorías</h2>
-      <div class="ctiles">
+    <div class="hero-cats"><div class="wrap"><div class="ctiles">
         <a class="ctile dest lotes" href="#lotes" data-go="lotes"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-lotes"/></svg></span><span class="tx"><b>Lotes</b><small data-n="lotes"></small><span class="cta">Ver lotes<i aria-hidden="true">›</i></span></span></a>
         <a class="ctile dest rem" href="#remate" data-go="remate"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-remate"/></svg></span><span class="tx"><b>Remate</b><small data-n="remate"></small><span class="cta">Ver remate<i aria-hidden="true">›</i></span></span></a>
         <a class="ctile" href="#perfiles" data-go="perfiles"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-perfiles"/></svg></span><b>Perfiles</b><small data-n="perfiles"></small></a>
         <a class="ctile" href="#herrajes" data-go="herrajes"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-herrajes"/></svg></span><b>Herrajes</b><small data-n="herrajes"></small></a>
+        <a class="ctile" href="#materiales" data-go="materiales"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-materiales"/></svg></span><b>Materiales</b><small data-n="materiales"></small></a>
         <a class="ctile" href="#herramienta" data-go="herramienta"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-herramienta"/></svg></span><b>Herramienta</b><small data-n="herramienta"></small></a>
-      </div>
-    </div>
+      </div></div></div>
   </section>
+
 
   <section id="catalogo" aria-label="Catálogo">
     <div class="finder">
@@ -1240,7 +1297,7 @@ body:not(.v-home) .fb-contact#contacto{display:block!important}
       <div class="fin" id="fins" role="group" aria-label="Acabado"></div>
       <div class="rails" id="rails">
         <section class="rail" id="ofertas" aria-labelledby="t-ofe">
-          <div class="rail-h"><h2 id="t-ofe"><span class="dot" aria-hidden="true"></span>Abajo del precio de proveedor</h2></div>
+          <div class="rail-h"><h2 id="t-ofe"><span class="dot" aria-hidden="true"></span>Liquidación</h2><small class="ofe-s">Precio de remate en pedidos desde $1,000 para recoger en tienda, $2,000 con envío en Tuxpan y aprox. $5,000 con envío fuera de Tuxpan.</small></div>
           <div class="rail-band"><button class="lnk2 rem-cta" type="button" data-rem-go><svg class="ico2" aria-hidden="true"><use href="#t-remate"/></svg><span>Ver todo el remate</span><i aria-hidden="true">›</i></button></div>
           <div class="rail-w"><button class="rail-nav prev" type="button" data-rn="-1" aria-label="Anteriores"><svg class="ico"><use href="#i-back"/></svg></button><div class="rail-t" id="ofeT"></div><button class="rail-nav next" type="button" data-rn="1" aria-label="Siguientes"><svg class="ico" style="transform:scaleX(-1)"><use href="#i-back"/></svg></button></div>
         </section>
@@ -1381,10 +1438,38 @@ const ilFam = f => { const m = IL[f.id]; if (!m || !m.f) return ""; if (!m.fc) r
   const tt = f.t.find(t => { const e = m.t[t.n]; return e && e.i === m.f; }); return m.f + "-" + ilSlug(ilColor(m.fc, tt ? tt.v : [])); };
 const ILU = "";
 /* v16 · clase de precio: P proveedor · M 10% abajo de proveedor · E y EM remate (precio de proveedor estimado) */
-const CLT = {P: "Precio de proveedor", M: "10% abajo de proveedor", E: "Remate", EM: "Remate"};
-const GANGA = 40, gangaV = v => !!(v && v[2] && v[4] && v[3] > 0 && Math.round((1 - v[2] / v[4]) * 100) >= GANGA);   /* v20 · ganga: 40% o más abajo del precio de tienda, con existencia */
-const CLS = {P: "Precio de proveedor", M: "Abajo de proveedor", E: "Remate", EM: "Remate"};
-const clTxt = v => CLT[v[5]] || "Remate", clRank = v => ({M: 3, EM: 2, P: 1, E: 1}[v[5]] || 0);
+const CLT = {P: "Precio de proveedor", M: "Liquidación", E: "Remate", EM: "Remate"};
+const GANGA = 40, gangaV = v => !!(v && v[2] && v[4] && v[3] > 0 && !esMay(v) && Math.round((1 - v[2] / v[4]) * 100) >= GANGA);
+/* v25 · reglas de precio (Kevin, 29-nov):
+   · lo barato (precio de tienda menor a $100) con precio bajo: menudeo = precio de tienda; mayoreo = el precio bajo desde 10 (o lo que quede, de 2 a 9);
+   · el resto del remate aplica en pedidos desde $1,000 para recoger, $2,000 con envío en Tuxpan y aprox. $5,000 con envío fuera; si no, precio de tienda. */
+const MAY = {tope: 100, n: 10}, REMIN = {tienda: 1000, tux: 2000, fuera: 5000};
+const REMTXT = "Precio de remate en pedidos desde $1,000 para recoger en tienda, $2,000 con envío en Tuxpan y aprox. $5,000 con envío fuera de Tuxpan.";
+const MATS = new Set(["plastico", "policarbonato", "tela", "vinil", "felpa", "silicon", "cintas"]);
+let mat = false;
+function esMay(v) { return !!(v && v[5] && v[2] && v[4] && v[4] > v[2] && v[4] < MAY.tope); }
+function mayN(v) { return esMay(v) ? (v[3] >= MAY.n ? MAY.n : (v[3] >= 2 ? v[3] : 0)) : 0; }
+function esRem(v) { return !!(v && v[5] && v[2] && v[4] && v[4] > v[2] && !esMay(v)); }
+function pVis(v) { return v ? (esMay(v) ? v[4] : v[2]) : 0; }
+function pMay(v, q) { const n = mayN(v); return n && q >= n ? v[2] : v[4]; }
+function minRem() { if (CLI.ent === "recoger") return REMIN.tienda; const ci = cpInfo(CLI.cp); return !ci || ci.tux ? REMIN.tienda : REMIN.fuera; }
+function remBase() { return cart.reduce((s, it) => { const v = V[it.cod].v; return s + (esMay(v) ? pMay(v, it.q) : (v[2] || 0)) * it.q; }, 0); }
+function remOK() { return remBase() >= minRem(); }
+function pu(cod, q, ok) { const v = V[cod].v; if (!v[2]) return 0; if (esMay(v)) return pMay(v, q); if (esRem(v) && !(ok === undefined ? remOK() : ok)) return v[4]; return v[2]; }
+function remModo() { if (CLI.ent === "recoger") return "para recoger en tienda"; const ci = cpInfo(CLI.cp); if (!ci) return "para recoger en tienda"; if (ci.tux) return remBase() > REMIN.tux ? "con envío en Tuxpan" : "para recoger en tienda (el envío en Tuxpan es desde $2,000)"; return "con envío fuera de Tuxpan (aprox.; depende de la distancia)"; }
+function mayHTML(t, v, q) { const n = mayN(v); if (!n) return ""; return `<div class="may${q && q >= n ? " on" : ""}"><span>Mayoreo</span><b>${mx(v[2])}</b><small>desde ${fq(n)} ${unitQ(t.u, n)}${n < MAY.n ? " (lo que queda)" : ""}</small></div>`; }
+function lineaTag(t, v, q, ok) {
+  if (esMay(v)) { const n = mayN(v); return n && q >= n ? `Mayoreo (desde ${fq(n)} ${unitQ(t.u, n)})` : (n ? `Menudeo · mayoreo ${mx(v[2])} desde ${fq(n)} ${unitQ(t.u, n)}` : "Menudeo"); }
+  if (esRem(v) && !ok) return `Precio de tienda · remate ${mx(v[2])} con pedido desde ${mx(minRem())}`;
+  return clTxt(v);
+}
+function remBox(o) {
+  if (!o.hayRem) return "";
+  const m = o.ok ? `<b>Precio de remate aplicado:</b> tu pedido de ${mx(o.base)} pasa el mínimo de ${mx(o.min)} ${remModo()}.` : `<b>Precio de remate:</b> te faltan ${mx(Math.ceil(o.min - o.base))} para el mínimo de ${mx(o.min)} ${remModo()}. Mientras, esos productos van a precio de tienda.`;
+  return `<div class="ct-rem${o.ok ? " on" : ""}" id="ctRem"><svg aria-hidden="true"><use href="#t-remate"/></svg><p>${m}</p></div>`;
+}   /* v20 · ganga: 40% o más abajo del precio de tienda, con existencia */
+const CLS = {P: "Precio de proveedor", M: "Liquidación", E: "Remate", EM: "Remate"};
+const clTxt = v => esMay(v) ? "Menudeo y mayoreo" : (CLT[v[5]] || "Remate"), clRank = v => ({M: 3, EM: 2, P: 1, E: 1}[v[5]] || 0);
 const ilNota = t => { const m = IL[t.f.id]; return (m && m.r && m.r[t.n]) || ""; };
 const ilBadge = pending => pending ? '<span class="ilu">Referencia por confirmar</span>' : ILU;
 const $ = s => document.querySelector(s);
@@ -1415,8 +1500,8 @@ F.forEach(f => f.t.forEach(t => {
   t.nameW = new Set(norm(t.n + " " + (t.sn || "")).replace(/["”(),·]/g, " ").split(/\s+/));
   t.words2 = new Set(norm(t.n + " " + f.n + " " + (t.s || "") + " " + t.v.map(v => v[0]).join(" ")).replace(/["”(),·]/g, " ").split(/\s+/));
   t.disp = t.v.some(v => v[3] > 0); t.rem = t.v.some(v => v[5]);
-  const ps = t.v.map(v => v[2]).filter(Boolean); t.min = ps.length ? Math.min(...ps) : null; t.max = ps.length ? Math.max(...ps) : null;
-  t.desc = Math.max(0, ...t.v.map(v => v[4] ? 1 - v[2] / v[4] : 0));
+  const ps = t.v.map(v => pVis(v)).filter(Boolean); t.min = ps.length ? Math.min(...ps) : null; t.max = ps.length ? Math.max(...ps) : null;
+  t.desc = Math.max(0, ...t.v.map(v => v[4] && !esMay(v) ? 1 - v[2] / v[4] : 0));
 }));
 const VEND = (() => { try { return JSON.parse(document.getElementById("orden-ventas").textContent); } catch (e) { return []; } })(), RANK = {};
 VEND.forEach((c, i) => { RANK[c] = VEND.length - i; });
@@ -1437,7 +1522,7 @@ const inCart = cod => cart.find(x => x.cod === cod);
 const fullName = (t, v) => t.n + (v[0] !== "Único" ? " · " + v[0] : "");
 const maxQ = (t, v) => v[5] ? Math.max(step(t.u), Math.floor(v[3] / step(t.u) + 1e-9) * step(t.u)) : Infinity;
 const exTxt = (t, v) => v[3] > 0 ? `${fq(v[3])} ${unitQ(t.u, v[3])} en tienda` : "Sobre pedido";
-const sumCart = () => cart.reduce((s, it) => s + (V[it.cod].v[2] || 0) * it.q, 0);
+const sumCart = () => { const ok = remOK(); return cart.reduce((s, it) => s + pu(it.cod, it.q, ok) * it.q, 0); };
 function setQty(cod, q) {
   const {t, v} = V[cod], m = maxQ(t, v); let cap = false;
   q = Math.round(q * 2) / 2; if (q > m) { q = m; cap = true; }
@@ -1522,6 +1607,7 @@ const qAlts = () => { if (QC.q !== q) QC = {q, a: qws(q).map(alts)}; return QC.a
 const hitW = (t, a) => a.length <= 2 ? (t.words.has(a) || (/\d/.test(a) && [...t.words2].some(x => x.startsWith(a)))) : t.key.includes(a);
 function match(t) {
   if (cat !== "Todo" && t.f.c !== cat) return false;
+  if (mat && !MATS.has(t.f.id)) return false;
   if (sub && t.s !== sub) return false;
   if (fin && !(t.f.c === "Perfiles" && t.v.some(v => v[6] === fin))) return false;
   if (rem && !t.rem) return false;
@@ -1532,7 +1618,7 @@ function match(t) {
 function vis(t) { let vs = t.v; if (fin) { const a = vs.filter(v => v[6] === fin); if (a.length) vs = a; } if (rem) { const a = vs.filter(v => v[5]); if (a.length) vs = a; } if (star) { const a = vs.filter(v => STAR.has(v[1])); if (a.length) vs = a; } return vs; }
 const mode = () => (q || rem || view === "lista") ? "lista" : "fam";
 function list() {
-  const r = T.filter(match), pm = t => { const p = vis(t).map(v => v[2]).filter(Boolean); return p.length ? Math.min(...p) : null; };
+  const r = T.filter(match), pm = t => { const p = vis(t).map(v => pVis(v)).filter(Boolean); return p.length ? Math.min(...p) : null; };
   const prio = t => Math.max(0, ...vis(t).map(clRank)), dine = t => vis(t).reduce((s, v) => s + (v[5] ? (v[2] || 0) * v[3] : 0), 0);
   if (sortBy === "prio") r.sort((a, b) => prio(b) - prio(a) || dine(b) - dine(a) || a.id - b.id);
   else if (sortBy === "pmin") r.sort((a, b) => (pm(a) ?? 1e9) - (pm(b) ?? 1e9));
@@ -1552,9 +1638,9 @@ function list() {
   return r;
 }
 function famCard(f, ts) {
-  const ps = ts.flatMap(t => vis(t)).map(v => v[2]).filter(Boolean), min = ps.length ? Math.min(...ps) : null, MAXC = 5;
+  const ps = ts.flatMap(t => vis(t)).map(v => pVis(v)).filter(Boolean), min = ps.length ? Math.min(...ps) : null, MAXC = 5;
   const order = [...ts].sort((a, b) => (b.disp - a.disp) || ((b.r || 0) - (a.r || 0)) || a.id - b.id);
-  const chips = order.slice(0, MAXC).map(t => { let b = null; vis(t).forEach(v => { if (v[2] && (!b || v[2] < b[2])) b = v; }); return `<button class="tchip${b && b[5] ? " r" : ""}" type="button" data-type="${t.id}">${esc(t.sn)}${b ? `<b>${mx(b[2])}</b>` : ""}</button>`; }).join("");
+  const chips = order.slice(0, MAXC).map(t => { let b = null; vis(t).forEach(v => { if (v[2] && (!b || pVis(v) < pVis(b))) b = v; }); return `<button class="tchip${b && esRem(b) ? " r" : ""}" type="button" data-type="${t.id}">${esc(t.sn)}${b ? `<b>${mx(pVis(b))}</b>` : ""}</button>`; }).join("");
   const more = ts.length > MAXC ? `<button class="tchip mas" type="button" data-fam="${f.id}">+${ts.length - MAXC} más</button>` : "";
   return `<article class="fam"><button class="fam-pic" type="button" data-fam="${f.id}" aria-label="Ver fotos, tipos y existencias de ${esc(f.n)}">${famArt(f, ts)}${(() => { const b = ts.flatMap(t => vis(t)).filter(v => v[5]).sort((a, c) => clRank(c) - clRank(a))[0]; return b ? `<span class="tag ${b[5]}">${CLS[b[5]]}</span>` : ""; })()}</button><div class="fam-h"><h3><button type="button" data-fam="${f.id}">${esc(f.n)}</button></h3><p>${ts.length === 1 ? "1 tipo" : ts.length + " tipos"}${min ? ` · desde ${mx(min)}` : ""}</p><button class="lnk" type="button" data-fam="${f.id}" tabindex="-1">${f.t.some(t => t.v.some(v => v[7])) ? "Ver fotos y existencias" : "Ver tipos y existencias"} ›</button></div><div class="tchips">${chips}${more}</div></article>`;
 }
@@ -1564,13 +1650,13 @@ const quedanHTML = (t, v) => v[3] > 0 && v[3] <= 10 ? `<p class="quedan${v[3] <=
 const stockHTML = (t, v) => v[3] > 0 && v[3] <= 10 ? quedanHTML(t, v) : `<div class="meta"><span class="st${v[3] > 0 ? " on" : ""}">${exTxt(t, v)}</span></div>`;
 const antesHTML = (v, conPct) => v[4] && v[2] && v[4] > v[2] ? `<div class="antes"><span>Antes <s>${mx(v[4])}</s></span><b>${mx(r2(v[4] - v[2]))} de ahorro${conPct ? " · −" + Math.round((1 - v[2] / v[4]) * 100) + "%" : ""}</b></div>` : "";
 function prodCard(t) {
-  const vs = vis(t), pv = vs.filter(v => v[2]); let best = null; pv.forEach(v => { if (!best || v[2] < best[2]) best = v; });
-  const many = new Set(pv.map(v => v[2])).size > 1, ex = vs.filter(v => v[3] > 0), uno = vs.length === 1 ? vs[0] : null;
+  const vs = vis(t), pv = vs.filter(v => v[2]); let best = null; pv.forEach(v => { if (!best || pVis(v) < pVis(best)) best = v; });
+  const many = new Set(pv.map(v => pVis(v))).size > 1, ex = vs.filter(v => v[3] > 0), uno = vs.length === 1 ? vs[0] : null;
   const cols = [...new Set(vs.map(v => v[6]).filter(c => sw(c)))].slice(0, 6);
   const sub = uno ? acabHTML(t, uno) : (cols.length > 1 ? `<div class="dots">${cols.map(c => `<i style="background:${sw(c)}" title="${esc(c)}"></i>`).join("")}<span>${vs.length} ${t.f.c === "Perfiles" ? "acabados" : "opciones"}</span></div>` : "");
-  const price = best ? `<div class="pz">${many ? '<small class="pre">desde</small>' : ""}<span class="price${best[5] ? " rem" : ""}">${mx(best[2])}</span><small>MXN por ${unitTxt(t.u)}</small></div>${antesHTML(best, true)}` : `<div class="price ask">Precio por WhatsApp</div>`;
+  const price = best ? `<div class="pz">${many ? '<small class="pre">desde</small>' : ""}<span class="price${esRem(best) ? " rem" : ""}">${mx(pVis(best))}</span><small>MXN por ${unitTxt(t.u)}</small></div>${esMay(best) ? mayHTML(t, best) : antesHTML(best, true)}` : `<div class="price ask">Precio por WhatsApp</div>`;
   const stock = uno && uno[3] > 0 && uno[3] <= 10 ? quedanHTML(t, uno) : `<div class="meta"><span class="st${ex.length ? " on" : ""}">${uno ? exTxt(t, uno) : (ex.length ? (ex.length === vs.length ? "Con existencia" : `${ex.length} de ${vs.length} con existencia`) : "Sobre pedido")}</span></div>`;
-  return `<article class="card${gangaV(best) ? " ganga" : ""}"><button class="pic" type="button" data-type="${t.id}" aria-label="Ver ${esc(t.n)}" tabindex="-1">${artSmall(t, vs)}${(() => { const b = vs.filter(v => v[5]).sort((a, c) => clRank(c) - clRank(a))[0]; return b ? `<span class="tag ${b[5]}">${CLS[b[5]]}</span>` : ""; })()}${vs.some(v => STAR.has(v[1])) ? STARB : ""}</button><div class="body"><h3><button type="button" data-type="${t.id}">${esc(t.n)}</button></h3>${sub}${price}${stock}${vs.length > 1 ? `<button class="add wide opc" type="button" data-add="${t.id}" aria-label="Agregar ${esc(t.n)}: elige la opción"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span></button>` : `<button class="add wide" type="button" data-add="${t.id}" aria-label="Agregar ${esc(t.n)}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span><span class="t2">Agregado ✓</span></button>`}</div></article>`;
+  return `<article class="card${gangaV(best) ? " ganga" : ""}"><button class="pic" type="button" data-type="${t.id}" aria-label="Ver ${esc(t.n)}" tabindex="-1">${artSmall(t, vs)}${(() => { const b = vs.filter(v => v[5] && !esMay(v)).sort((a, c) => clRank(c) - clRank(a))[0]; return b ? `<span class="tag ${b[5]}">${CLS[b[5]]}</span>` : (vs.some(v => mayN(v)) ? '<span class="tag mm">Mayoreo</span>' : ""); })()}${vs.some(v => STAR.has(v[1])) ? STARB : ""}</button><div class="body"><h3><button type="button" data-type="${t.id}">${esc(t.n)}</button></h3>${sub}${price}${stock}${vs.length > 1 ? `<button class="add wide opc" type="button" data-add="${t.id}" aria-label="Agregar ${esc(t.n)}: elige la opción"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span></button>` : `<button class="add wide" type="button" data-add="${t.id}" aria-label="Agregar ${esc(t.n)}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span><span class="t2">Agregado ✓</span></button>`}</div></article>`;
 }
 function render(reset) {
   if (!VW || VW === "lotes") { $("#grid").hidden = true; $("#pager").hidden = true; $("#empty").hidden = true; $("#rails").hidden = false; return; }
@@ -1599,8 +1685,8 @@ function chips() {
   $("#fins").hidden = cat !== "Perfiles";
 }
 function menuCats() {
-  $("#menuCats").innerHTML = `<ul>${NAV.concat([["arma", "★ Arma tu lote"]]).map(([k, n]) => `<li><a${k === "remate" || k === "arma" ? ' class="rem-l"' : ""} href="#${k}" data-go="${k}">${n}<small>${tileTxt(k)}</small></a></li>`).join("")}</ul>` +
-    CATS.slice(1).map(c => { const fs = F.filter(f => f.c === c); return `<details><summary><span>${c}: familias</span><small>${fs.length}</small></summary><ul>${fs.map(f => `<li><a href="#f-${f.id}" data-fam="${f.id}">${esc(f.n)}<small>${f.t.length}</small></a></li>`).join("")}</ul></details>`; }).join("");
+  const it = (k, n, cls) => `<li><a${cls ? ` class="${cls}"` : ""} href="#${k}" data-go="${k}">${n}<small>${tileTxt(k)}</small></a></li>`;
+  $("#menuCats").innerHTML = `<details class="m-acc m-cat"><summary><span>Catálogo</span><small>${T.length} productos</small></summary><ul>${[["perfiles", "Perfiles"], ["herrajes", "Herrajes"], ["materiales", "Materiales"], ["herramienta", "Herramienta"], ["todo", "Todo el catálogo"]].map(([k, n]) => it(k, n)).join("")}</ul></details><ul class="m-links">${it("remate", "Liquidación y remate", "rem-l")}${it("lotes", "Lotes y kits")}${it("arma", "★ Arma tu lote", "rem-l")}</ul>`;
 }
 function setCat(v) { const kk = CATK[v]; if (kk && VW !== kk) { navGo(kk); return; } cat = v; sub = ""; if (cat !== "Perfiles") fin = ""; chips(); render(true); }
 function setRem(v) { if (v && VW !== "remate") { navGo("remate"); return; } rem = v; sortBy = v ? "prio" : "disp"; $("#sort").value = sortBy; chips(); render(true); if (v) track("alucard-remate-ver"); }
@@ -1642,11 +1728,11 @@ const B = {t: null, sel: null, qty: 1, mts: "", ctx: "sheet"};
 const defV = t => (fin && t.v.find(v => v[6] === fin)) || (rem && t.v.find(v => v[5])) || t.v.find(v => v[3] > 0 && v[2]) || t.v.find(v => v[3] > 0) || t.v.find(v => v[2]) || t.v[0];
 function pick(t, v) { B.t = t; B.sel = v || defV(t); B.qty = 1; B.mts = ""; }
 function buyBox() {
-  const t = B.t, v = B.sel, u = t.u, multi = t.v.length > 1, pct = v[4] ? Math.round((1 - v[2] / v[4]) * 100) : 0;
-  const pb = `<div class="pb">${v[5] ? `<span class="tag ${v[5]}">${clTxt(v)}${pct ? ` · −${pct}%` : ""}</span>` : ""}<div class="pline">${v[2] ? `<span class="price xl${v[5] ? " rem" : ""}">${mx(v[2])}<small>/${unitTxt(u)}</small></span>${v[4] ? `<s class="was2">${mx(v[4])}</s>` : ""}` : `<span class="price ask">Precio por WhatsApp</span>`}</div><div class="stock${v[3] > 0 ? " on" : ""}">${exTxt(t, v)}${multi ? "" : ` · clave ${v[1]}`}</div>${STAR.has(v[1]) ? STARN : ""}</div>`;
-  const opts = multi ? `<span class="lbl" id="lblV">${t.f.c === "Perfiles" ? "Acabado" : "Elige"}</span><div class="opts" role="group" aria-labelledby="lblV">${t.v.map(o => `<button class="opt${gangaV(o) ? " ganga" : ""}" type="button" aria-pressed="${o === v}" data-v="${o[1]}">${sw(o[6]) ? `<i style="background:${sw(o[6])}"></i>` : ""}<span class="n">${esc(o[0])}<span class="s${o[3] > 0 ? " on" : ""}">${exTxt(t, o)} · clave ${o[1]}</span></span><span class="p${o[5] ? " rem" : ""}">${o[2] ? mx(o[2]) : "Pregunta"}${o[4] ? `<s>${mx(o[4])}</s>` : ""}</span></button>`).join("")}</div>` : "";
+  const t = B.t, v = B.sel, u = t.u, multi = t.v.length > 1, may = esMay(v), pct = esRem(v) ? Math.round((1 - v[2] / v[4]) * 100) : 0;
+  const pb = `<div class="pb">${v[5] ? `<span class="tag ${may ? "mm" : v[5]}">${clTxt(v)}${pct ? ` · −${pct}%` : ""}</span>` : ""}<div class="pline">${v[2] ? `<span class="price xl${esRem(v) ? " rem" : ""}">${mx(pVis(v))}<small>/${unitTxt(u)}</small></span>${esRem(v) ? `<s class="was2">${mx(v[4])}</s>` : ""}` : `<span class="price ask">Precio por WhatsApp</span>`}</div>${may ? mayHTML(t, v, B.qty) : ""}${esRem(v) ? `<p class="remtxt">${REMTXT}</p>` : ""}<div class="stock${v[3] > 0 ? " on" : ""}">${exTxt(t, v)}${multi ? "" : ` · clave ${v[1]}`}</div>${STAR.has(v[1]) ? STARN : ""}</div>`;
+  const opts = multi ? `<span class="lbl" id="lblV">${t.f.c === "Perfiles" ? "Acabado" : "Elige"}</span><div class="opts" role="group" aria-labelledby="lblV">${t.v.map(o => `<button class="opt${gangaV(o) ? " ganga" : ""}" type="button" aria-pressed="${o === v}" data-v="${o[1]}">${sw(o[6]) ? `<i style="background:${sw(o[6])}"></i>` : ""}<span class="n">${esc(o[0])}<span class="s${o[3] > 0 ? " on" : ""}">${exTxt(t, o)} · clave ${o[1]}</span></span><span class="p${esRem(o) ? " rem" : ""}">${o[2] ? mx(pVis(o)) : "Pregunta"}${esRem(o) ? `<s>${mx(o[4])}</s>` : (mayN(o) ? `<small>may. ${mx(o[2])}</small>` : "")}</span></button>`).join("")}</div>` : "";
   const calc = u === "Tramo" ? `<div class="calc"><label for="mts">¿Cuántos metros necesitas?</label><div class="calc-row"><input id="mts" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 9.5" value="${esc(B.mts)}"><output id="calcOut" for="mts"></output></div><button class="use" type="button" id="calcUse" hidden></button><p class="hint">Cuenta con tramo de ${TRAMO_M.toFixed(2)} m y medio tramo; confírmalo al pedir.</p></div>` : "";
-  return `${pb}${opts}${calc}<span class="lbl">Cantidad (${unitQ(u, 2)})</span><div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output aria-live="polite">${fq(B.qty)}</output><button type="button" data-q="1" aria-label="Más">+</button>${v[2] ? `<span class="tot">${mx(r2(v[2] * B.qty))}</span>` : ""}</div><button class="big add-o" type="button" data-addsel><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Agregar al carrito</button><div class="row2"><a class="ghost" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola ALUCARD, pregunto por: " + fullName(t, v) + " (clave " + v[1] + ").\nRef. #MTF")}" data-umami-event="alucard-whatsapp-producto"><svg class="ico"><use href="#i-wa"/></svg>Preguntar</a><button class="ghost" type="button" data-share><svg class="ico"><use href="#i-share"/></svg>Compartir</button></div>`;
+  return `${pb}${opts}${calc}<span class="lbl">Cantidad (${unitQ(u, 2)})</span><div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output aria-live="polite">${fq(B.qty)}</output><button type="button" data-q="1" aria-label="Más">+</button>${v[2] ? `<span class="tot">${mx(r2((may ? pMay(v, B.qty) : v[2]) * B.qty))}</span>` : ""}</div><button class="big add-o" type="button" data-addsel><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Agregar al carrito</button><div class="row2"><a class="ghost" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola ALUCARD, pregunto por: " + fullName(t, v) + " (clave " + v[1] + ").\nRef. #MTF")}" data-umami-event="alucard-whatsapp-producto"><svg class="ico"><use href="#i-wa"/></svg>Preguntar</a><button class="ghost" type="button" data-share><svg class="ico"><use href="#i-share"/></svg>Compartir</button></div>`;
 }
 function upCalc(box) {
   const o = box.querySelector("#calcOut"), b = box.querySelector("#calcUse"); if (!o) return;
@@ -1672,7 +1758,7 @@ function buyClick(e) {
 function buyInput(e) { if (e.target.id === "mts") { B.mts = e.target.value; upCalc(B.ctx === "sheet" ? panel : page); } }
 async function share(t, v) {
   const url = location.origin + BASE + `#f-${t.f.id}-${v[1]}`, title = fullName(t, v);
-  const text = `${title}: ${v[2] ? mx(v[2]) + " por " + unitTxt(t.u) : "precio por WhatsApp"}${v[5] ? " (" + clTxt(v).toLowerCase() + ")" : ""} · ALUCARD, Tuxpan`;
+  const text = `${title}: ${v[2] ? mx(pVis(v)) + " por " + unitTxt(t.u) + (mayN(v) ? `, mayoreo ${mx(v[2])} desde ${fq(mayN(v))}` : "") : "precio por WhatsApp"}${esRem(v) ? " (" + clTxt(v).toLowerCase() + ")" : ""} · ALUCARD, Tuxpan`;
   track("alucard-compartir", {clave: v[1]});
   try { if (navigator.share) { await navigator.share({title, text, url}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
   toast(await copy(url) ? "Enlace copiado: pégalo donde quieras" : url);
@@ -1716,7 +1802,7 @@ function drawInfo() {
 }
 function drawTable() {
   const row = (t, v) => { const it = inCart(v[1]), c = sw(v[6]);
-    return `<div class="tt-row">${c ? `<i style="background:${c}"></i>` : "<span></span>"}<span class="l">${esc(v[0] === "Único" ? "Pieza única" : v[0])}<small class="${v[3] > 0 ? "on" : ""}">${exTxt(t, v)} · clave ${v[1]}</small></span><span class="pr${v[5] ? " rem" : ""}">${v[2] ? mx(v[2]) : "Pregunta"}${v[4] ? `<s>${mx(v[4])}</s>` : ""}</span><span class="stp">${it ? `<button type="button" data-st="-1" data-c="${v[1]}" aria-label="Quitar uno">−</button><output>${fq(it.q)}</output>` : ""}<button class="plus" type="button" data-st="1" data-c="${v[1]}" aria-label="Agregar ${esc(fullName(t, v))}">+</button></span></div>`; };
+    return `<div class="tt-row">${c ? `<i style="background:${c}"></i>` : "<span></span>"}<span class="l">${esc(v[0] === "Único" ? "Pieza única" : v[0])}<small class="${v[3] > 0 ? "on" : ""}">${exTxt(t, v)} · clave ${v[1]}</small></span><span class="pr${esRem(v) ? " rem" : ""}">${v[2] ? mx(pVis(v)) : "Pregunta"}${esRem(v) ? `<s>${mx(v[4])}</s>` : (mayN(v) ? `<small>may. ${mx(v[2])}</small>` : "")}</span><span class="stp">${it ? `<button type="button" data-st="-1" data-c="${v[1]}" aria-label="Quitar uno">−</button><output>${fq(it.q)}</output>` : ""}<button class="plus" type="button" data-st="1" data-c="${v[1]}" aria-label="Agregar ${esc(fullName(t, v))}">+</button></span></div>`; };
   $("#pgAll").innerHTML = `<h2>Tipos y existencias de ${esc(FAM.n)}</h2><p>${FAM.t.length === 1 ? "1 tipo" : FAM.t.length + " tipos"} · existencias al 28-nov · toca un nombre para verlo arriba</p><div class="tt">${FAM.t.map(t => `<div class="tt-type${t === B.t ? " sel" : ""}" id="tt-${t.id}"><button class="tt-name" type="button" data-sel="${t.id}"><span>${esc(t.n)}</span><small>${t === B.t ? "Viendo" : "Ver ›"}</small></button>${t.v.map(v => row(t, v)).join("")}</div>`).join("")}</div>`;
 }
 function drawAll() { drawInfo(); drawTable(); }
@@ -1791,11 +1877,11 @@ try { {
 /* ---------- pedido ---------- */
 function msg(folio) {
   const o = oferta(), sinp = cart.some(it => !V[it.cod].v[2]);
-  const lines = cart.map(it => { const {t, v} = V[it.cod], st = STAR.has(it.cod), lt = v[2] ? r2(v[2] * it.q) : 0, ld = st && o.tier ? r2(lt * (1 - o.tier)) : lt;
-    return `• ${fq(it.q)} ${unitQ(t.u, it.q)} — ${fullName(t, v)} (clave ${it.cod})${st ? " ★" : ""}${v[2] ? " — " + mx(ld) + (v[5] ? " (" + clTxt(v).toLowerCase() + (st && o.tier ? `, oferta única −${Math.round(o.tier * 100)}%` : "") + ")" : "") : " — precio por confirmar"}`; });
+  const lines = cart.map(it => { const {t, v} = V[it.cod], st = STAR.has(it.cod), lt = v[2] ? r2(pu(it.cod, it.q, o.ok) * it.q) : 0, ld = st && o.tier ? r2(lt * (1 - o.tier)) : lt;
+    return `• ${fq(it.q)} ${unitQ(t.u, it.q)} — ${fullName(t, v)} (clave ${it.cod})${st ? " ★" : ""}${v[2] ? " — " + mx(ld) + (v[5] ? " (" + lineaTag(t, v, it.q, o.ok).toLowerCase() + (st && o.tier ? `, oferta única −${Math.round(o.tier * 100)}%` : "") + ")" : "") : " — precio por confirmar"}`; });
   const ci = cpInfo(CLI.cp), en = envio(CLI.cp, CLI.ent), gt = r2(o.total + (en.costo || 0));
   const cab = (CLI.nom.trim() ? "Nombre: " + CLI.nom.trim() + "\n" : "") + (ci ? `CP: ${CLI.cp} · ${ci.lugar}\nEntrega: ${entCorto(en)}\n` : "");
-  return `Hola ALUCARD, quiero hacer este pedido${folio ? " (folio " + folio + ")" : ""}:\n${cab}${lines.join("\n")}\n${o.desc ? `Subtotal: ${mx(r2(o.sub))}\nOferta única ★ (−${Math.round(o.tier * 100)}% en productos ★, pedido de ${o.tier === OF.d2 ? "más de $50,000" : "$20,000 o más"}): −${mx(o.desc)}\n` : ""}Productos: ${o.total > 0 || !sinp ? mx(o.total) + (sinp ? " más lo que falta por cotizar" : "") : "por cotizar"}\n${ci ? "Envío: " + envValor(en) + "\n" : ""}${gt > 0 || !(sinp || (en.costo == null && ci)) ? `Total estimado: ${mx(gt)}${en.costo == null && ci ? " más el envío por cotizar" : ""}` : "Total: por confirmar"}\n${o.ahorro > 0 ? `Me ahorro: ${mx(o.ahorro)}\n` : ""}${note.trim() ? "Medidas / comentarios: " + note.trim() + "\n" : ""}${folio ? "Ya tengo el PDF del pedido con este folio.\n" : ""}¿Me confirman existencia, total y forma de pago?\nRef. #MTF`;
+  return `Hola ALUCARD, quiero hacer este pedido${folio ? " (folio " + folio + ")" : ""}:\n${cab}${lines.join("\n")}\n${o.desc ? `Subtotal: ${mx(r2(o.sub))}\nOferta única ★ (−${Math.round(o.tier * 100)}% en productos ★, pedido de ${o.tier === OF.d2 ? "más de $50,000" : "$20,000 o más"}): −${mx(o.desc)}\n` : ""}${o.hayRem ? `Precio de remate: ${o.ok ? "aplica" : "no aplica"} (pedido de ${mx(o.base)}; mínimo ${mx(o.min)} ${remModo()})\n` : ""}Productos: ${o.total > 0 || !sinp ? mx(o.total) + (sinp ? " más lo que falta por cotizar" : "") : "por cotizar"}\n${ci ? "Envío: " + envValor(en) + "\n" : ""}${gt > 0 || !(sinp || (en.costo == null && ci)) ? `Total estimado: ${mx(gt)}${en.costo == null && ci ? " más el envío por cotizar" : ""}` : "Total: por confirmar"}\n${o.ahorro > 0 ? `Me ahorro: ${mx(o.ahorro)}\n` : ""}${note.trim() ? "Medidas / comentarios: " + note.trim() + "\n" : ""}${folio ? "Ya tengo el PDF del pedido con este folio.\n" : ""}¿Me confirman existencia, total y forma de pago?\nRef. #MTF`;
 }
 function orderSheet() {
   B.ctx = "order"; sheet.classList.add("cart");
@@ -1805,8 +1891,9 @@ function orderSheet() {
     panel.onclick = null; panel.oninput = null; if (top_() !== "sheet") openL("sheet"); return;
   }
   const sinp = cart.some(it => !V[it.cod].v[2]), pct = Math.round(o.tier * 100);
-  panel.innerHTML = head + ofBox(o) + `<div class="ct-cols"><span>Producto</span><span>Total</span></div><div class="ct-list">${cart.map((it, i) => { const {t, v} = V[it.cod]; const falta = !v[5] && it.q > v[3], st = STAR.has(it.cod), lt = v[2] ? r2(v[2] * it.q) : 0, ld = st && o.tier ? r2(lt * (1 - o.tier)) : lt;
-    return `<div class="line"><div class="ct-img">${artSmall(t, [v])}</div><div class="ct-info"><div class="t">${st ? '<svg aria-label="Oferta única"><use href="#i-star"/></svg>' : ""}${esc(t.n)}</div><div class="c">${v[2] ? mx(v[2]) + " / " + unitTxt(t.u) : "Precio por confirmar"}${v[4] && v[2] && v[4] > v[2] ? ` <s>${mx(v[4])}</s>` : ""}</div><div class="c">${t.v.length > 1 ? esc(v[0]) + " · " : ""}Clave ${it.cod}</div>${v[5] ? `<div class="promo">${clTxt(v)}${st ? (o.tier ? ` · oferta única −${pct}%` : " · ★ oferta única") : ""}</div>` : ""}${falta ? `<div class="w">${v[3] > 0 ? `Hay ${fq(v[3])} en tienda; el resto, sobre pedido.` : "Sobre pedido: te decimos cuándo llega."}</div>` : ""}<div class="ct-q"><div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Menos">−</button><output>${fq(it.q)}</output><button type="button" data-i="${i}" data-d="1" aria-label="Más">+</button></div><button class="del" type="button" data-del="${i}" aria-label="Quitar ${esc(fullName(t, v))}"><svg class="ico"><use href="#i-trash"/></svg></button></div></div><div class="r">${v[2] ? (ld !== lt ? `<s>${mx(lt)}</s>` : "") + mx(ld) : "—"}</div></div>`; }).join("")}</div><div class="ct-f">${datosHTML()}<div id="ctTot">${totHTML(o, sinp)}</div><p class="ct-n">Al completar, te damos tu folio y los pasos: descarga el PDF de tu pedido y mándalo por WhatsApp para seguir con tu compra. Te confirmamos existencia, total y forma de pago antes de pagar.</p><details class="ct-note"${note ? " open" : ""}><summary>Agregar nota (nombre, medidas o comentarios)</summary><textarea id="who" placeholder="Ej. Juan, paso a recoger hoy en la tarde">${esc(note)}</textarea></details><button class="big ct-buy" type="button" data-buy>Completar compra</button><div class="ct-x"><button type="button" data-copy>Copiar pedido</button><button type="button" data-clear>Vaciar carrito</button></div></div>`;
+  B.remOK = o.ok; B.remMin = o.min;
+  panel.innerHTML = head + remBox(o) + ofBox(o) + `<div class="ct-cols"><span>Producto</span><span>Total</span></div><div class="ct-list">${cart.map((it, i) => { const {t, v} = V[it.cod]; const falta = !v[5] && it.q > v[3], st = STAR.has(it.cod), pq = pu(it.cod, it.q, o.ok), lt = v[2] ? r2(pq * it.q) : 0, ld = st && o.tier ? r2(lt * (1 - o.tier)) : lt;
+    return `<div class="line"><div class="ct-img">${artSmall(t, [v])}</div><div class="ct-info"><div class="t">${st ? '<svg aria-label="Oferta única"><use href="#i-star"/></svg>' : ""}${esc(t.n)}</div><div class="c">${v[2] ? mx(pq) + " / " + unitTxt(t.u) : "Precio por confirmar"}${v[4] && v[2] && v[4] > pq ? ` <s>${mx(v[4])}</s>` : ""}</div><div class="c">${t.v.length > 1 ? esc(v[0]) + " · " : ""}Clave ${it.cod}</div>${v[5] ? `<div class="promo${esMay(v) || (esRem(v) && !o.ok) ? " pt" : ""}">${lineaTag(t, v, it.q, o.ok)}${st ? (o.tier ? ` · oferta única −${pct}%` : " · ★ oferta única") : ""}</div>` : ""}${falta ? `<div class="w">${v[3] > 0 ? `Hay ${fq(v[3])} en tienda; el resto, sobre pedido.` : "Sobre pedido: te decimos cuándo llega."}</div>` : ""}<div class="ct-q"><div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Menos">−</button><output>${fq(it.q)}</output><button type="button" data-i="${i}" data-d="1" aria-label="Más">+</button></div><button class="del" type="button" data-del="${i}" aria-label="Quitar ${esc(fullName(t, v))}"><svg class="ico"><use href="#i-trash"/></svg></button></div></div><div class="r">${v[2] ? (ld !== lt ? `<s>${mx(lt)}</s>` : "") + mx(ld) : "—"}</div></div>`; }).join("")}</div><div class="ct-f">${datosHTML()}<div id="ctTot">${totHTML(o, sinp)}</div><p class="ct-n">Al completar, te damos tu folio y los pasos: descarga el PDF de tu pedido y mándalo por WhatsApp para seguir con tu compra. Te confirmamos existencia, total y forma de pago antes de pagar.</p><details class="ct-note"${note ? " open" : ""}><summary>Agregar nota (nombre, medidas o comentarios)</summary><textarea id="who" placeholder="Ej. Juan, paso a recoger hoy en la tarde">${esc(note)}</textarea></details><button class="big ct-buy" type="button" data-buy>Completar compra</button><div class="ct-x"><button type="button" data-copy>Copiar pedido</button><button type="button" data-clear>Vaciar carrito</button></div></div>`;
   panel.onclick = e => {
     const d = e.target.closest("[data-d]"), del = e.target.closest("[data-del]");
     if (d) { const i = +d.dataset.i, it = cart[i], cod = it.cod; setQty(cod, it.q + Number(d.dataset.d) * step(V[cod].t.u)); orderSheet(); const k = cart.findIndex(x => x.cod === cod), b = k >= 0 && panel.querySelector(`[data-d="${d.dataset.d}"][data-i="${k}"]`); if (b) b.focus({preventScroll: true}); }
@@ -1860,7 +1947,9 @@ function totTxt(g, mas) { return g > 0 || !mas ? mx(g) + (mas ? "+" : "") + " MX
 function totHTML(o, sinp) { const e = envio(CLI.cp, CLI.ent), g = r2(o.total + (e.costo || 0)), pct = Math.round(o.tier * 100);
   const ev = e.costo === 0 ? (e.k === "tux" ? "Sin costo" : "Pasar a recoger") : (e.costo ? mx(e.costo) : (e.k === "sin" ? "Con tu código postal" : "Por cotizar"));
   return `${o.ahorro > 0 ? `<div class="ct-row"><span>Precio normal</span><s>${mx(o.normal)}</s></div>` : ""}${o.desc ? `<div class="ct-row red"><span>★ Oferta única (−${pct}% en productos ★)</span><b>−${mx(o.desc)}</b></div>` : ""}<div class="ct-row"><span>Productos</span><b>${o.total > 0 || !sinp ? mx(o.total) + (sinp ? "+" : "") : "Por cotizar"}</b></div><div class="ct-row env"><span>Envío${e.costo > 0 ? " (estimado)" : ""}</span><b>${ev}</b></div><div class="total"><span>Total estimado</span><b>${totTxt(g, sinp || (e.costo == null && e.k !== "sin"))}</b></div>${o.ahorro > 0 ? `<div class="ct-ah">Te ahorras ${mx(o.ahorro)} (${Math.round(o.ahorro / o.normal * 100)}%)</div>` : ""}`; }
-function upEnv() { const o = oferta(), sinp = cart.some(it => !V[it.cod].v[2]), t = $("#ctTot"), n = $("#cEnv"); if (t) t.innerHTML = totHTML(o, sinp); if (n) n.innerHTML = envTxt(envio(CLI.cp, CLI.ent)); }
+function upEnv() { const o = oferta();
+  if (B.ctx === "order" && o.hayRem && (o.ok !== B.remOK || o.min !== B.remMin)) { const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart; orderSheet(); totals(); const b = id && document.getElementById(id); if (b) { try { b.focus({preventScroll: true}); if (pos != null && b.setSelectionRange) b.setSelectionRange(pos, pos); } catch (e) {} } return; }
+  const sinp = cart.some(it => !V[it.cod].v[2]), t = $("#ctTot"), n = $("#cEnv"); if (t) t.innerHTML = totHTML(o, sinp); if (n) n.innerHTML = envTxt(envio(CLI.cp, CLI.ent)); }
 /* ---------- v21 · PDF del pedido (sin librerías: Helvetica estándar, WinAnsi) ---------- */
 const PDF = (() => {
   const AN = {"Helvetica":[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,0,222,556,333,1000,556,556,333,1000,667,333,1000,0,611,0,0,222,222,333,333,350,556,1000,333,1000,500,333,944,0,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],"Helvetica-Bold":[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,0,278,556,500,1000,556,556,333,1000,667,333,1000,0,611,0,0,278,278,500,500,350,556,1000,333,1000,556,333,944,0,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]};
@@ -1938,9 +2027,9 @@ function pdfPedido(folio, fecha, cli, en) {
   };
   cab(true, true);
   cart.forEach(it => {
-    const {t, v} = V[it.cod], st = STAR.has(it.cod), lt = v[2] ? r2(v[2] * it.q) : 0, ld = st && o.tier ? r2(lt * (1 - o.tier)) : lt;
+    const {t, v} = V[it.cod], st = STAR.has(it.cod), pq = pu(it.cod, it.q, o.ok), lt = v[2] ? r2(pq * it.q) : 0, ld = st && o.tier ? r2(lt * (1 - o.tier)) : lt;
     const nom = PDF.partir(fullName(t, v), WN - (st ? 12 : 0), 9.5, true).slice(0, 3);
-    const det = `Clave ${it.cod}${v[5] ? " · " + clTxt(v) : ""}${st ? " · Oferta única" + (o.tier ? " −" + pct + "%" : "") : ""}`;
+    const det = `Clave ${it.cod}${v[5] ? " · " + lineaTag(t, v, it.q, o.ok) : ""}${st ? " · Oferta única" + (o.tier ? " −" + pct + "%" : "") : ""}`;
     const h = nom.length * 12 + 24;
     if (y + h > LIM) { d.nueva(); cab(false, true); }
     if (fila++ % 2) d.rect(M, y, W, h, ZEB);
@@ -1948,8 +2037,8 @@ function pdfPedido(folio, fecha, cli, en) {
     nom.forEach((s, i) => d.texto(x0, yb + i * 12, s, {b: 1, size: 9.5}));
     d.texto(x0, yb + nom.length * 12, det, {size: 8, color: v[5] || st ? ROJO : GR});
     d.texto(XQ, yb, `${fq(it.q)} ${unitQ(t.u, it.q)}`, {size: 9.5, align: "right"});
-    d.texto(XP, yb, v[2] ? mx(v[2]) : "Por confirmar", {size: 9.5, align: "right"});
-    if (v[4] && v[2] && v[4] > v[2]) d.texto(XP, yb + 12, mx(v[4]), {size: 8, align: "right", color: GR, tachado: 1});
+    d.texto(XP, yb, v[2] ? mx(pq) : "Por confirmar", {size: 9.5, align: "right"});
+    if (v[4] && v[2] && v[4] > pq) d.texto(XP, yb + 12, mx(v[4]), {size: 8, align: "right", color: GR, tachado: 1});
     d.texto(XI, yb, v[2] ? mx(ld) : "—", {b: 1, size: 9.5, align: "right"});
     if (ld !== lt) d.texto(XI, yb + 12, mx(lt), {size: 8, align: "right", color: GR, tachado: 1});
     y += h; d.linea(M, y, R, y, GRC, 0.6);
@@ -1969,6 +2058,7 @@ function pdfPedido(folio, fecha, cli, en) {
   d.texto(XL, yy, "Total estimado", {b: 1, size: 13}); d.texto(XI, yy, totTxt(gt, sinp || en.costo == null), {b: 1, size: 13, align: "right"}); yy += 18;
   if (o.ahorro > 0) d.texto(XI, yy, `Te ahorras ${mx(o.ahorro)} (${Math.round(o.ahorro / o.normal * 100)}%)`, {b: 1, size: 10, align: "right", color: VER});
   const notas = [];
+  if (o.hayRem) notas.push(o.ok ? `Precio de remate aplicado: pedido de ${mx(o.base)}, mínimo ${mx(o.min)} ${remModo()}.` : `Precio de remate no aplicado: pedido de ${mx(o.base)}, mínimo ${mx(o.min)} ${remModo()}; esos productos van a precio de tienda.`);
   if (en.k === "propio" || en.k === "paq") notas.push(`Envío estimado: ${en.txt}. Te lo confirmamos por WhatsApp.`);
   if (en.k === "cotiza") notas.push(en.txt);
   if (en.info && en.k !== "recoger" && en.k !== "tux") notas.push("Distancia aproximada por código postal (GeoNames, CC BY 4.0).");
@@ -2027,13 +2117,13 @@ function atado(col) { const f = sw(col) || SW.natural, rows = [[70, 0], [40, 1],
 /* ---------- v16 · lotes y kits de $10,000 a $20,000 (los arma el libro: perfiles parados por línea y color, y kits con herrajes) ---------- */
 const LT = (() => { try { return JSON.parse(document.getElementById("datos-lotes").textContent); } catch (e) { return []; } })().map(l => {
   const items = (l.it || []).filter(x => V[x[0]] && x[1] > 0).map(x => ({c: x[0], q: x[1], t: V[x[0]].t, v: V[x[0]].v}));
-  const val = r2(items.reduce((s, x) => s + (x.v[2] || 0) * x.q, 0)), tram = r2(items.filter(x => x.t.u === "Tramo").reduce((s, x) => s + x.q, 0));
+  const val = r2(items.reduce((s, x) => s + pu(x.c, x.q, true) * x.q, 0)), tram = r2(items.filter(x => x.t.u === "Tramo").reduce((s, x) => s + x.q, 0));
   const nP = items.filter(x => x.t.f.c === "Perfiles").length;
   return {id: l.id, k: l.k, t: l.t, c: l.c, n: l.n || 1, s: l.s || "", items, val, tram, nP, nH: items.length - nP};
 }).filter(l => l.items.length);
 let lotSee = "";
 const lotIn = l => Math.min(...l.items.map(x => { const it = inCart(x.c); return Math.floor(((it ? it.q : 0) + 1e-9) / x.q); }));
-function lotNums(l) { const antes = r2(l.items.reduce((s, x) => s + (x.v[4] && x.v[4] > x.v[2] ? x.v[4] : (x.v[2] || 0)) * x.q, 0)); const ah = r2(antes - l.val); return {antes, ahora: l.val, ah, pct: antes > 0 ? Math.round(ah / antes * 100) : 0}; }
+function lotNums(l) { const antes = r2(l.items.reduce((s, x) => { const p = pu(x.c, x.q, true); return s + (x.v[4] && x.v[4] > p ? x.v[4] : p) * x.q; }, 0)); const ah = r2(antes - l.val); return {antes, ahora: l.val, ah, pct: antes > 0 ? Math.round(ah / antes * 100) : 0}; }
 const lotComp = l => l.k === "kit" ? `${l.nP} perfiles (${fq(l.tram)} tramos) + ${l.s}` : `${l.nP} ${l.nP === 1 ? "perfil" : "perfiles"} · ${fq(l.tram)} tramos${l.nH ? ` · ${l.nH} ${l.nH === 1 ? "herraje" : "herrajes"}` : ""}`;
 const lotBtn = (l, largo) => { const inC = Math.min(lotIn(l), l.n), left = l.n - inC, kit = l.k === "kit";
   return `<button class="big${left ? " add-o" : ""}" type="button" data-lot-add="${l.id}"${left ? "" : " disabled"}>${left ? '<svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>' + (inC ? "Agregar otro" : (largo ? (kit ? "Agregar el kit al carrito" : "Agregar el lote al carrito") : '<span>Agregar<span class="xl"> al carrito</span></span>')) : "En tu carrito ✓"}</button>`; };
@@ -2044,7 +2134,7 @@ function lotCard(l) {
 function lotSheet(id) {
   const l = LT.find(o => o.id === id); if (!l) return; const kit = l.k === "kit", n = lotNums(l), nSt = l.items.filter(x => STAR.has(x.c)).length;
   B.ctx = "lot"; sheet.classList.remove("cart");
-  panel.innerHTML = `<button class="close" type="button" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button><div class="ld"><span class="ld-k">${kit ? "Kit para fabricar" : "Lote para taller"}</span><h2 id="sTitle">${esc(l.t)}</h2><div class="ld-top"><div class="ld-art">${atado(l.c)}</div><div class="ld-pr"><p class="ld-m">${esc(lotComp(l))}</p><p class="ld-a">Antes <s>${mx(n.antes)}</s></p><p class="ld-now">${mx(n.ahora)} <small>${kit ? "el kit" : "por lote"}</small></p>${n.ah > 0 ? `<p class="ld-h">Ahorras ${mx(n.ah)} (${n.pct}%)</p>` : ""}</div></div>${nSt ? `<p class="ld-star"><svg aria-hidden="true"><use href="#i-star"/></svg>${nSt} ${nSt === 1 ? "producto lleva" : "productos llevan"} oferta única: −5% al juntar $20,000 en tu carrito y −10% con más de $50,000.</p>` : ""}<div class="ld-tab" role="table" aria-label="Piezas del ${kit ? "kit" : "lote"}"><div class="ld-hd" role="row"><span role="columnheader">Pieza</span><span role="columnheader">Cantidad</span><span role="columnheader">Importe</span></div>${l.items.map(x => { const lt = r2((x.v[2] || 0) * x.q), la = x.v[4] && x.v[4] > x.v[2] ? r2(x.v[4] * x.q) : 0; return `<div class="ld-r" role="row"><div class="ld-p" role="cell"><span class="ld-img">${artSmall(x.t, [x.v])}</span><span class="ld-nm"><b>${STAR.has(x.c) ? '<svg class="ld-st" aria-label="Oferta única"><use href="#i-star"/></svg>' : ""}${esc(x.t.n)}</b><small>${x.v[0] !== "Único" ? esc(acabTxt(x.t, x.v)) + " · " : ""}clave ${x.c}${x.v[5] ? " · " + esc(clTxt(x.v)) : ""}</small><small>${mx(x.v[2])} por ${unitTxt(x.t.u)}${la ? ` · antes <s>${mx(x.v[4])}</s>` : ""}</small></span></div><div class="ld-q" role="cell">${fq(x.q)} ${unitQ(x.t.u, x.q)}</div><div class="ld-i" role="cell">${la ? `<s>${mx(la)}</s>` : ""}<b>${mx(lt)}</b></div></div>`; }).join("")}</div><div class="ld-tot"><p><span>Antes</span><s>${mx(n.antes)}</s></p><p class="b"><span>${kit ? "Precio del kit" : "Precio del lote"}</span><b>${mx(n.ahora)}</b></p>${n.ah > 0 ? `<p class="h"><span>Ahorras</span><b>${mx(n.ah)} (${n.pct}%)</b></p>` : ""}</div><div class="ld-b">${lotBtn(l, true)}<button class="ghost" type="button" data-lot-sh="${l.id}"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>Compartir</button></div><p class="ld-nota">Precios y existencias al 28 de noviembre; te confirmamos existencia, total y envío por WhatsApp.</p></div>`;
+  panel.innerHTML = `<button class="close" type="button" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button><div class="ld"><span class="ld-k">${kit ? "Kit para fabricar" : "Lote para taller"}</span><h2 id="sTitle">${esc(l.t)}</h2><div class="ld-top"><div class="ld-art">${atado(l.c)}</div><div class="ld-pr"><p class="ld-m">${esc(lotComp(l))}</p><p class="ld-a">Antes <s>${mx(n.antes)}</s></p><p class="ld-now">${mx(n.ahora)} <small>${kit ? "el kit" : "por lote"}</small></p>${n.ah > 0 ? `<p class="ld-h">Ahorras ${mx(n.ah)} (${n.pct}%)</p>` : ""}</div></div>${nSt ? `<p class="ld-star"><svg aria-hidden="true"><use href="#i-star"/></svg>${nSt} ${nSt === 1 ? "producto lleva" : "productos llevan"} oferta única: −5% al juntar $20,000 en tu carrito y −10% con más de $50,000.</p>` : ""}<div class="ld-tab" role="table" aria-label="Piezas del ${kit ? "kit" : "lote"}"><div class="ld-hd" role="row"><span role="columnheader">Pieza</span><span role="columnheader">Cantidad</span><span role="columnheader">Importe</span></div>${l.items.map(x => { const pq = pu(x.c, x.q, true), lt = r2(pq * x.q), la = x.v[4] && x.v[4] > pq ? r2(x.v[4] * x.q) : 0; return `<div class="ld-r" role="row"><div class="ld-p" role="cell"><span class="ld-img">${artSmall(x.t, [x.v])}</span><span class="ld-nm"><b>${STAR.has(x.c) ? '<svg class="ld-st" aria-label="Oferta única"><use href="#i-star"/></svg>' : ""}${esc(x.t.n)}</b><small>${x.v[0] !== "Único" ? esc(acabTxt(x.t, x.v)) + " · " : ""}clave ${x.c}${x.v[5] ? " · " + esc(lineaTag(x.t, x.v, x.q, true)) : ""}</small><small>${mx(pq)} por ${unitTxt(x.t.u)}${la ? ` · antes <s>${mx(x.v[4])}</s>` : ""}</small></span></div><div class="ld-q" role="cell">${fq(x.q)} ${unitQ(x.t.u, x.q)}</div><div class="ld-i" role="cell">${la ? `<s>${mx(la)}</s>` : ""}<b>${mx(lt)}</b></div></div>`; }).join("")}</div><div class="ld-tot"><p><span>Antes</span><s>${mx(n.antes)}</s></p><p class="b"><span>${kit ? "Precio del kit" : "Precio del lote"}</span><b>${mx(n.ahora)}</b></p>${n.ah > 0 ? `<p class="h"><span>Ahorras</span><b>${mx(n.ah)} (${n.pct}%)</b></p>` : ""}</div><div class="ld-b">${lotBtn(l, true)}<button class="ghost" type="button" data-lot-sh="${l.id}"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>Compartir</button></div><p class="ld-nota">Precios y existencias al 28 de noviembre; te confirmamos existencia, total y envío por WhatsApp.</p></div>`;
   panel.oninput = null; panel.onchange = null;
   panel.onclick = e => { const a = e.target.closest("[data-lot-add]"); if (lotClick(e) && a) setTimeout(() => closeL(), 0); };
   if (top_() !== "sheet") openL("sheet"); panel.scrollTop = 0; track("alucard-lote-ver", {lote: l.id});
@@ -2098,10 +2188,10 @@ function openQuote(k) {
 function openWay(k) { track("alucard-entrada", {tipo: k}); if (k === "taller") openLots(); else if (QF[k]) openQuote(k); }
 
 /* ---------- v16 · carril de ofertas (v17: solo 10% abajo de proveedor con costo confirmado, para que el título sea cierto) ---------- */
-const OFE = (() => { const o = []; T.forEach(t => t.v.forEach(v => { if (v[5] === "M" && v[2] && v[3] > 0) o.push({t, v}); }));
+const OFE = (() => { const o = []; T.forEach(t => t.v.forEach(v => { if (v[5] === "M" && v[2] && v[3] > 0 && !esMay(v)) o.push({t, v}); }));
   return o.sort((a, b) => clRank(b.v) - clRank(a.v) || b.v[2] * b.v[3] - a.v[2] * a.v[3]).slice(0, 24); })();
-function ofeCard(o) { const {t, v} = o, pct = v[4] && v[4] > v[2] ? Math.round((1 - v[2] / v[4]) * 100) : 0, nm = esc(fullName(t, v));
-  return `<article class="ofe${gangaV(v) ? " ganga" : ""}"><button class="pic" type="button" data-ov="${v[1]}" aria-label="Ver ${nm}" tabindex="-1">${artSmall(t, [v])}${pct ? `<span class="pct">−${pct}%</span>` : ""}</button><div class="body"><h3><button type="button" data-ov="${v[1]}">${esc(t.n)}</button></h3>${acabHTML(t, v)}<div class="pz"><span class="price${pct ? "" : " np"}">${mx(v[2])}</span><small>MXN por ${unitTxt(t.u)}</small></div>${antesHTML(v, false)}${stockHTML(t, v)}<button class="add wide" type="button" data-oadd="${v[1]}" aria-label="Agregar ${nm}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span><span class="t2">Agregado ✓</span></button></div></article>`; }
+function ofeCard(o) { const {t, v} = o, pct = esRem(v) ? Math.round((1 - v[2] / v[4]) * 100) : 0, nm = esc(fullName(t, v));
+  return `<article class="ofe${gangaV(v) ? " ganga" : ""}"><button class="pic" type="button" data-ov="${v[1]}" aria-label="Ver ${nm}" tabindex="-1">${artSmall(t, [v])}${pct ? `<span class="pct">−${pct}%</span>` : ""}</button><div class="body"><h3><button type="button" data-ov="${v[1]}">${esc(t.n)}</button></h3>${acabHTML(t, v)}<div class="pz"><span class="price${pct ? "" : " np"}">${mx(pVis(v))}</span><small>MXN por ${unitTxt(t.u)}</small></div>${esMay(v) ? mayHTML(t, v) : antesHTML(v, false)}${stockHTML(t, v)}<button class="add wide" type="button" data-oadd="${v[1]}" aria-label="Agregar ${nm}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span><span class="t2">Agregado ✓</span></button></div></article>`; }
 const VEN = VEND.map(c => V[c]).filter(o => o && o.v[2] && o.v[3] > 0).slice(0, 16).map(o => ({t: o.t, v: o.v}));
 function drawVen() { const tr = $("#venT"); if (!tr) return; const so = $("#vendidos"); if (so) so.hidden = !VEN.length; tr.innerHTML = VEN.map(ofeCard).join(""); railNav(); }
 function drawOfe() { const tr = $("#ofeT"); if (!tr) return; const so = $("#ofertas"); if (so) so.hidden = !OFE.length; tr.innerHTML = OFE.map(ofeCard).join(""); railNav(); }
@@ -2165,7 +2255,7 @@ try { $("#totop").addEventListener("click", () => window.scrollTo(0, 0)); } catc
 let ticking = false;
 try { window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { $("#totop").classList.toggle("show", window.scrollY > 1400); ticking = false; }); }, {passive: true}); } catch (e) { fallo("window scroll", e); }
 function fromHash(h) {
-  const k0 = (h || "").slice(1); if (VIEWS[k0] || k0 === "remate" || k0 === "lotes" || k0 === "arma") { setView(k0, "replace"); return true; }
+  const k0 = (h || "").slice(1); if (VIEWS[k0] || k0 === "remate" || k0 === "lotes" || k0 === "arma" || k0 === "materiales" || k0 === "todo") { setView(k0, "replace"); return true; }
   let m; const wh = {"#cotizar": "casa", "#lotes": "taller", "#obra": "obra"}[h];
   if (wh) { try { history.replaceState({d: 0}, "", BASE); } catch (e) {} openWay(wh); return true; }
   if ((m = h.match(/^#l-(.+)$/)) && LT.some(o => o.id === m[1])) { const id = m[1]; try { history.replaceState({d: 0}, "", BASE); } catch (e) {} openLot(id); return true; }
@@ -2185,11 +2275,11 @@ const OF = {t1: 20000, t2: 50000, d1: 0.05, d2: 0.10};
 const STARB = '<span class="star" title="Oferta única: baja más en pedidos de $20,000" aria-label="Oferta única"><svg aria-hidden="true"><use href="#i-star"/></svg></span>';
 const STARN = '<p class="starnote"><svg aria-hidden="true"><use href="#i-star"/></svg>Oferta única: −5% al juntar $20,000 en tu carrito; −10% con más de $50,000.</p>';
 function oferta() {
-  const sub = sumCart(), tier = sub > OF.t2 ? OF.d2 : (sub >= OF.t1 ? OF.d1 : 0);
+  const ok = remOK(), sub = sumCart(), tier = sub > OF.t2 ? OF.d2 : (sub >= OF.t1 ? OF.d1 : 0);
   let st = 0, normal = 0;
-  cart.forEach(it => { const v = V[it.cod].v; if (!v[2]) return; if (STAR.has(it.cod)) st += v[2] * it.q; normal += (v[4] && v[4] > v[2] ? v[4] : v[2]) * it.q; });
+  cart.forEach(it => { const v = V[it.cod].v; if (!v[2]) return; const p = pu(it.cod, it.q, ok); if (STAR.has(it.cod)) st += p * it.q; normal += (v[4] && v[4] > p ? v[4] : p) * it.q; });
   const desc = r2(st * tier), total = r2(sub - desc);
-  return {sub, tier, st, desc, total, normal: r2(normal), ahorro: r2(normal - total), hayStar: st > 0};
+  return {sub, tier, st, desc, total, normal: r2(normal), ahorro: r2(normal - total), hayStar: st > 0, ok, base: r2(remBase()), min: minRem(), hayRem: cart.some(it => esRem(V[it.cod].v))};
 }
 function ofBox(o) {
   let m, go = "";
@@ -2209,10 +2299,12 @@ try { const an = $("#armaN"); if (an) an.textContent = T.filter(t => t.v.some(v 
 let VW = "", PG = 1, QUPD = () => {}; const POR = 15, homeY = {y: 0};
 const VIEWS = {perfiles: "Perfiles", herrajes: "Herrajes", herramienta: "Herramienta"};
 const CATK = {Perfiles: "perfiles", Herrajes: "herrajes", Herramienta: "herramienta"};
-const NAV = [["perfiles", "Perfiles"], ["herrajes", "Herrajes"], ["herramienta", "Herramienta"], ["lotes", "Lotes"], ["remate", "Remate"]];
+const NAV = [["todo", "Todo"], ["perfiles", "Perfiles"], ["herrajes", "Herrajes"], ["materiales", "Materiales"], ["herramienta", "Herramienta"], ["lotes", "Lotes"], ["remate", "Remate"]];
 function tileTxt(k) {
   if (VIEWS[k]) { const n = T.filter(t => t.f.c === VIEWS[k]).length; return n + (n === 1 ? " producto" : " productos"); }
   if (k === "remate") { const n = T.filter(t => t.rem).length; return n + (n === 1 ? " producto" : " productos"); }
+  if (k === "materiales") { const n = T.filter(t => MATS.has(t.f.id)).length; return n + (n === 1 ? " producto" : " productos"); }
+  if (k === "todo") return T.length + " productos";
   if (k === "arma") { const n = T.filter(t => t.v.some(v => STAR.has(v[1]))).length; return n + " productos ★"; }
   if (k === "lotes") { const nl = LT.filter(l => l.k !== "kit").reduce((s, l) => s + l.n, 0), nk = LT.filter(l => l.k === "kit").reduce((s, l) => s + l.n, 0); return `${nl} lotes y ${nk} kits`; }
   return "";
@@ -2221,8 +2313,10 @@ function head() {
   const T1 = $("#catT"), S1 = $("#catS"), C1 = $("#crumbT"); if (!T1) return;
   let a = "", b = "";
   if (VIEWS[VW]) a = VIEWS[VW];
-  else if (VW === "remate") { a = "Remate"; b = "A precio de proveedor, 10% abajo o con descuento · hasta agotar existencias"; }
+  else if (VW === "remate") { a = "Remate"; b = "Liquidación, precio de proveedor y descuentos, hasta agotar existencias. " + REMTXT; }
   else if (VW === "buscar") { a = "Resultados"; b = q ? `para «${q.trim()}»` : ""; }
+  else if (VW === "materiales") { a = "Materiales"; b = "Plástico, policarbonato, tela mosquitero, vinil, felpa, silicón y cintas"; }
+  else if (VW === "todo") { a = "Todo el catálogo"; b = "Perfiles, herrajes, materiales y herramienta"; }
   else if (VW === "arma") { a = "Arma tu lote"; b = "Junta $20,000 en tu carrito y los productos ★ bajan 5% abajo del precio de proveedor; con más de $50,000, 10%. Oferta única."; }
   else if (VW === "lotes") { a = "Lotes y kits para taller"; b = "De $10,000 a $20,000 cada uno. ¿Quieres más de un lote o toda la línea? Pídelo por privado."; }
   T1.textContent = a; S1.textContent = b; S1.hidden = !b; if (C1) C1.textContent = a; $("#catHead").classList.toggle("rem", VW === "remate"); try { aprog(); } catch (e) {}
@@ -2236,7 +2330,7 @@ function setView(k, how) {
   else if (k === "arma") { cat = "Todo"; rem = false; q = ""; }
   else { cat = "Todo"; rem = false; q = ""; }
   if (k !== "buscar") { $("#q").value = q; $("#qx").style.display = q ? "block" : "none"; }
-  sub = ""; if (cat !== "Perfiles") fin = ""; star = k === "arma";
+  sub = ""; if (cat !== "Perfiles") fin = ""; star = k === "arma"; mat = k === "materiales";
   sortBy = rem ? "prio" : "disp"; $("#sort").value = sortBy;
   const bd = document.body; bd.classList.toggle("v-home", !k); bd.classList.toggle("v-cat", !!k && k !== "lotes"); bd.classList.toggle("v-lotes", k === "lotes");
   const st = {d: 0, v: k}, url = k ? "#" + k : BASE;
