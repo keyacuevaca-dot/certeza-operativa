@@ -1167,6 +1167,125 @@ html:root{color-scheme:only light}
 .ct-rem.on{border-color:#b9e4c9;background:#eefaf2}
 .ct-rem.on svg,.ct-rem.on p b{color:#1b7f45}
 .line .promo.pt{color:#7a5a00}
+
+/* ===== v26 · portada con buscador, categorías en bloque negro sobre blanco y catálogo completo ===== */
+.hero-q{padding:0 0 26px}
+.hero-q .wrap{display:flex;flex-direction:column;align-items:center}
+.hero-q .wrap::before,.hero-q .wrap::after{content:"";display:block;width:140px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5) 50%,rgba(255,255,255,0))}
+.hero-q .wrap::before{margin:16px 0 16px}
+.hero-q .wrap::after{margin:16px 0 0}
+.hq{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:min(560px,100%);height:50px;padding:0 18px;border-radius:999px;background:#fff;color:#6b6b6b;font-size:15px;cursor:text;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.hq .ico{width:20px;height:20px;color:#e2551f;flex:none}
+.hq span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hq:hover{box-shadow:0 0 0 2px #f77b22,0 8px 24px rgba(0,0,0,.35)}
+.hq:focus-visible{outline:3px solid #f77b22;outline-offset:3px}
+.cats-home{padding:18px 0 6px;background:transparent}
+.cblk{background:#111;border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(10,10,10,.16)}
+.cb-t{margin:0 0 12px;text-align:center;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a}
+.cb-dest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cbd{display:flex;align-items:center;gap:10px;min-height:68px;padding:10px 12px;border-radius:14px;text-decoration:none;color:#fff}
+.cbd.lotes{background:linear-gradient(140deg,#ffd84d,#ffc107);color:#111;box-shadow:0 6px 18px rgba(255,170,0,.28)}
+.cbd.rem{background:linear-gradient(140deg,#d63333,#b71c1c);box-shadow:0 6px 18px rgba(198,40,40,.3)}
+.cbi{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.cbi .ico2{width:24px;height:24px}
+.cbd.lotes .cbi{background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.5);color:#111}
+.cbd.rem .cbi{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);color:#fff}
+.cbx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.cbx b{font:700 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.cbx small{font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbd.lotes small{color:#4a3800}
+.cbv{font-style:normal;font-size:22px;line-height:1;flex:none}
+.cb-sep{display:block;width:120px;height:1px;margin:13px auto;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45) 50%,rgba(255,255,255,0))}
+.cb-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cbk{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 11px;border-radius:14px;background:#1c1c1c;border:1px solid #2b2b2b;text-decoration:none;color:#fff;text-align:center;min-width:0}
+.cbk .cbi{width:44px;height:44px;color:#f77b22;background:radial-gradient(circle at 50% 38%,rgba(247,123,34,.26),rgba(247,123,34,.06) 70%);box-shadow:inset 0 0 0 1px rgba(247,123,34,.45)}
+.cbk b{font:700 clamp(10.5px,3.1vw,15px)/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbk small{font-size:11.5px;color:#9e9e9e;line-height:1.1}
+.cbk:hover,.cb-all:hover{border-color:#f77b22}
+.cbd:hover{filter:brightness(1.05)}
+.cb-all{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 14px 10px 12px;border-radius:14px;background:#1c1c1c;border:1px solid #2b2b2b;text-decoration:none;color:#fff}
+.cb-all .cbi{width:40px;height:40px;color:#f77b22;background:radial-gradient(circle at 50% 38%,rgba(247,123,34,.26),rgba(247,123,34,.06) 70%);box-shadow:inset 0 0 0 1px rgba(247,123,34,.45)}
+.cb-all .cbx b{font-size:17px;color:#f7a35c}
+.cb-all .cbx small{color:#9e9e9e}
+.cb-all .cbv{color:#f7a35c}
+@media(max-width:480px){.cblk{padding:12px;border-radius:18px}.cbd{min-height:62px;padding:9px 10px;gap:8px}.cbi{width:36px;height:36px}.cbi .ico2{width:21px;height:21px}.cbx b{font-size:17px}.cbx small{font-size:10.5px}.cb-sep{margin:11px auto}.cb-cats{gap:6px}.cbk{padding:10px 2px 9px;gap:6px}.cbk .cbi{width:38px;height:38px}.cbk small{display:none}.cb-all{padding:9px 12px 9px 10px}.cb-all .cbi{width:36px;height:36px}.cb-all .cbx b{font-size:16px}.hq{height:46px;font-size:14px}}
+@media(max-width:400px){.cbd{padding:8px 9px;gap:7px}.cbd .cbi{width:32px;height:32px}.cbd .cbi .ico2{width:19px;height:19px}.cbd .cbv{font-size:18px}.cbd .cbx small{font-size:10px}}
+@media(min-width:900px){.cblk{padding:20px 22px}.cbd{min-height:86px;padding:12px 18px;gap:14px}.cbi{width:52px;height:52px}.cbi .ico2{width:30px;height:30px}.cbx b{font-size:26px}.cbx small{font-size:13px}.cb-sep{width:160px;margin:16px auto}.cbk{flex-direction:row;justify-content:center;gap:12px;padding:14px 10px}.cbk .cbi{width:48px;height:48px}.cbk b{font-size:17px}.cbk small{display:block}.cbk{flex-wrap:wrap}.cb-all{justify-content:center;padding:12px 18px;margin-top:10px}.cb-all .cbx{flex:0 1 auto}.cb-all .cbi{width:44px;height:44px}.cb-all .cbi .ico2{width:26px;height:26px}.cb-all .cbx b{font-size:19px}.cb-all .cbv{margin-left:6px}}
+/* catálogo completo */
+body.v-todo .bar2,body.v-todo #pager,body.v-todo #grid{display:none!important}
+.uni{margin-top:4px}
+@media(min-width:720px){.uni{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}}
+.uni-g{margin:0 0 26px;min-width:0}
+.uni-h{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.uni-i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#f77b22;background:#161616;box-shadow:inset 0 0 0 1.5px rgba(247,123,34,.6);flex:none}
+.uni-i .ico2{width:23px;height:23px}
+.uni-tt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.uni-h h2{margin:0;font:700 21px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.uni-h small{color:#5f5f5f;font-size:12.5px;white-space:nowrap}
+.uni-all{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid #d9d9d4;background:#fff;color:#c34519;font:700 13.5px/1 Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.uni-all i{font-style:normal;font-size:17px;line-height:1}
+.uni-all:hover{border-color:#c34519}
+.rail-t.uni-t{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:calc((100% - 16px) / 3 - 6px);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px}
+.uni-t .mini{scroll-snap-align:start}
+@media(hover:hover) and (min-width:760px){.uni-w .rail-nav{top:44%;width:38px;height:38px}.uni-w .rail-nav.prev{left:6px}.uni-w .rail-nav.next{right:6px}}
+.mini{all:unset;box-sizing:border-box;display:flex;flex-direction:column;min-width:0;background:#161616;color:#fff;border:1px solid #222;border-radius:12px;overflow:hidden;cursor:pointer;text-align:left}
+.mini:hover{border-color:#f77b22}
+.mini:focus-visible{outline:3px solid #f77b22;outline-offset:1px}
+.mini.ganga{border-color:#d9b25c;box-shadow:0 0 0 1px rgba(217,178,92,.85)}
+.mi-img{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:#f4f4f4;overflow:hidden}
+.mi-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.mi-img svg{width:70%;height:70%;color:#555}
+.mi-n{padding:7px 8px 0;font-size:11.5px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.mi-p{padding:3px 8px 8px;font:700 15px/1.1 var(--disp);color:#fff;margin-top:auto}
+.mi-p.rem{color:#ff5252}
+.mi-p small{font:500 10px/1 Inter,sans-serif;color:#a9a9a9}
+.mi-m{margin:-4px 8px 8px;font:700 10.5px/1.2 Inter,sans-serif;color:#ffd84d}
+@media(min-width:1100px){.mi-n{font-size:12.5px}.mi-p{font-size:16px}}
+@media(max-width:400px){.mi-n{padding:6px 6px 0}.mi-p{padding:3px 6px 7px}.mi-m{margin:-3px 6px 7px;font-size:10px;letter-spacing:-.01em;white-space:nowrap}}
+
+/* ===== v27 · tarjetas compactas: título grande, paleta sobre la foto, precio limpio, ahorro en verde, sin existencias ===== */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.card .pic,.ofe .pic{position:relative}
+.card,.ofe{position:relative}   /* contiene y recorta el texto oculto para lectores (.vh) */
+.pal{position:absolute;left:7px;bottom:7px;z-index:1;display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.2);line-height:1;pointer-events:none}
+.pal i{display:block;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.pal b{font:700 10.5px/1 Inter,sans-serif;color:#333}
+.pal.txt{font:700 11px/1 Inter,sans-serif;color:#222;padding:5px 8px;max-width:calc(100% - 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .body,.ofe .body{padding:8px 9px 9px;gap:4px}
+.card h3,.ofe h3{font-size:16px;line-height:1.18;font-weight:700;min-height:2.36em}
+.card h3 button,.ofe h3 button{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:fit-content;max-width:100%;margin:0 auto}
+.card .pz,.ofe .pz{margin-top:0}
+.card .pz .price,.ofe .pz .price{font-size:27px!important}
+.card .body>.add.wide,.ofe .body>.add.wide{height:40px;margin-top:auto}
+.card .antes,.ofe .antes{flex-direction:row;flex-wrap:wrap;gap:3px 7px;font-size:12.5px;line-height:1.2}
+.antes s{color:#fff}
+.antes b{color:#52d48f;background:rgba(82,212,143,.13);border:1px solid rgba(82,212,143,.45);padding:4px 8px}
+.card .may,.ofe .may{margin:0}
+@media(min-width:760px){.card h3,.ofe h3{font-size:17px}.card .body,.ofe .body{padding:8px 10px 10px;gap:3px}}
+
+/* ===== v28 · nombres y precios más grandes en tarjetas; menú con contacto abajo en franja negra ===== */
+.card h3,.ofe h3{font-size:21.6px;line-height:1.15;min-height:2.3em}
+.card .pz .price,.ofe .pz .price{font-size:34px!important}
+@media(min-width:760px){.card h3,.ofe h3{font-size:23px}}
+.menu{display:flex;flex-direction:column}
+.menu>*{flex-shrink:0}
+.m-ways{margin:clamp(6px,1.8vh,18px) 0 clamp(8px,1.8vh,18px);padding-bottom:clamp(10px,2vh,20px)}
+.m-ways .mc{width:clamp(58px,9.4vh,84px);height:clamp(58px,9.4vh,84px);color:#f77b22;background:#161616;box-shadow:inset 0 0 0 1.5px rgba(247,123,34,.6),0 6px 14px rgba(0,0,0,.18)}
+.m-ways .mc .ico2{width:clamp(30px,4.8vh,42px);height:clamp(30px,4.8vh,42px)}
+.m-ways button:hover .mc{box-shadow:inset 0 0 0 2px #f77b22,0 6px 14px rgba(0,0,0,.22)}
+.menu #menuCats li a,.menu #menuCats summary,.menu .m-links li a{min-height:clamp(46px,7vh,64px);font-size:16.5px}
+.menu #menuCats details li a{min-height:clamp(42px,5.4vh,52px);font-size:15.5px}
+.m-foot{margin:auto -16px calc(-24px - env(safe-area-inset-bottom));padding:14px 12px calc(16px + env(safe-area-inset-bottom));background:var(--dark);color:#fff}
+.menu .m-links+.m-foot{margin-top:auto}
+.mf-t{margin:0 0 10px;text-align:center;font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a}
+.menu .mf-ic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.menu .mf-ic li a{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center;padding:2px 0;border:0;min-height:0}
+.mfc{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#1e1e1e;color:#f77b22;box-shadow:inset 0 0 0 1px #333}
+.mfc.wa{color:#25d366}
+.mfc .ico{width:22px;height:22px}
+.menu .mf-ic small{font-size:10px;line-height:1.15;color:#c9c9c9;white-space:nowrap;letter-spacing:-.01em}
+.menu .mf-ic a:hover .mfc{box-shadow:inset 0 0 0 1.5px #f77b22}
+.menu .mf-ic a:focus-visible{outline:3px solid #f77b22;outline-offset:2px;border-radius:10px}
 </style>
 </head>
 <body class="v-home">
@@ -1180,7 +1299,7 @@ html:root{color-scheme:only light}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="t-perfiles" viewBox="0 0 256 256"><g transform="translate(0,-8)"><polygon fill="currentColor" opacity=".25" stroke="none" points="30,150 30,226 106,226 106,150 88,150 88,208 48,208 48,150"/><polygon fill="currentColor" opacity=".12" stroke="none" points="106,150 222,60 222,136 106,226"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><polygon points="30,150 30,226 106,226 106,150 88,150 88,208 48,208 48,150"/><polyline points="30,150 146,60 164,60 48,150"/><polyline points="88,150 204,60 222,60 106,150"/><polyline points="222,60 222,136 106,226"/></g></g></symbol><symbol id="t-herrajes" viewBox="0 0 256 256"><rect fill="currentColor" opacity=".2" stroke="none" x="36" y="52" width="80" height="152" rx="14"/><rect fill="currentColor" opacity=".2" stroke="none" x="140" y="52" width="80" height="152" rx="14"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="52" width="80" height="152" rx="14"/><rect x="140" y="52" width="80" height="152" rx="14"/><rect x="108" y="36" width="40" height="184" rx="20" fill="#161616"/><line x1="108" y1="98" x2="148" y2="98"/><line x1="108" y1="158" x2="148" y2="158"/></g><g fill="currentColor" stroke="none"><circle cx="72" cy="92" r="11"/><circle cx="72" cy="164" r="11"/><circle cx="184" cy="92" r="11"/><circle cx="184" cy="164" r="11"/></g></symbol><symbol id="t-herramienta" viewBox="0 0 256 256"><path fill="currentColor" opacity=".2" stroke="none" d="M44,64H164a16,16,0,0,1,16,16v28a16,16,0,0,1-16,16H44a12,12,0,0,1-12-12V76A12,12,0,0,1,44,64Z"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M44,64H164a16,16,0,0,1,16,16v28a16,16,0,0,1-16,16H44a12,12,0,0,1-12-12V76A12,12,0,0,1,44,64Z"/><path d="M180,76l24,8v20l-24,8"/><line x1="204" y1="94" x2="238" y2="94"/><path d="M84,124l14,72"/><path d="M128,124l-6,72"/><rect x="72" y="196" width="72" height="28" rx="8"/><line x1="64" y1="84" x2="64" y2="104"/></g></symbol><symbol id="t-lotes" viewBox="0 0 256 256"><g fill="currentColor" opacity=".2" stroke="none"><rect x="28" y="60" width="200" height="40" rx="10"/><rect x="28" y="108" width="200" height="40" rx="10"/><rect x="28" y="156" width="200" height="40" rx="10"/></g><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="60" width="200" height="40" rx="10"/><rect x="28" y="108" width="200" height="40" rx="10"/><rect x="28" y="156" width="200" height="40" rx="10"/></g><g fill="currentColor" stroke="none"><rect x="70" y="48" width="20" height="160" rx="5"/><rect x="166" y="48" width="20" height="160" rx="5"/></g></symbol><symbol id="t-remate" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.64,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.64-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.73,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.27,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.14,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.14,214.31,142.11ZM120,96a24,24,0,1,0-24,24A24,24,0,0,0,120,96ZM88,96a8,8,0,1,1,8,8A8,8,0,0,1,88,96Zm72,40a24,24,0,1,0,24,24A24,24,0,0,0,160,136Zm0,32a8,8,0,1,1,8-8A8,8,0,0,1,160,168Zm13.66-74.34-80,80a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="t-materiales" viewBox="0 0 256 256"><path fill="currentColor" opacity=".2" stroke="none" d="M72 56h144v144H72z"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M72 56h144v144H72"/><ellipse cx="72" cy="128" rx="32" ry="72" fill="#161616"/><ellipse cx="72" cy="128" rx="10" ry="22"/><line x1="140" y1="96" x2="188" y2="96"/><line x1="140" y1="128" x2="188" y2="128"/><line x1="140" y1="160" x2="168" y2="160"/></g></symbol><symbol id="t-casa" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M216,116.69V216H152V152H104v64H40V116.69l82.34-82.35a8,8,0,0,1,11.32,0Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"/></symbol><symbol id="t-taller" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M232,120v72a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V120Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V80A16,16,0,0,0,224,64ZM96,56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM32,80H224v32H192v-8a8,8,0,0,0-16,0v8H80v-8a8,8,0,0,0-16,0v8H32ZM224,192H32V128H64v8a8,8,0,0,0,16,0v-8h96v8a8,8,0,0,0,16,0v-8h32v64Z"/></symbol><symbol id="t-obra" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M104,51.31V160H40V136A88,88,0,0,1,104,51.31Zm48,0V160h64V136A88,88,0,0,0,152,51.31Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z"/></symbol><symbol id="t-estrella" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M229.06,108.79l-48.7,42,14.88,62.79a8.4,8.4,0,0,1-12.52,9.17L128,189.09,73.28,222.74a8.4,8.4,0,0,1-12.52-9.17l14.88-62.79-48.7-42A8.46,8.46,0,0,1,31.73,94L95.64,88.8l24.62-59.6a8.36,8.36,0,0,1,15.48,0l24.62,59.6L224.27,94A8.46,8.46,0,0,1,229.06,108.79Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.8-4.5 6.5-.8z"/></symbol>
+  <symbol id="t-perfiles" viewBox="0 0 256 256"><g transform="translate(0,-8)"><polygon fill="currentColor" opacity=".25" stroke="none" points="30,150 30,226 106,226 106,150 88,150 88,208 48,208 48,150"/><polygon fill="currentColor" opacity=".12" stroke="none" points="106,150 222,60 222,136 106,226"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><polygon points="30,150 30,226 106,226 106,150 88,150 88,208 48,208 48,150"/><polyline points="30,150 146,60 164,60 48,150"/><polyline points="88,150 204,60 222,60 106,150"/><polyline points="222,60 222,136 106,226"/></g></g></symbol><symbol id="t-herrajes" viewBox="0 0 256 256"><rect fill="currentColor" opacity=".2" stroke="none" x="36" y="52" width="80" height="152" rx="14"/><rect fill="currentColor" opacity=".2" stroke="none" x="140" y="52" width="80" height="152" rx="14"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="52" width="80" height="152" rx="14"/><rect x="140" y="52" width="80" height="152" rx="14"/><rect x="108" y="36" width="40" height="184" rx="20" fill="#161616"/><line x1="108" y1="98" x2="148" y2="98"/><line x1="108" y1="158" x2="148" y2="158"/></g><g fill="currentColor" stroke="none"><circle cx="72" cy="92" r="11"/><circle cx="72" cy="164" r="11"/><circle cx="184" cy="92" r="11"/><circle cx="184" cy="164" r="11"/></g></symbol><symbol id="t-herramienta" viewBox="0 0 256 256"><path fill="currentColor" opacity=".2" stroke="none" d="M44,64H164a16,16,0,0,1,16,16v28a16,16,0,0,1-16,16H44a12,12,0,0,1-12-12V76A12,12,0,0,1,44,64Z"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M44,64H164a16,16,0,0,1,16,16v28a16,16,0,0,1-16,16H44a12,12,0,0,1-12-12V76A12,12,0,0,1,44,64Z"/><path d="M180,76l24,8v20l-24,8"/><line x1="204" y1="94" x2="238" y2="94"/><path d="M84,124l14,72"/><path d="M128,124l-6,72"/><rect x="72" y="196" width="72" height="28" rx="8"/><line x1="64" y1="84" x2="64" y2="104"/></g></symbol><symbol id="t-lotes" viewBox="0 0 256 256"><g fill="currentColor" opacity=".2" stroke="none"><rect x="28" y="60" width="200" height="40" rx="10"/><rect x="28" y="108" width="200" height="40" rx="10"/><rect x="28" y="156" width="200" height="40" rx="10"/></g><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="60" width="200" height="40" rx="10"/><rect x="28" y="108" width="200" height="40" rx="10"/><rect x="28" y="156" width="200" height="40" rx="10"/></g><g fill="currentColor" stroke="none"><rect x="70" y="48" width="20" height="160" rx="5"/><rect x="166" y="48" width="20" height="160" rx="5"/></g></symbol><symbol id="t-remate" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.64,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.64-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.73,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.27,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.14,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.14,214.31,142.11ZM120,96a24,24,0,1,0-24,24A24,24,0,0,0,120,96ZM88,96a8,8,0,1,1,8,8A8,8,0,0,1,88,96Zm72,40a24,24,0,1,0,24,24A24,24,0,0,0,160,136Zm0,32a8,8,0,1,1,8-8A8,8,0,0,1,160,168Zm13.66-74.34-80,80a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="t-materiales" viewBox="0 0 256 256"><path fill="currentColor" opacity=".2" stroke="none" d="M72 56h144v144H72z"/><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M72 56h144v144H72"/><ellipse cx="72" cy="128" rx="32" ry="72" fill="#161616"/><ellipse cx="72" cy="128" rx="10" ry="22"/><line x1="140" y1="96" x2="188" y2="96"/><line x1="140" y1="128" x2="188" y2="128"/><line x1="140" y1="160" x2="168" y2="160"/></g></symbol><symbol id="t-todo" viewBox="0 0 256 256"><g fill="currentColor" opacity=".2" stroke="none"><rect x="40" y="40" width="72" height="72" rx="14"/><rect x="144" y="40" width="72" height="72" rx="14"/><rect x="40" y="144" width="72" height="72" rx="14"/><rect x="144" y="144" width="72" height="72" rx="14"/></g><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="40" width="72" height="72" rx="14"/><rect x="144" y="40" width="72" height="72" rx="14"/><rect x="40" y="144" width="72" height="72" rx="14"/><rect x="144" y="144" width="72" height="72" rx="14"/></g></symbol><symbol id="t-casa" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M216,116.69V216H152V152H104v64H40V116.69l82.34-82.35a8,8,0,0,1,11.32,0Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"/></symbol><symbol id="t-taller" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M232,120v72a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V120Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V80A16,16,0,0,0,224,64ZM96,56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM32,80H224v32H192v-8a8,8,0,0,0-16,0v8H80v-8a8,8,0,0,0-16,0v8H32ZM224,192H32V128H64v8a8,8,0,0,0,16,0v-8h96v8a8,8,0,0,0,16,0v-8h32v64Z"/></symbol><symbol id="t-obra" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M104,51.31V160H40V136A88,88,0,0,1,104,51.31Zm48,0V160h64V136A88,88,0,0,0,152,51.31Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z"/></symbol><symbol id="t-estrella" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M229.06,108.79l-48.7,42,14.88,62.79a8.4,8.4,0,0,1-12.52,9.17L128,189.09,73.28,222.74a8.4,8.4,0,0,1-12.52-9.17l14.88-62.79-48.7-42A8.46,8.46,0,0,1,31.73,94L95.64,88.8l24.62-59.6a8.36,8.36,0,0,1,15.48,0l24.62,59.6L224.27,94A8.46,8.46,0,0,1,229.06,108.79Z" opacity="0.2"/><path fill="currentColor" stroke="none" d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.8-4.5 6.5-.8z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 10.6L12 3.2l9 7.4"/><path d="M5.2 9v11.3h13.6V9"/><path d="M9.8 20.3v-5.8h4.4v5.8"/></symbol>
@@ -1252,19 +1371,13 @@ html:root{color-scheme:only light}
 <nav class="menu" id="menu" aria-label="Menú">
   <div class="menu-head"><svg class="logo-full" viewBox="0 0 373.7 85.2" role="img" aria-label="ALUCARD, aluminios y herrajes"><use href="#logo-completo"/></svg><button class="icon-btn" type="button" data-close aria-label="Cerrar menú"><svg class="ico"><use href="#i-x"/></svg></button></div>
   <div class="m-ways" role="group" aria-label="¿Qué buscas?">
-    <button type="button" data-way="obra"><span class="mc"><svg class="ico2" aria-hidden="true"><use href="#t-obra"/></svg></span><b>Obra</b><small>Cotiza por volumen</small></button>
     <button type="button" data-way="casa"><span class="mc"><svg class="ico2" aria-hidden="true"><use href="#t-casa"/></svg></span><b>Hogar</b><small>Puerta o ventana</small></button>
     <button type="button" data-way="taller"><span class="mc"><svg class="ico2" aria-hidden="true"><use href="#t-taller"/></svg></span><b>Taller</b><small>Lotes y kits</small></button>
+    <button type="button" data-way="obra"><span class="mc"><svg class="ico2" aria-hidden="true"><use href="#t-obra"/></svg></span><b>Obra</b><small>Cotiza por volumen</small></button>
   </div>
   <div id="menuCats"></div>
-  <details class="m-acc m-cont"><summary><span>Contacto</span></summary><ul>
-    <li><a href="https://wa.me/523232828267?text=Hola%20ALUCARD%2C%20vi%20su%20cat%C3%A1logo%20y%20quiero%20informes.%0ARef.%20%23MTF" data-umami-event="alucard-whatsapp-menu"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp (323) 282 82 67</span></a></li>
-    <li><a href="tel:+523232828267" data-umami-event="alucard-llamar-menu"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Llamar (323) 282 82 67</span></a></li>
-    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Amado%20Nervo%20305%20Sur%2C%20Tuxpan%2C%20Nayarit" data-umami-event="alucard-como-llegar-menu"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Cómo llegar: Amado Nervo #305 Sur, Tuxpan</span></a></li>
-    <li><a href="https://wa.me/523114469363?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20ALUCARD%20y%20quiero%20informes.%0ARef.%20%23MTF" data-umami-event="alucard-whatsapp-secundario-menu"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>También por WhatsApp (311) 446 93 63</span></a></li>
-    <li><a href="tel:+523231306603" data-umami-event="alucard-llamar-fabricacion-menu"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Fabricación e instalación (323) 130 66 03</span></a></li>
-  </ul></details>
   <ul class="m-links"><li><a href="#preguntas">Preguntas frecuentes</a></li></ul>
+  <div class="m-foot" role="group" aria-labelledby="mfT"><p class="mf-t" id="mfT">Contacto</p><ul class="mf-ic"><li><a href="https://wa.me/523232828267?text=Hola%20ALUCARD%2C%20vi%20su%20cat%C3%A1logo%20y%20quiero%20informes.%0ARef.%20%23MTF" data-umami-event="alucard-whatsapp-menu" aria-label="WhatsApp (323) 282 82 67"><span class="mfc wa"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span><small>WhatsApp</small></a></li><li><a href="tel:+523232828267" data-umami-event="alucard-llamar-menu" aria-label="Llamar al (323) 282 82 67"><span class="mfc"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><small>Llamar</small></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Amado%20Nervo%20305%20Sur%2C%20Tuxpan%2C%20Nayarit" data-umami-event="alucard-como-llegar-menu" aria-label="Cómo llegar: Amado Nervo #305 Sur, Tuxpan"><span class="mfc"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><small>Ubicación</small></a></li><li><a href="https://wa.me/523114469363?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20ALUCARD%20y%20quiero%20informes.%0ARef.%20%23MTF" data-umami-event="alucard-whatsapp-secundario-menu" aria-label="También por WhatsApp (311) 446 93 63"><span class="mfc wa"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span><small>WhatsApp 2</small></a></li><li><a href="tel:+523231306603" data-umami-event="alucard-llamar-fabricacion-menu" aria-label="Fabricación e instalación (323) 130 66 03"><span class="mfc"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg></span><small>Fabricación</small></a></li></ul></div>
 </nav>
 
 <main id="inicio">
@@ -1272,17 +1385,28 @@ html:root{color-scheme:only light}
     <img class="hero-img" src="assets/hero-aluminio.webp" alt="" width="1600" height="716" loading="lazy" decoding="async">
     <div class="wrap hero-in">
       <h1 id="t-hero">Aluminio y herrajes <span>con precio</span></h1>
-      <p class="lead"><span id="nPre">Más de</span> <b class="n-ex" id="nEx">400</b> productos con existencia</p>
+      <p class="lead"><span id="nPre">Más de</span> <b class="n-ex" id="nEx">500</b> productos con existencias</p>
     </div>
-    <div class="hero-cats"><div class="wrap"><div class="ctiles">
-        <a class="ctile dest lotes" href="#lotes" data-go="lotes"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-lotes"/></svg></span><span class="tx"><b>Lotes</b><small data-n="lotes"></small><span class="cta">Ver lotes<i aria-hidden="true">›</i></span></span></a>
-        <a class="ctile dest rem" href="#remate" data-go="remate"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-remate"/></svg></span><span class="tx"><b>Remate</b><small data-n="remate"></small><span class="cta">Ver remate<i aria-hidden="true">›</i></span></span></a>
-        <a class="ctile" href="#perfiles" data-go="perfiles"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-perfiles"/></svg></span><b>Perfiles</b><small data-n="perfiles"></small></a>
-        <a class="ctile" href="#herrajes" data-go="herrajes"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-herrajes"/></svg></span><b>Herrajes</b><small data-n="herrajes"></small></a>
-        <a class="ctile" href="#materiales" data-go="materiales"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-materiales"/></svg></span><b>Materiales</b><small data-n="materiales"></small></a>
-        <a class="ctile" href="#herramienta" data-go="herramienta"><span class="ti"><svg class="ico2" aria-hidden="true"><use href="#t-herramienta"/></svg></span><b>Herramienta</b><small data-n="herramienta"></small></a>
-      </div></div></div>
+    <div class="hero-q"><div class="wrap"><button type="button" class="hq" id="heroQ" aria-label="Buscar en el catálogo"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Busca por producto, medida o clave</span></button></div></div>
   </section>
+  <section class="cats-home" aria-labelledby="t-cats">
+    <div class="wrap"><div class="cblk">
+      <h2 class="cb-t" id="t-cats">Categorías</h2>
+      <div class="cb-dest">
+        <a class="cbd lotes" href="#lotes" data-go="lotes"><span class="cbi"><svg class="ico2" aria-hidden="true"><use href="#t-lotes"/></svg></span><span class="cbx"><b>Lotes</b><small data-n="lotes"></small></span><i class="cbv" aria-hidden="true">›</i></a>
+        <a class="cbd rem" href="#remate" data-go="remate"><span class="cbi"><svg class="ico2" aria-hidden="true"><use href="#t-remate"/></svg></span><span class="cbx"><b>Remate</b><small data-n="remate"></small></span><i class="cbv" aria-hidden="true">›</i></a>
+      </div>
+      <i class="cb-sep" aria-hidden="true"></i>
+      <div class="cb-cats">
+        <a class="cbk" href="#perfiles" data-go="perfiles"><span class="cbi"><svg class="ico2" aria-hidden="true"><use href="#t-perfiles"/></svg></span><b>Perfiles</b><small data-n="perfiles"></small></a>
+        <a class="cbk" href="#herrajes" data-go="herrajes"><span class="cbi"><svg class="ico2" aria-hidden="true"><use href="#t-herrajes"/></svg></span><b>Herrajes</b><small data-n="herrajes"></small></a>
+        <a class="cbk" href="#materiales" data-go="materiales"><span class="cbi"><svg class="ico2" aria-hidden="true"><use href="#t-materiales"/></svg></span><b>Materiales</b><small data-n="materiales"></small></a>
+        <a class="cbk" href="#herramienta" data-go="herramienta"><span class="cbi"><svg class="ico2" aria-hidden="true"><use href="#t-herramienta"/></svg></span><b>Herramienta</b><small data-n="herramienta"></small></a>
+      </div>
+      <a class="cb-all" href="#todo" data-go="todo"><span class="cbi"><svg class="ico2" aria-hidden="true"><use href="#t-todo"/></svg></span><span class="cbx"><b>Catálogo completo</b><small data-n="todo"></small></span><i class="cbv" aria-hidden="true">›</i></a>
+    </div></div>
+  </section>
+
 
 
   <section id="catalogo" aria-label="Catálogo">
@@ -1297,12 +1421,12 @@ html:root{color-scheme:only light}
       <div class="fin" id="fins" role="group" aria-label="Acabado"></div>
       <div class="rails" id="rails">
         <section class="rail" id="ofertas" aria-labelledby="t-ofe">
-          <div class="rail-h"><h2 id="t-ofe"><span class="dot" aria-hidden="true"></span>Liquidación</h2><small class="ofe-s">Precio de remate en pedidos desde $1,000 para recoger en tienda, $2,000 con envío en Tuxpan y aprox. $5,000 con envío fuera de Tuxpan.</small></div>
+          <div class="rail-h"><h2 id="t-ofe"><span class="dot" aria-hidden="true"></span>Liquidación</h2></div>
           <div class="rail-band"><button class="lnk2 rem-cta" type="button" data-rem-go><svg class="ico2" aria-hidden="true"><use href="#t-remate"/></svg><span>Ver todo el remate</span><i aria-hidden="true">›</i></button></div>
           <div class="rail-w"><button class="rail-nav prev" type="button" data-rn="-1" aria-label="Anteriores"><svg class="ico"><use href="#i-back"/></svg></button><div class="rail-t" id="ofeT"></div><button class="rail-nav next" type="button" data-rn="1" aria-label="Siguientes"><svg class="ico" style="transform:scaleX(-1)"><use href="#i-back"/></svg></button></div>
         </section>
         <section class="rail" id="vendidos" aria-labelledby="t-ven">
-          <div class="rail-h"><h2 id="t-ven">Los más vendidos</h2><small>Lo que más se vendió en la tienda del 17 de octubre al 28 de noviembre</small></div>
+          <div class="rail-h"><h2 id="t-ven">Más vendido</h2><small>Lo que más se vendió en la tienda del 17 de octubre al 28 de noviembre</small></div>
           <div class="rail-w"><button class="rail-nav prev" type="button" data-rn="-1" aria-label="Anteriores"><svg class="ico"><use href="#i-back"/></svg></button><div class="rail-t" id="venT"></div><button class="rail-nav next" type="button" data-rn="1" aria-label="Siguientes"><svg class="ico" style="transform:scaleX(-1)"><use href="#i-back"/></svg></button></div>
         </section>
         <section class="rail" id="lotes" aria-labelledby="t-lot">
@@ -1331,6 +1455,7 @@ html:root{color-scheme:only light}
       </div>
       <div class="fgrid" id="fgrid"></div>
       <div class="grid" id="grid" hidden></div>
+      <div class="uni" id="uni" hidden></div>
       <nav class="pager" id="pager" aria-label="Páginas" hidden></nav>
       <p class="empty" id="empty" hidden>No encontramos esa pieza en el catálogo. <a href="https://wa.me/523232828267?text=Hola%20ALUCARD%2C%20vi%20su%20cat%C3%A1logo%20y%20quiero%20informes.%0ARef.%20%23MTF" id="emptyWa">Pregúntanos por WhatsApp</a>: a veces la tenemos con otro nombre.</p>
       <button class="more" id="more" type="button" hidden>Ver más productos</button>
@@ -1340,7 +1465,7 @@ html:root{color-scheme:only light}
   <section class="faq" id="preguntas" aria-labelledby="t-faq">
     <div class="wrap">
       <div class="head"><h2 id="t-faq">Preguntas frecuentes</h2></div>
-      <details><summary>¿Venden medio tramo?</summary><p>Sí. Los perfiles se venden por tramo completo, normalmente de 6.10 m, y por medio tramo.</p></details>
+      <details><summary>¿Tienen mayoreo?</summary><p>Sí, y entre más volumen, mejor precio. Muchas piezas tienen precio de mayoreo desde 10 unidades, los lotes y kits ya vienen con descuento y para obra cotizamos por volumen. Mándanos tu lista por <a href="https://wa.me/523232828267?text=Hola%20ALUCARD%2C%20quiero%20precio%20de%20mayoreo%20para%20mi%20lista.%0ARef.%20%23MTF" data-umami-event="alucard-whatsapp-mayoreo">WhatsApp</a>.</p></details>
       <details><summary>¿Cómo pago?</summary><p>En efectivo en la tienda o por transferencia. Antes de pagar te confirmamos por WhatsApp la existencia y el total.</p></details>
       <details><summary>¿El precio y la existencia están al día?</summary><p>Sí. Se actualizan con el registro de la tienda; el último corte es del 28 de noviembre. El precio de la página es el mismo en la tienda mientras haya existencia; si algo se agotó, te avisamos antes de cobrar.</p></details>
       <details><summary>¿Fabrican e instalan?</summary><p>Sí: fabricación e instalación con vidrios y aluminios. Puertas, cubiertas, vidrios templados, cocinas, closets y pasamanos. Pregunta al <a href="tel:+523231306603" data-umami-event="alucard-llamar-fabricacion">(323) 130 66 03</a>.</p></details>
@@ -1447,6 +1572,22 @@ const MAY = {tope: 100, n: 10}, REMIN = {tienda: 1000, tux: 2000, fuera: 5000};
 const REMTXT = "Precio de remate en pedidos desde $1,000 para recoger en tienda, $2,000 con envío en Tuxpan y aprox. $5,000 con envío fuera de Tuxpan.";
 const MATS = new Set(["plastico", "policarbonato", "tela", "vinil", "felpa", "silicon", "cintas"]);
 let mat = false;
+/* v26 · grupos del catálogo: cada producto en uno solo (Herrajes ya no repite los materiales) */
+const UNI = [["perfiles", "Perfiles", "#t-perfiles"], ["herrajes", "Herrajes", "#t-herrajes"], ["materiales", "Materiales", "#t-materiales"], ["herramienta", "Herramienta", "#t-herramienta"]];
+function enGrupo(t, k) { return k === "materiales" ? MATS.has(t.f.id) : (t.f.c === VIEWS[k] && !(k === "herrajes" && MATS.has(t.f.id))); }
+function catDe(f) { return MATS.has(f.id) ? "Materiales" : f.c; }
+function miniCard(t) {
+  const pv = t.v.filter(v => v[2]); let best = null; pv.forEach(v => { if (!best || pVis(v) < pVis(best)) best = v; });
+  const many = new Set(pv.map(v => pVis(v))).size > 1;
+  return `<button class="mini${gangaV(best) ? " ganga" : ""}" type="button" data-type="${t.id}" aria-label="${esc(t.n)}"><span class="mi-img">${artSmall(t, t.v)}</span><span class="mi-n">${esc(t.n)}</span><span class="mi-p${best && esRem(best) ? " rem" : ""}">${best ? (many ? "<small>desde</small> " : "") + mx(pVis(best)) : "<small>Precio por WhatsApp</small>"}</span>${best && mayN(best) ? `<span class="mi-m">Mayoreo ${mx(best[2])}</span>` : ""}</button>`;
+}
+function drawUni() {
+  const U = $("#uni"); if (!U) return;
+  U.innerHTML = UNI.map(([k, n, ic]) => { const ts = T.filter(t => enGrupo(t, k)).sort((a, b) => (b.disp - a.disp) || a.id - b.id);
+    return `<section class="uni-g" id="uni-${k}" aria-label="${n}"><div class="uni-h"><span class="uni-i"><svg class="ico2" aria-hidden="true"><use href="${ic}"/></svg></span><span class="uni-tt"><h2>${n}</h2><small>${ts.length} productos</small></span><button class="uni-all" type="button" data-go="${k}" aria-label="Ver todo ${n}">Ver todo<i aria-hidden="true">›</i></button></div><div class="rail-w uni-w"><button class="rail-nav prev" type="button" data-rn="-1" aria-label="Anteriores en ${n}"><svg class="ico"><use href="#i-back"/></svg></button><div class="rail-t uni-t">${ts.map(miniCard).join("")}</div><button class="rail-nav next" type="button" data-rn="1" aria-label="Siguientes en ${n}"><svg class="ico" style="transform:scaleX(-1)"><use href="#i-back"/></svg></button></div></section>`; }).join("");
+  U.querySelectorAll(".rail-t").forEach(tr => tr.addEventListener("scroll", () => requestAnimationFrame(railNav), {passive: true}));
+  railNav();
+}
 function esMay(v) { return !!(v && v[5] && v[2] && v[4] && v[4] > v[2] && v[4] < MAY.tope); }
 function mayN(v) { return esMay(v) ? (v[3] >= MAY.n ? MAY.n : (v[3] >= 2 ? v[3] : 0)) : 0; }
 function esRem(v) { return !!(v && v[5] && v[2] && v[4] && v[4] > v[2] && !esMay(v)); }
@@ -1508,10 +1649,12 @@ VEND.forEach((c, i) => { RANK[c] = VEND.length - i; });
 T.forEach(t => { t.r = Math.max(0, ...t.v.map(v => RANK[v[1]] || 0)); });   /* v21 · «Más vendidos» con ventas reales del libro */
 const N_EX = T.reduce((s, t) => s + t.v.filter(v => v[3] > 0).length, 0), N_REM = T.reduce((s, t) => s + t.v.filter(v => v[5]).length, 0);
 /* v22 · productos con existencia + lotes y kits que se compran (cada uno es un producto del catálogo); nunca más de lo que hay */
+/* v27 · cifra de la portada declarada por Kevin (29-nov 17:27). La cuenta del catálogo sigue en nRed(). */
+const LEAD_D = ["Más de", 500];
 function nRed() { let nl = 0; try { nl = LT.filter(l => l.n > 0 && l.items.length).length; } catch (e) {} const N = N_EX + nl, c = Math.round(N / 100) * 100;
   if (N > c && c >= 100) return ["Más de", c, N]; if (N < c && c - N <= 20) return ["Casi", c, N]; return ["", N, N]; } { const nr = $("#nRem"); if (nr) nr.textContent = N_REM; }
 const N_PROV = T.reduce((s, t) => s + t.v.filter(v => v[5] === "P" || v[5] === "M").length, 0); try { $("#nProv").textContent = N_PROV; } catch (e) {}
-setTimeout(() => { try { { const r = nRed(), np = $("#nPre"); if (np) { np.textContent = r[0]; np.hidden = !r[0]; } cuenta($("#nEx"), r[1]); } cuenta($("#nRem"), N_REM); } catch (e) {} }, 250);
+setTimeout(() => { try { { const r = LEAD_D, np = $("#nPre"); if (np) { np.textContent = r[0]; np.hidden = !r[0]; } cuenta($("#nEx"), r[1]); } cuenta($("#nRem"), N_REM); } catch (e) {} }, 250);
 let cat = "Todo", sub = "", fin = "", q = "", rem = false, view = "fam", sortBy = "disp", shown = 0, res = [];
 
 /* ---------- pedido ---------- */
@@ -1608,6 +1751,7 @@ const hitW = (t, a) => a.length <= 2 ? (t.words.has(a) || (/\d/.test(a) && [...t
 function match(t) {
   if (cat !== "Todo" && t.f.c !== cat) return false;
   if (mat && !MATS.has(t.f.id)) return false;
+  if (cat === "Herrajes" && MATS.has(t.f.id)) return false;
   if (sub && t.s !== sub) return false;
   if (fin && !(t.f.c === "Perfiles" && t.v.some(v => v[6] === fin))) return false;
   if (rem && !t.rem) return false;
@@ -1645,20 +1789,30 @@ function famCard(f, ts) {
   return `<article class="fam"><button class="fam-pic" type="button" data-fam="${f.id}" aria-label="Ver fotos, tipos y existencias de ${esc(f.n)}">${famArt(f, ts)}${(() => { const b = ts.flatMap(t => vis(t)).filter(v => v[5]).sort((a, c) => clRank(c) - clRank(a))[0]; return b ? `<span class="tag ${b[5]}">${CLS[b[5]]}</span>` : ""; })()}</button><div class="fam-h"><h3><button type="button" data-fam="${f.id}">${esc(f.n)}</button></h3><p>${ts.length === 1 ? "1 tipo" : ts.length + " tipos"}${min ? ` · desde ${mx(min)}` : ""}</p><button class="lnk" type="button" data-fam="${f.id}" tabindex="-1">${f.t.some(t => t.v.some(v => v[7])) ? "Ver fotos y existencias" : "Ver tipos y existencias"} ›</button></div><div class="tchips">${chips}${more}</div></article>`;
 }
 const acabTxt = (t, v) => v[0] === "Único" ? "" : (t.f.c === "Perfiles" ? "Acabado " + v[0].toLowerCase() : v[0]);
+/* v27 · paleta de colores sobre la foto de la tarjeta */
+function palHTML(t, vs) {
+  const cols = [...new Set(vs.map(v => v[6] || v[0]).filter(c => sw(c)))];
+  if (cols.length) { const nom = cols.slice(0, 6).map(c => c.toLowerCase()).join(", ");
+    return `<span class="pal" role="img" aria-label="${cols.length > 1 ? "Acabados" : "Acabado"}: ${esc(nom)}${cols.length > 6 ? " y más" : ""}">${cols.slice(0, 6).map(c => `<i style="background:${sw(c)}" title="${esc(c)}"></i>`).join("")}${cols.length > 6 ? `<b>+${cols.length - 6}</b>` : ""}</span>`; }
+  const u = vs.length === 1 ? vs[0] : null, a = u && u[0] !== "Único" ? u[0] : "";
+  return a ? `<span class="pal txt">${esc(a)}</span>` : "";
+}
 const acabHTML = (t, v) => { const a = acabTxt(t, v); return a ? `<p class="acab">${sw(v[6]) ? `<i style="background:${sw(v[6])}"></i>` : ""}${esc(a)}</p>` : ""; };
 const quedanHTML = (t, v) => v[3] > 0 && v[3] <= 10 ? `<p class="quedan${v[3] <= 3 ? " ya" : ""}"><i></i>Quedan ${v[3] <= 3 ? "solo " : ""}${fq(v[3])} ${unitQ(t.u, v[3])}</p>` : "";
 const stockHTML = (t, v) => v[3] > 0 && v[3] <= 10 ? quedanHTML(t, v) : `<div class="meta"><span class="st${v[3] > 0 ? " on" : ""}">${exTxt(t, v)}</span></div>`;
-const antesHTML = (v, conPct) => v[4] && v[2] && v[4] > v[2] ? `<div class="antes"><span>Antes <s>${mx(v[4])}</s></span><b>${mx(r2(v[4] - v[2]))} de ahorro${conPct ? " · −" + Math.round((1 - v[2] / v[4]) * 100) + "%" : ""}</b></div>` : "";
+const antesHTML = (v, conPct) => v[4] && v[2] && v[4] > v[2] ? `<div class="antes"><s><span class="vh">Antes </span>${mx(v[4])}</s><b>${mx(r2(v[4] - v[2]))} de ahorro${conPct ? " · −" + Math.round((1 - v[2] / v[4]) * 100) + "%" : ""}</b></div>` : "";
 function prodCard(t) {
   const vs = vis(t), pv = vs.filter(v => v[2]); let best = null; pv.forEach(v => { if (!best || pVis(v) < pVis(best)) best = v; });
   const many = new Set(pv.map(v => pVis(v))).size > 1, ex = vs.filter(v => v[3] > 0), uno = vs.length === 1 ? vs[0] : null;
   const cols = [...new Set(vs.map(v => v[6]).filter(c => sw(c)))].slice(0, 6);
   const sub = uno ? acabHTML(t, uno) : (cols.length > 1 ? `<div class="dots">${cols.map(c => `<i style="background:${sw(c)}" title="${esc(c)}"></i>`).join("")}<span>${vs.length} ${t.f.c === "Perfiles" ? "acabados" : "opciones"}</span></div>` : "");
-  const price = best ? `<div class="pz">${many ? '<small class="pre">desde</small>' : ""}<span class="price${esRem(best) ? " rem" : ""}">${mx(pVis(best))}</span><small>MXN por ${unitTxt(t.u)}</small></div>${esMay(best) ? mayHTML(t, best) : antesHTML(best, true)}` : `<div class="price ask">Precio por WhatsApp</div>`;
+  const price = best ? `<div class="pz">${many ? '<small class="pre">desde</small>' : ""}<span class="price${esRem(best) ? " rem" : ""}">${mx(pVis(best))}</span><small>por ${unitTxt(t.u)}</small></div>${esMay(best) ? mayHTML(t, best) : antesHTML(best, true)}` : `<div class="price ask">Precio por WhatsApp</div>`;
   const stock = uno && uno[3] > 0 && uno[3] <= 10 ? quedanHTML(t, uno) : `<div class="meta"><span class="st${ex.length ? " on" : ""}">${uno ? exTxt(t, uno) : (ex.length ? (ex.length === vs.length ? "Con existencia" : `${ex.length} de ${vs.length} con existencia`) : "Sobre pedido")}</span></div>`;
-  return `<article class="card${gangaV(best) ? " ganga" : ""}"><button class="pic" type="button" data-type="${t.id}" aria-label="Ver ${esc(t.n)}" tabindex="-1">${artSmall(t, vs)}${(() => { const b = vs.filter(v => v[5] && !esMay(v)).sort((a, c) => clRank(c) - clRank(a))[0]; return b ? `<span class="tag ${b[5]}">${CLS[b[5]]}</span>` : (vs.some(v => mayN(v)) ? '<span class="tag mm">Mayoreo</span>' : ""); })()}${vs.some(v => STAR.has(v[1])) ? STARB : ""}</button><div class="body"><h3><button type="button" data-type="${t.id}">${esc(t.n)}</button></h3>${sub}${price}${stock}${vs.length > 1 ? `<button class="add wide opc" type="button" data-add="${t.id}" aria-label="Agregar ${esc(t.n)}: elige la opción"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span></button>` : `<button class="add wide" type="button" data-add="${t.id}" aria-label="Agregar ${esc(t.n)}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span><span class="t2">Agregado ✓</span></button>`}</div></article>`;
+  return `<article class="card${gangaV(best) ? " ganga" : ""}"><button class="pic" type="button" data-type="${t.id}" aria-label="Ver ${esc(t.n)}" tabindex="-1">${artSmall(t, vs)}${(() => { const b = vs.filter(v => v[5] && !esMay(v)).sort((a, c) => clRank(c) - clRank(a))[0]; return b ? `<span class="tag ${b[5]}">${CLS[b[5]]}</span>` : (vs.some(v => mayN(v)) ? '<span class="tag mm">Mayoreo</span>' : ""); })()}${vs.some(v => STAR.has(v[1])) ? STARB : ""}${palHTML(t, vs)}</button><div class="body"><h3><button type="button" data-type="${t.id}">${esc(t.n)}</button></h3>${price}${vs.length > 1 ? `<button class="add wide opc" type="button" data-add="${t.id}" aria-label="Agregar ${esc(t.n)}: elige la opción"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span></button>` : `<button class="add wide" type="button" data-add="${t.id}" aria-label="Agregar ${esc(t.n)}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span><span class="t2">Agregado ✓</span></button>`}</div></article>`;
 }
 function render(reset) {
+  const UN = $("#uni"); if (UN) UN.hidden = VW !== "todo";
+  if (VW === "todo") { $("#rails").hidden = true; $("#grid").hidden = true; $("#pager").hidden = true; $("#empty").hidden = true; $("#count").textContent = T.length + " productos"; head(); drawUni(); return; }
   if (!VW || VW === "lotes") { $("#grid").hidden = true; $("#pager").hidden = true; $("#empty").hidden = true; $("#rails").hidden = false; return; }
   $("#rails").hidden = true; $("#grid").hidden = false; $("#sort").hidden = false;
   if (reset || !res) { res = list(); PG = 1; }
@@ -1686,7 +1840,7 @@ function chips() {
 }
 function menuCats() {
   const it = (k, n, cls) => `<li><a${cls ? ` class="${cls}"` : ""} href="#${k}" data-go="${k}">${n}<small>${tileTxt(k)}</small></a></li>`;
-  $("#menuCats").innerHTML = `<details class="m-acc m-cat"><summary><span>Catálogo</span><small>${T.length} productos</small></summary><ul>${[["perfiles", "Perfiles"], ["herrajes", "Herrajes"], ["materiales", "Materiales"], ["herramienta", "Herramienta"], ["todo", "Todo el catálogo"]].map(([k, n]) => it(k, n)).join("")}</ul></details><ul class="m-links">${it("remate", "Liquidación y remate", "rem-l")}${it("lotes", "Lotes y kits")}${it("arma", "★ Arma tu lote", "rem-l")}</ul>`;
+  $("#menuCats").innerHTML = `<details class="m-acc m-cat"><summary><span>Catálogo</span><small>${T.length} productos</small></summary><ul>${[["perfiles", "Perfiles"], ["herrajes", "Herrajes"], ["materiales", "Materiales"], ["herramienta", "Herramienta"], ["todo", "Catálogo completo"]].map(([k, n]) => it(k, n)).join("")}</ul></details><ul class="m-links">${it("remate", "Liquidación y remate", "rem-l")}${it("lotes", "Lotes y kits")}${it("arma", "★ Arma tu lote", "rem-l")}</ul>`;
 }
 function setCat(v) { const kk = CATK[v]; if (kk && VW !== kk) { navGo(kk); return; } cat = v; sub = ""; if (cat !== "Perfiles") fin = ""; chips(); render(true); }
 function setRem(v) { if (v && VW !== "remate") { navGo("remate"); return; } rem = v; sortBy = v ? "prio" : "disp"; $("#sort").value = sortBy; chips(); render(true); if (v) track("alucard-remate-ver"); }
@@ -1729,7 +1883,7 @@ const defV = t => (fin && t.v.find(v => v[6] === fin)) || (rem && t.v.find(v => 
 function pick(t, v) { B.t = t; B.sel = v || defV(t); B.qty = 1; B.mts = ""; }
 function buyBox() {
   const t = B.t, v = B.sel, u = t.u, multi = t.v.length > 1, may = esMay(v), pct = esRem(v) ? Math.round((1 - v[2] / v[4]) * 100) : 0;
-  const pb = `<div class="pb">${v[5] ? `<span class="tag ${may ? "mm" : v[5]}">${clTxt(v)}${pct ? ` · −${pct}%` : ""}</span>` : ""}<div class="pline">${v[2] ? `<span class="price xl${esRem(v) ? " rem" : ""}">${mx(pVis(v))}<small>/${unitTxt(u)}</small></span>${esRem(v) ? `<s class="was2">${mx(v[4])}</s>` : ""}` : `<span class="price ask">Precio por WhatsApp</span>`}</div>${may ? mayHTML(t, v, B.qty) : ""}${esRem(v) ? `<p class="remtxt">${REMTXT}</p>` : ""}<div class="stock${v[3] > 0 ? " on" : ""}">${exTxt(t, v)}${multi ? "" : ` · clave ${v[1]}`}</div>${STAR.has(v[1]) ? STARN : ""}</div>`;
+  const pb = `<div class="pb">${v[5] ? `<span class="tag ${may ? "mm" : v[5]}">${clTxt(v)}${pct ? ` · −${pct}%` : ""}</span>` : ""}<div class="pline">${v[2] ? `<span class="price xl${esRem(v) ? " rem" : ""}">${mx(pVis(v))}<small>/${unitTxt(u)}</small></span>${esRem(v) ? `<s class="was2">${mx(v[4])}</s>` : ""}` : `<span class="price ask">Precio por WhatsApp</span>`}</div>${may ? mayHTML(t, v, B.qty) : ""}<div class="stock${v[3] > 0 ? " on" : ""}">${exTxt(t, v)}${multi ? "" : ` · clave ${v[1]}`}</div>${STAR.has(v[1]) ? STARN : ""}</div>`;
   const opts = multi ? `<span class="lbl" id="lblV">${t.f.c === "Perfiles" ? "Acabado" : "Elige"}</span><div class="opts" role="group" aria-labelledby="lblV">${t.v.map(o => `<button class="opt${gangaV(o) ? " ganga" : ""}" type="button" aria-pressed="${o === v}" data-v="${o[1]}">${sw(o[6]) ? `<i style="background:${sw(o[6])}"></i>` : ""}<span class="n">${esc(o[0])}<span class="s${o[3] > 0 ? " on" : ""}">${exTxt(t, o)} · clave ${o[1]}</span></span><span class="p${esRem(o) ? " rem" : ""}">${o[2] ? mx(pVis(o)) : "Pregunta"}${esRem(o) ? `<s>${mx(o[4])}</s>` : (mayN(o) ? `<small>may. ${mx(o[2])}</small>` : "")}</span></button>`).join("")}</div>` : "";
   const calc = u === "Tramo" ? `<div class="calc"><label for="mts">¿Cuántos metros necesitas?</label><div class="calc-row"><input id="mts" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 9.5" value="${esc(B.mts)}"><output id="calcOut" for="mts"></output></div><button class="use" type="button" id="calcUse" hidden></button><p class="hint">Cuenta con tramo de ${TRAMO_M.toFixed(2)} m y medio tramo; confírmalo al pedir.</p></div>` : "";
   return `${pb}${opts}${calc}<span class="lbl">Cantidad (${unitQ(u, 2)})</span><div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output aria-live="polite">${fq(B.qty)}</output><button type="button" data-q="1" aria-label="Más">+</button>${v[2] ? `<span class="tot">${mx(r2((may ? pMay(v, B.qty) : v[2]) * B.qty))}</span>` : ""}</div><button class="big add-o" type="button" data-addsel><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Agregar al carrito</button><div class="row2"><a class="ghost" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola ALUCARD, pregunto por: " + fullName(t, v) + " (clave " + v[1] + ").\nRef. #MTF")}" data-umami-event="alucard-whatsapp-producto"><svg class="ico"><use href="#i-wa"/></svg>Preguntar</a><button class="ghost" type="button" data-share><svg class="ico"><use href="#i-share"/></svg>Compartir</button></div>`;
@@ -1797,7 +1951,7 @@ function drawGal() {
 const galIndex = () => { const tr = $("#galT"); return tr ? Math.max(0, Math.min(GAL.length - 1, Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)))) : 0; };
 function drawInfo() {
   const t = B.t;
-  $("#pgInfo").innerHTML = `<p class="crumb"><button type="button" data-cat-go="${esc(FAM.c)}" aria-label="Ver todo ${esc(FAM.c)}">${esc(FAM.c)}</button> › ${esc(FAM.n)}</p><h1>${esc(t.n)}</h1><div class="sub2">Se vende por ${unitTxt(t.u)}${t.s ? ` · ${esc(t.s)}` : ""}${t.fab ? ` · núm. de perfil ${esc(t.fab)}` : ""}</div>${buyBox()}<p class="pg-desc"><b>${esc(FAM.n)}.</b> ${esc(FAM.d)}</p>`;
+  $("#pgInfo").innerHTML = `<p class="crumb"><button type="button" data-cat-go="${esc(catDe(FAM))}" aria-label="Ver todo ${esc(catDe(FAM))}">${esc(catDe(FAM))}</button> › ${esc(FAM.n)}</p><h1>${esc(t.n)}</h1><div class="sub2">Se vende por ${unitTxt(t.u)}${t.s ? ` · ${esc(t.s)}` : ""}${t.fab ? ` · núm. de perfil ${esc(t.fab)}` : ""}</div>${buyBox()}<p class="pg-desc"><b>${esc(FAM.n)}.</b> ${esc(FAM.d)}</p>`;
   upCalc(page);
 }
 function drawTable() {
@@ -2191,7 +2345,7 @@ function openWay(k) { track("alucard-entrada", {tipo: k}); if (k === "taller") o
 const OFE = (() => { const o = []; T.forEach(t => t.v.forEach(v => { if (v[5] === "M" && v[2] && v[3] > 0 && !esMay(v)) o.push({t, v}); }));
   return o.sort((a, b) => clRank(b.v) - clRank(a.v) || b.v[2] * b.v[3] - a.v[2] * a.v[3]).slice(0, 24); })();
 function ofeCard(o) { const {t, v} = o, pct = esRem(v) ? Math.round((1 - v[2] / v[4]) * 100) : 0, nm = esc(fullName(t, v));
-  return `<article class="ofe${gangaV(v) ? " ganga" : ""}"><button class="pic" type="button" data-ov="${v[1]}" aria-label="Ver ${nm}" tabindex="-1">${artSmall(t, [v])}${pct ? `<span class="pct">−${pct}%</span>` : ""}</button><div class="body"><h3><button type="button" data-ov="${v[1]}">${esc(t.n)}</button></h3>${acabHTML(t, v)}<div class="pz"><span class="price${pct ? "" : " np"}">${mx(pVis(v))}</span><small>MXN por ${unitTxt(t.u)}</small></div>${esMay(v) ? mayHTML(t, v) : antesHTML(v, false)}${stockHTML(t, v)}<button class="add wide" type="button" data-oadd="${v[1]}" aria-label="Agregar ${nm}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span><span class="t2">Agregado ✓</span></button></div></article>`; }
+  return `<article class="ofe${gangaV(v) ? " ganga" : ""}"><button class="pic" type="button" data-ov="${v[1]}" aria-label="Ver ${nm}" tabindex="-1">${artSmall(t, [v])}${pct ? `<span class="pct">−${pct}%</span>` : ""}${palHTML(t, [v])}</button><div class="body"><h3><button type="button" data-ov="${v[1]}">${esc(t.n)}</button></h3><div class="pz"><span class="price${pct ? "" : " np"}">${mx(pVis(v))}</span><small>por ${unitTxt(t.u)}</small></div>${esMay(v) ? mayHTML(t, v) : antesHTML(v, false)}<button class="add wide" type="button" data-oadd="${v[1]}" aria-label="Agregar ${nm}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="t1">Agregar<span class="xl"> al carrito</span></span><span class="t2">Agregado ✓</span></button></div></article>`; }
 const VEN = VEND.map(c => V[c]).filter(o => o && o.v[2] && o.v[3] > 0).slice(0, 16).map(o => ({t: o.t, v: o.v}));
 function drawVen() { const tr = $("#venT"); if (!tr) return; const so = $("#vendidos"); if (so) so.hidden = !VEN.length; tr.innerHTML = VEN.map(ofeCard).join(""); railNav(); }
 function drawOfe() { const tr = $("#ofeT"); if (!tr) return; const so = $("#ofertas"); if (so) so.hidden = !OFE.length; tr.innerHTML = OFE.map(ofeCard).join(""); railNav(); }
@@ -2298,10 +2452,10 @@ try { const an = $("#armaN"); if (an) an.textContent = T.filter(t => t.v.some(v 
 /* ---------- v18 · páginas: inicio, perfiles, herrajes, herramienta, remate, resultados y lotes (15 por hoja) ---------- */
 let VW = "", PG = 1, QUPD = () => {}; const POR = 15, homeY = {y: 0};
 const VIEWS = {perfiles: "Perfiles", herrajes: "Herrajes", herramienta: "Herramienta"};
-const CATK = {Perfiles: "perfiles", Herrajes: "herrajes", Herramienta: "herramienta"};
+const CATK = {Perfiles: "perfiles", Herrajes: "herrajes", Herramienta: "herramienta", Materiales: "materiales"};
 const NAV = [["todo", "Todo"], ["perfiles", "Perfiles"], ["herrajes", "Herrajes"], ["materiales", "Materiales"], ["herramienta", "Herramienta"], ["lotes", "Lotes"], ["remate", "Remate"]];
 function tileTxt(k) {
-  if (VIEWS[k]) { const n = T.filter(t => t.f.c === VIEWS[k]).length; return n + (n === 1 ? " producto" : " productos"); }
+  if (VIEWS[k]) { const n = T.filter(t => enGrupo(t, k)).length; return n + (n === 1 ? " producto" : " productos"); }
   if (k === "remate") { const n = T.filter(t => t.rem).length; return n + (n === 1 ? " producto" : " productos"); }
   if (k === "materiales") { const n = T.filter(t => MATS.has(t.f.id)).length; return n + (n === 1 ? " producto" : " productos"); }
   if (k === "todo") return T.length + " productos";
@@ -2313,10 +2467,10 @@ function head() {
   const T1 = $("#catT"), S1 = $("#catS"), C1 = $("#crumbT"); if (!T1) return;
   let a = "", b = "";
   if (VIEWS[VW]) a = VIEWS[VW];
-  else if (VW === "remate") { a = "Remate"; b = "Liquidación, precio de proveedor y descuentos, hasta agotar existencias. " + REMTXT; }
+  else if (VW === "remate") { a = "Remate"; b = "Liquidación, precio de proveedor y descuentos, hasta agotar existencias."; }
   else if (VW === "buscar") { a = "Resultados"; b = q ? `para «${q.trim()}»` : ""; }
   else if (VW === "materiales") { a = "Materiales"; b = "Plástico, policarbonato, tela mosquitero, vinil, felpa, silicón y cintas"; }
-  else if (VW === "todo") { a = "Todo el catálogo"; b = "Perfiles, herrajes, materiales y herramienta"; }
+  else if (VW === "todo") { a = "Catálogo completo"; b = `${T.length} productos en 4 grupos. Desliza cada grupo para ver más o toca «Ver todo».`; }
   else if (VW === "arma") { a = "Arma tu lote"; b = "Junta $20,000 en tu carrito y los productos ★ bajan 5% abajo del precio de proveedor; con más de $50,000, 10%. Oferta única."; }
   else if (VW === "lotes") { a = "Lotes y kits para taller"; b = "De $10,000 a $20,000 cada uno. ¿Quieres más de un lote o toda la línea? Pídelo por privado."; }
   T1.textContent = a; S1.textContent = b; S1.hidden = !b; if (C1) C1.textContent = a; $("#catHead").classList.toggle("rem", VW === "remate"); try { aprog(); } catch (e) {}
@@ -2332,7 +2486,7 @@ function setView(k, how) {
   if (k !== "buscar") { $("#q").value = q; $("#qx").style.display = q ? "block" : "none"; }
   sub = ""; if (cat !== "Perfiles") fin = ""; star = k === "arma"; mat = k === "materiales";
   sortBy = rem ? "prio" : "disp"; $("#sort").value = sortBy;
-  const bd = document.body; bd.classList.toggle("v-home", !k); bd.classList.toggle("v-cat", !!k && k !== "lotes"); bd.classList.toggle("v-lotes", k === "lotes");
+  const bd = document.body; bd.classList.toggle("v-home", !k); bd.classList.toggle("v-todo", k === "todo"); bd.classList.toggle("v-cat", !!k && k !== "lotes"); bd.classList.toggle("v-lotes", k === "lotes");
   const st = {d: 0, v: k}, url = k ? "#" + k : BASE;
   try { if (how === "push") history.pushState(st, "", url); else if (how === "replace") history.replaceState(st, "", url); } catch (e) {}
   chips(); head(); render(true);
@@ -2363,6 +2517,7 @@ try { (() => {
   qi.addEventListener("input", () => { if (q && VW !== "buscar") setView("buscar", "push"); else if (!q && VW === "buscar") setView("", "replace"); else if (VW === "buscar") head(); });
   QUPD = upd; upd();
 })(); } catch (e) { fallo("buscador v17", e); }
+try { $("#heroQ").addEventListener("click", () => { const L = $("#lupa"); if (!document.documentElement.classList.contains("qon") && L) L.click(); else { try { $("#q").focus(); } catch (e) {} } track("alucard-buscador-portada"); }); } catch (e) { fallo("buscador de la portada", e); }
 [["filtros", chips], ["menú", menuCats], ["ofertas", drawOfe], ["vendidos", drawVen], ["catálogo", () => render(true)], ["pedido", totals], ["enlace", () => fromHash(location.hash)]].forEach(([p, f]) => { try { f(); } catch (e) { fallo(p, e); } });
 })();
 </script>
