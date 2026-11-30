@@ -1,0 +1,8 @@
+# ALUCARD · intermediario (Cloudflare Worker) entre el libro de tienda, la página interna y el catálogo.
+# Secretos (no van aquí; se ponen en Cloudflare › alucard-publica › Configuración › Variables y secretos):
+#   GITHUB_TOKEN  llave fina de GitHub con «Contents: Read and write» solo en certeza-operativa
+#   CLAVE_TIENDA  contraseña de la tienda (10 caracteres o más, sin acentos)
+name = "alucard-publica"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
