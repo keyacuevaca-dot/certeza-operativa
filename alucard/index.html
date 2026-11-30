@@ -1551,23 +1551,41 @@ const WA = "523232828267", TRAMO_M = 6.10;
 const F = JSON.parse(document.getElementById("data").textContent);
 /* v29 · existencias y precios del día. existencias.js lo escribe la página interna (alucard/interno/) y solo trae lo que cambió
    contra lo incrustado: por clave {e: existencia, t: precio de tienda, o: precio bajo de oferta; 0 la quita}.
-   Si falta, viene mal o es más viejo que BASE_CORTE, queda lo incrustado. Una oferta solo se muestra si queda abajo del precio de tienda. */
+   Si falta, viene mal o es más viejo que BASE_CORTE, queda lo incrustado. Una oferta solo se muestra si queda abajo del precio de tienda.
+   v30 · productos nuevos en «n»: {c: clave, f: familia, n: nombre, u: unidad, s: línea, k: color, m: medida, e, t, i: imagen}. Entran en su familia junto a
+   los de su línea; si el nombre ya existe, como un color más. Con ?previa=1 se usa lo que la página interna dejó en este navegador. */
 const BASE_CORTE = "2026-11-28 23:59";
+const NIMG = [], PVIMG = {};
 const CORTE = (() => { const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-  let c = BASE_CORTE, n = 0;
-  try { const X = window.ALUCARD_EXIST, num = x => typeof x === "number" && isFinite(x) && x >= 0;
-    if (X && X.p && typeof X.p === "object" && typeof X.corte === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(X.corte) && X.corte >= BASE_CORTE) {
-      F.forEach(f => f.t.forEach(t => t.v.forEach(v => { const o = X.p[v[1]]; if (!o || typeof o !== "object") return;
+  let c = BASE_CORTE, n = 0, pv = false;
+  try { let X = window.ALUCARD_EXIST; const num = x => typeof x === "number" && isFinite(x) && x >= 0, txt = (x, m) => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, m) : "";
+    try { if (/[?&]previa=1(&|$)/.test(location.search)) { const P = JSON.parse(localStorage.getItem("alucard-previa") || "null");
+      if (P && P.x && typeof P.x === "object") { X = P.x; pv = true; if (P.img && typeof P.img === "object") Object.keys(P.img).forEach(k => { if (/^n\d+$/.test(k) && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(P.img[k])) PVIMG[k] = P.img[k]; }); } } } catch (e) {}
+    if (X && typeof X === "object" && typeof X.corte === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(X.corte) && X.corte >= BASE_CORTE) {
+      if (Array.isArray(X.n)) { const hay = new Set(), ORD = ["Blanco", "Natural", "Negro", "Negro textura", "Champagne", "Madera"]; F.forEach(f => f.t.forEach(t => t.v.forEach(v => hay.add(v[1]))));
+        X.n.forEach(o => { if (!o || typeof o !== "object" || !Number.isInteger(o.c) || o.c <= 0 || hay.has(o.c)) return;
+          const f = F.find(x => x.id === o.f), nom = txt(o.n, 90); if (!f || !nom) return;
+          const col = txt(o.k, 30), med = txt(o.m, 30), v = [[col, med].filter(Boolean).join(" · ") || "Único", o.c, num(o.t) ? o.t : 0, num(o.e) ? o.e : 0, 0, "", col, 0];
+          let t = f.t.find(x => x.n === nom);
+          if (t) { const k = ORD.indexOf(col); let i = -1; if (k >= 0) i = t.v.findIndex(x => { const j = ORD.indexOf(x[6]); return j < 0 || j > k; }); t.v.splice(i < 0 ? t.v.length : i, 0, v); }
+          else { t = {n: nom, sn: nom, u: txt(o.u, 12) || "Pieza", v: [v]}; const s = txt(o.s, 40); if (s) t.s = s;
+            let i = -1; f.t.forEach((x, j) => { if ((x.s || "") === (t.s || "")) i = j; }); f.t.splice(i < 0 ? f.t.length : i + 1, 0, t);
+            if (typeof o.i === "string" && /^n\d+$/.test(o.i)) NIMG.push([f.id, nom, o.i]); }
+          hay.add(o.c); n++; }); }
+      if (X.p && typeof X.p === "object") F.forEach(f => f.t.forEach(t => t.v.forEach(v => { const o = X.p[v[1]]; if (!o || typeof o !== "object") return;
         if (num(o.e)) v[3] = o.e;
         if (num(o.t) || num(o.o)) { let pt = v[5] ? v[4] : v[2], po = v[5] ? v[2] : 0; if (num(o.t)) pt = o.t; if (num(o.o)) po = o.o;
           if (v[5] && po > 0 && pt > po) { v[4] = pt; v[2] = po; } else { v[2] = pt; v[4] = 0; v[5] = ""; } }
         n++; })));
       c = X.corte; } } catch (e) {}
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(c), k = Math.min(11, Math.max(0, +m[2] - 1));
-  return {iso: c, c: +m[3] + "-" + MES[k].slice(0, 3), l: +m[3] + " de " + MES[k], a: m[1], n}; })();
+  return {iso: c, c: +m[3] + "-" + MES[k].slice(0, 3), l: +m[3] + " de " + MES[k], a: m[1], n, pv}; })();
+if (CORTE.pv) try { const fr = document.createElement("div"); fr.id = "previaFranja"; fr.setAttribute("role", "status"); fr.textContent = "VISTA PREVIA · así se verá al publicar · todavía no está publicado";
+  fr.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:9px 14px;background:#e2662f;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none"; document.body.appendChild(fr); } catch (e) {}
 try { const cf = document.getElementById("corteFaq"); if (cf) cf.textContent = CORTE.l; } catch (e) {}
 const IL = (() => { try { return JSON.parse(document.getElementById("ilus").textContent); } catch (e) { return {}; } })();   // imagen ilustrativa por familia y por tipo
-const ilImg = (id, tam) => `assets/ilus/${id}${tam ? "-" + tam : ""}.webp`;   // tam: "" galería 4:3 · "s" tarjeta 4:3 · "q" cuadrada
+NIMG.forEach(x => { try { const m = IL[x[0]] || (IL[x[0]] = {t: {}}); if (!m.t) m.t = {}; if (!m.t[x[1]]) m.t[x[1]] = x[2]; } catch (e) {} });   /* v30 */
+const ilImg = (id, tam) => PVIMG[id] || (/^n\d+$/.test(id) ? `assets/ilus/${id}.webp` : `assets/ilus/${id}${tam ? "-" + tam : ""}.webp`);   // tam: "" galería 4:3 · "s" tarjeta 4:3 · "q" cuadrada
 const ilSlug = c => (c || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-");
 const ilEnt = t => { const m = IL[t.f.id]; return (m && m.t && m.t[t.n]) || null; };
 // imágenes de un tipo para un color: herrajes una o dos fijas; perfiles una por acabado
