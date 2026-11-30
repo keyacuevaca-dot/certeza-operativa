@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://api.github.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
-<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://api.github.com https://alucard-publica.cuevak063.workers.dev; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
 <title>ALUCARD · Existencias y precios (interno)</title>
 <style>
-:root { --bg: #0f1417; --card: #182026; --line: #2b3840; --ink: #e8eef1; --mut: #9fb0ba; --acc: #f0763c; --ok: #4cc38a; --warn: #f2c14e; --bad: #ff7a70; --in: #0c1114; }
+:root { --bg: #f5f5f5; --card: #ffffff; --line: #e3e3e3; --ink: #161616; --mut: #616161; --acc: #c34519; --ok: #1b7f45; --warn: #8a5a00; --bad: #b3261e; --in: #fafafa; --dark: #121212; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { background: var(--bg); }
-body { margin: 0 auto; max-width: 1100px; padding: 16px 14px 60px; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0 auto; max-width: 1100px; padding: 16px 14px 60px; background: var(--bg); color: var(--ink); font: 16px/1.45 Inter, "Segoe UI", system-ui, Roboto, sans-serif; }
 h1 { margin: 6px 0 2px; font-size: 24px; }
 h2 { margin: 0 0 8px; font-size: 18px; }
 p { margin: 6px 0; }
@@ -24,9 +24,9 @@ textarea, select, input[type=text], input[type=password], input[type=search], in
 textarea { min-height: 150px; font: 13px/1.4 Consolas, "Courier New", monospace; white-space: pre; overflow: auto; }
 input:focus, textarea:focus, select:focus, button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
 input:disabled, select:disabled { opacity: .45; }
-button { padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: #22303a; color: var(--ink); font: 600 15px system-ui, "Segoe UI", sans-serif; cursor: pointer; }
+button { padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; color: var(--ink); font: 600 15px Inter, system-ui, "Segoe UI", sans-serif; cursor: pointer; }
 button:disabled { opacity: .45; cursor: not-allowed; }
-button.pri { border-color: var(--acc); background: var(--acc); color: #14100d; font-size: 17px; padding: 13px 22px; }
+button.pri { border-color: var(--acc); background: var(--acc); color: #ffffff; font-size: 17px; padding: 13px 22px; }
 button.x, button.ch { padding: 4px 10px; font-size: 14px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 10px; }
 label.ck { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
@@ -75,6 +75,13 @@ summary.ch2 { font-size: 15px; margin-top: 10px; }
 .lst { margin-top: 8px; font-size: 14.5px; }
 .lst div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .lst .tach { text-decoration: line-through; color: var(--mut); }
+/* v31 · misma estética que el catálogo: banda negra arriba y tarjetas blancas */
+body > header { margin: -16px -14px 14px; padding: 16px 18px 14px; background: var(--dark); color: #fff; border-bottom: 4px solid var(--acc); }
+body > header .sub { color: #cfcfcf; }
+.card { box-shadow: 0 1px 2px rgba(16,16,16,.05), 0 6px 18px rgba(16,16,16,.06); }
+#entrarBox.dentro #fClave { display: none; }
+#entrarBox .ok { color: var(--ok); font-weight: 600; }
+#pub1 { margin-left: auto; }
 </style>
 </head>
 <body>
@@ -87,14 +94,30 @@ summary.ch2 { font-size: 15px; margin-top: 10px; }
   <div id="estado">Cargando el catálogo…</div>
 </section>
 
+<section class="card" id="entrarBox">
+  <h2>Entrar <span class="pill bad" id="claveSt">falta</span></h2>
+  <p class="mut" id="entrarTxt">Escriba la contraseña de la tienda (la da Kevin). Con ella se publica; no hace falta cuenta de GitHub.</p>
+  <form id="fClave" autocomplete="on">
+    <input type="text" name="username" autocomplete="username" value="tienda" hidden>
+    <div class="cols">
+      <div><label for="clave" class="mut">Contraseña de la tienda</label><input type="password" id="clave" name="password" autocomplete="current-password"></div>
+      <div><button type="submit" class="pri" id="entra">Entrar</button></div>
+    </div>
+    <div class="row"><label class="ck"><input type="checkbox" id="recuerdaClave" checked> Recordar en este equipo</label></div>
+  </form>
+  <div class="row"><button type="button" id="sale" hidden>Salir</button></div>
+  <div class="msg" id="claveMsg" aria-live="polite"></div>
+</section>
+
 <section class="card">
   <h2>1 · Pegar lo que manda el libro</h2>
-  <p class="mut">En el libro: COPIAR CAMBIOS (diario) o COPIAR INVENTARIO (completo, una vez por semana). Aquí: clic en el cuadro y Ctrl+V.</p>
+  <p class="mut">Lo normal: en el libro, botón <b>PUBLICAR EN LA PÁGINA</b> (lo hace todo solo). Si el libro no pudo publicar: en el libro, COPIAR INVENTARIO; aquí, clic en el cuadro y Ctrl+V; luego <b>Publicar ahora</b>.</p>
   <textarea id="txt" spellcheck="false" autocomplete="off" aria-label="Texto copiado del libro" placeholder="Pegue aquí con Ctrl+V"></textarea>
   <div class="row">
     <label class="ck"><input type="checkbox" id="opE" checked> Actualizar existencias</label>
     <label class="ck"><input type="checkbox" id="opP" checked> Actualizar precios</label>
     <button type="button" id="limpiar">Limpiar todo</button>
+    <button type="button" class="pri" id="pub1" hidden>Publicar ahora</button>
   </div>
   <div class="msg" id="lectura"></div>
   <div class="row" id="ceroBox" hidden>
@@ -140,18 +163,17 @@ summary.ch2 { font-size: 15px; margin-top: 10px; }
 </section>
 
 <details class="card" id="llaveBox">
-  <summary>Llave de GitHub <span class="pill bad" id="llaveSt">falta</span></summary>
+  <summary>Para Kevin: llave de GitHub (no hace falta si se entra con la contraseña) <span class="pill bad" id="llaveSt">falta</span></summary>
   <p class="mut">La llave (token) es el permiso para escribir en el sitio. Se pone una vez; se queda solo en este navegador y solo viaja a GitHub.</p>
   <ol>
-    <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a> con la cuenta dueña del sitio.</li>
-    <li>Nombre: <b>ALUCARD existencias</b>. Vencimiento: 90 días.</li>
-    <li>Repository access: <b>Only select repositories</b> y elija <b>certeza-operativa</b>.</li>
-    <li>Permissions, Repository permissions, <b>Contents: Read and write</b>. Nada más.</li>
+    <li>Entre a GitHub con la cuenta dueña del sitio, <b>keyacuevaca-dot</b>. Con otra cuenta la llave no puede publicar.</li>
+    <li>Abra <a href="https://github.com/settings/personal-access-tokens/new?name=ALUCARD+existencias&amp;description=P%C3%A1gina+interna+de+ALUCARD%3A+existencias+y+precios&amp;target_name=keyacuevaca-dot&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">este enlace</a>: ya trae el nombre, 90 días y <b>Contents: Read and write</b>.</li>
+    <li>En Repository access elija <b>Only select repositories</b> y luego <b>certeza-operativa</b>. Revise que Contents diga <b>Read and write</b>, no «Read-only».</li>
     <li>Generate token, copie la llave y péguela abajo. No la mande por chat ni la guarde en un documento.</li>
   </ol>
   <form id="fLlave" autocomplete="on">
     <div class="cols">
-      <div><label for="usr" class="mut">Usuario (fijo)</label><input type="text" id="usr" name="username" autocomplete="username" value="alucard-interno" readonly></div>
+      <div><label for="usr" class="mut">Cuenta dueña del sitio</label><input type="text" id="usr" name="username" autocomplete="username" value="keyacuevaca-dot" readonly></div>
       <div><label for="llave" class="mut">Llave</label><input type="password" id="llave" name="password" autocomplete="current-password" placeholder="github_pat_…"></div>
       <div><button type="submit" id="conecta">Conectar</button> <button type="button" id="olvida">Olvidar llave</button></div>
     </div>
@@ -165,6 +187,8 @@ summary.ch2 { font-size: 15px; margin-top: 10px; }
 "use strict";
 const REPO = "keyacuevaca-dot/certeza-operativa", RAMA = "main", RUTA = "alucard/existencias.js", RUTA_IMG = "alucard/assets/ilus/";
 const API = "https://api.github.com/repos/" + REPO, LS = "alucard-interno-llave", LS_PV = "alucard-previa";
+const PUENTE = "https://alucard-publica.cuevak063.workers.dev", LS_CLAVE = "alucard-interno-clave";   // intermediario: guarda la llave de GitHub; aquí basta la contraseña de la tienda
+const TOPE = 0.30;                   // un precio que cambia más de 30 % pide revisar (igual que el intermediario)
 const CLT = {P: "Precio de proveedor", M: "Liquidación", E: "Remate", EM: "Remate"};
 const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const UNIDADES = ["Pieza", "Tramo", "Metro", "Par", "Rollo", "Kg", "m²"];
@@ -184,10 +208,13 @@ const fF = c => { const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/.exec(c || 
 const ahoraTxt = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes()); };
 const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
 
-let llave = "";                       // la llave vive en memoria; en localStorage solo si se pidió recordar
+let clave = "", shaPub = null;     // contraseña de la tienda (modo normal) · sha de lo publicado que se leyó
+let llave = "", permiso = null;      // permiso: null sin probar · true puede publicar · false no puede
+const DUENO = "keyacuevaca-dot";
+const SIN_ESCRITURA = "La llave entra pero no puede publicar. Hágala otra vez con el enlace del paso 2 (ya trae «Contents: Read and write») y en Repository access elija certeza-operativa. Si la editó en GitHub, revise que Contents diga «Read and write», no «Read-only».";                       // la llave vive en memoria; en localStorage solo si se pidió recordar
 let EMB = new Map(), FAMS0 = [], FAMS = [], COLORES = [], BASE_CORTE = "", lee29 = false, lee30 = false;   // catálogo incrustado en la página pública
 let LOTES = [];                       // lotes y kits del catálogo: [{t, k, n, it: [[clave, cantidad]]}]
-let PUB = {corte: "", p: {}, n: [], ig: []};   // lo publicado en existencias.js
+let PUB = {corte: "", p: {}, n: [], ig: [], pl: [], fa: ""};   // lo publicado en existencias.js (pl: claves del libro por agregar · fa: último movimiento del libro)
 let BASE = new Map();                 // catálogo incrustado + productos agregados desde aquí
 let PEND = new Map();                 // cambios por publicar: clave -> {e, t, o, src, q, baja, neg, falta}
 let NUEVOS = new Map();               // claves del libro que no están en el catálogo: clave -> ficha de alta
@@ -245,16 +272,33 @@ function parte(txt) {
 /* ---------- archivo publicado ---------- */
 function leeArchivo(txt) {
   const m = /window\.ALUCARD_EXIST\s*=\s*(\{[\s\S]*\})\s*;?\s*$/.exec(String(txt).trim()); if (!m) throw new Error("El archivo publicado no tiene el formato esperado.");
-  const X = JSON.parse(m[1]);
-  return {corte: typeof X.corte === "string" ? X.corte : "", p: X.p && typeof X.p === "object" ? X.p : {},
+  return normX(JSON.parse(m[1]));
+}
+function normX(X) {
+  X = X && typeof X === "object" ? X : {};
+  return {corte: typeof X.corte === "string" ? X.corte : "", p: X.p && typeof X.p === "object" && !Array.isArray(X.p) ? X.p : {},
           n: Array.isArray(X.n) ? X.n.filter(o => o && typeof o === "object" && Number.isInteger(o.c) && o.c > 0) : [],
-          ig: Array.isArray(X.ig) ? X.ig.filter(c => Number.isInteger(c) && c > 0) : []};
+          ig: Array.isArray(X.ig) ? X.ig.filter(c => Number.isInteger(c) && c > 0) : [],
+          pl: Array.isArray(X.pl) ? X.pl.filter(o => o && typeof o === "object" && Number.isInteger(o.c) && o.c > 0) : [],
+          fa: typeof X.fa === "string" && RX_F.test(X.fa) ? X.fa : ""};
 }
 function haceArchivo(X) {
   const o = {v: 2, corte: X.corte, p: X.p}; if (X.n && X.n.length) o.n = X.n; if (X.ig && X.ig.length) o.ig = X.ig;
-  return "/* ALUCARD · existencias y precios del día. Lo escribe la página interna (alucard/interno/). No se edita a mano. */\n" +
+  if (X.pl && X.pl.length) o.pl = X.pl; if (X.fa) o.fa = X.fa;
+  return "/* ALUCARD · existencias y precios del día. Lo escribe la página interna (alucard/interno/) o el libro de tienda por el intermediario. No se edita a mano. */\n" +
          "window.ALUCARD_EXIST=" + JSON.stringify(o) + ";\n";
 }
+/* intermediario (Cloudflare): la contraseña viaja en el encabezado X-Clave; la llave de GitHub vive allá */
+function pu(path, opt) {
+  const h = {"X-Clave": clave}; if (opt && opt.body) h["Content-Type"] = "application/json";
+  return fetch(PUENTE + path, Object.assign({cache: "no-store"}, opt || {}, {headers: h}));
+}
+async function errPU(r) {
+  let j = null; try { j = await r.json(); } catch (e) {}
+  const e = new Error(j && j.mensaje ? j.mensaje : r.status === 401 ? "La contraseña no es correcta." : "El intermediario respondió " + r.status + ". Intente de nuevo en un minuto.");
+  e.status = r.status; return e;
+}
+const sinRed = e => e && e.name === "TypeError" ? new Error("No hay conexión con el intermediario. Revise el internet e intente otra vez.") : e;
 const bytes64 = b => { let x = ""; for (let i = 0; i < b.length; i += 0x8000) x += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(x); };
 const b64a = s => bytes64(new TextEncoder().encode(s));
 const a64 = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, "")), c => c.charCodeAt(0)));
@@ -264,12 +308,17 @@ function gh(path, opt) {
 }
 function errGH(r, escribir) {
   if (r.status === 401) return new Error("La llave no es válida o ya venció. Genere una nueva en «Llave de GitHub».");
-  if (r.status === 403 || r.status === 404) return new Error(escribir ? "La llave no tiene permiso de escritura en el sitio. Revise «Contents: Read and write» y que el repositorio elegido sea certeza-operativa." : "GitHub no dejó leer el sitio (" + r.status + "). Revise la llave.");
+  if (r.status === 403 || r.status === 404) return new Error(escribir ? SIN_ESCRITURA : "GitHub no dejó leer el sitio (" + r.status + "). Revise la llave.");
   if (r.status === 409 || r.status === 422) return new Error("El archivo cambió mientras publicaba. Oprima Publicar otra vez.");
   return new Error("GitHub respondió " + r.status + ". Intente de nuevo en un minuto.");
 }
-const VACIO = () => ({corte: "", p: {}, n: [], ig: []});
+const VACIO = () => ({corte: "", p: {}, n: [], ig: [], pl: [], fa: ""});
 async function leePublicado() {
+  if (clave) {
+    let r; try { r = await pu("/estado"); } catch (e) { throw sinRed(e); }
+    if (!r.ok) throw await errPU(r);
+    const j = await r.json(); return {X: normX(j.x), sha: j.sha || null};
+  }
   if (llave) {
     const r = await gh("/contents/" + RUTA + "?ref=" + RAMA);
     if (r.status === 404) return {X: VACIO(), sha: null};
@@ -332,7 +381,7 @@ function avisosDe(c) {
   if (p.falta) a.push("No viene en el inventario copiado: queda sin existencia.");
   if (p.t !== undefined && !igP(p.t, v.t)) {
     if (p.t === 0) a.push("Sin precio: se verá «Precio por WhatsApp».");
-    else if (v.t > 0 && Math.abs(p.t / v.t - 1) > 0.4) a.push("El precio cambia " + Math.round((p.t / v.t - 1) * 100) + "%: revise.");
+    else if (v.t > 0 && Math.abs(p.t / v.t - 1) > TOPE) a.push("El precio cambia " + Math.round((p.t / v.t - 1) * 100) + "%: revise.");
   }
   if (b.cl && v.o > 0 && v.t > v.o && !(o > 0 && t > o)) a.push("La oferta deja de mostrarse: se verá solo el precio de tienda.");
   return a;
@@ -412,9 +461,8 @@ function altas() { return [...NUEVOS.values()].filter(N => N.alta && !IGN.has(N.
 function aplicaPegado() {
   PEND.forEach((p, c) => { if (p.src === "pegado") PEND.delete(c); });
   const antes = NUEVOS; NUEVOS = new Map();
-  if (!lect) return;
   const E = $("#opE").checked, P = $("#opP").checked, vistos = new Set(), G2T = new Map(), desc = [];
-  lect.filas.forEach(r => {
+  (lect ? lect.filas : []).forEach(r => {
     const b = BASE.get(r.c); if (!b) { desc.push(r); return; }
     vistos.add(r.c);
     if (r.g && !b.nuevo) { const f = famDe(b.fam), t = f && f.tipos.find(x => x.n === b.tn); if (t) G2T.set(norm(r.g), t); }
@@ -424,10 +472,14 @@ function aplicaPegado() {
     if (P) { if (r.t !== null && r.t >= 0) p.t = r.t; if (b.cl && r.o !== null && r.o >= 0) p.o = r.o; }
     PEND.set(r.c, p);
   });
+  const enDesc = new Set(desc.map(r => r.c));
+  if (!lect || lect.tipo !== "inventario") (PUB.pl || []).forEach(o => { if (BASE.has(o.c) || enDesc.has(o.c)) return;   // los dejó el libro al publicar
+    desc.push({c: o.c, n: limpia(o.n, 90), e: okN(o.e) ? o.e : null, t: okN(o.t) ? o.t : null, o: null, f: "", q: "", fa: limpia(o.fa, 40), g: limpia(o.g, 90), k: limpia(o.k, 30), u: limpia(o.u, 12), pl: true}); });
   desc.forEach(r => { if (/\bbaja\b/.test(norm(r.q))) return; const v = antes.get(r.c);
-    if (v && v.tocado) { v.r = r; NUEVOS.set(r.c, v); } else NUEVOS.set(r.c, sugiere(r, G2T)); });
+    if (v && v.tocado) { v.r = r; NUEVOS.set(r.c, v); } else { const N = sugiere(r, G2T); if (r.pl) N.alta = false; NUEVOS.set(r.c, N); } });
   const L = [...NUEVOS.values()].filter(N => N.n);   // parecidos entre sí: se propone dar de alta solo uno
   L.forEach((A, i) => L.slice(i + 1).forEach(B => { if (A.f === B.f && norm(A.k) === norm(B.k) && simil(fichas(A.n), fichas(B.n)) >= 0.85) { A.dupl = B.r.c; B.dupl = A.r.c; if (!B.tocado && A.alta) B.alta = false; } }));
+  if (!lect) return;
   lect.faltan = lect.tipo === "inventario" ? [...BASE.keys()].filter(c => !vistos.has(c) && vigente(c).e > 0) : [];
   if (E && $("#opCero").checked) lect.faltan.forEach(c => { const ya = PEND.get(c); if (!ya) PEND.set(c, {src: "pegado", q: "", e: 0, falta: true}); });
 }
@@ -440,7 +492,11 @@ function pintaEstado(err) {
   el.innerHTML = "<b>Catálogo:</b> " + EMB.size + " productos · base al " + esc(fF(BASE_CORTE)) + (na ? " · más " + plural(na, "agregado", "agregados") + " desde aquí" : "") + "<br><b>Publicado:</b> " +
     (usaPub() ? "corte " + esc(fF(PUB.corte)) + " · " + n + (n === 1 ? " producto distinto" : " productos distintos") + " del catálogo base" : "todavía nada; la página muestra el catálogo base") +
     (lee29 ? "" : '<br><b style="color:var(--warn)">La página pública todavía no lee este archivo: falta publicar la versión nueva del catálogo.</b>');
-  $("#llaveSt").textContent = llave ? "conectada" : "falta"; $("#llaveSt").className = "pill " + (llave ? "ok" : "bad");
+  $("#claveSt").textContent = clave ? "lista" : "falta"; $("#claveSt").className = "pill " + (clave ? "ok" : "bad");
+  $("#entrarBox").classList.toggle("dentro", !!clave); $("#sale").hidden = !clave;
+  $("#entrarTxt").innerHTML = clave ? '<span class="ok">Lista para publicar con la contraseña de la tienda.</span>' : "Escriba la contraseña de la tienda (la da Kevin). Con ella se publica; no hace falta cuenta de GitHub.";
+  if ((PUB.pl || []).length && !lect) el.innerHTML += "<br><b>Del libro:</b> " + plural(PUB.pl.length, "producto nuevo espera", "productos nuevos esperan") + " su foto y familia en el paso 3.";
+  const sp = llave && permiso === false; $("#llaveSt").textContent = llave ? (sp ? "sin permiso" : "conectada") : "falta"; $("#llaveSt").className = "pill " + (llave && !sp ? "ok" : "bad");
 }
 function filaHTML(c) {
   const p = PEND.get(c), v = vigente(c), b = BASE.get(c), d = cambios(c), a = avisosDe(c);
@@ -519,10 +575,11 @@ function pintaResumen() {
     if (lm.vuelven.length) g.push((lm.vuelven.length === 1 ? "Vuelve a mostrarse 1 lote o kit: " : "Vuelven a mostrarse " + lm.vuelven.length + " lotes o kits: ") + lm.vuelven.join("; ") + "."); }
   if (k.nB) g.push("Hay productos nuevos marcados con datos por corregir (en rojo): corríjalos o desmárquelos para poder publicar.");
   $("#avisos").innerHTML = g.map(esc).join("<br>");
-  const b = $("#pub"); b.disabled = !(listo && llave && k.todo && !k.nB && !ocupado);
+  const puede = !!(clave || llave), b = $("#pub"); b.disabled = !(listo && puede && k.todo && !k.nB && !ocupado);
   b.textContent = confirma ? "Confirmar: publicar " + [k.n ? plural(k.n, "cambio", "cambios") : "", k.nN ? plural(k.nN, "producto nuevo", "productos nuevos") : "", k.nQ ? plural(k.nQ, "baja", "bajas") : "", k.nI && !(k.n + k.nN + k.nQ) ? "la lista de claves ocultas" : ""].filter(Boolean).join(", ") : "Publicar en la página";
   $("#cancela").hidden = !confirma; $("#previa").disabled = !(listo && lee29 && !ocupado);
-  if (!llave && k.todo && !ocupado) { $("#pubMsg").className = "msg warn"; $("#pubMsg").textContent = "Falta la llave de GitHub: ábrala abajo y conéctela (solo la primera vez)."; }
+  const b1 = $("#pub1"); b1.hidden = !(lect && lect.filas.length && k.todo); b1.disabled = b.disabled; b1.textContent = confirma ? b.textContent : "Publicar ahora";
+  if (!puede && k.todo && !ocupado) { $("#pubMsg").className = "msg warn"; $("#pubMsg").textContent = "Falta entrar con la contraseña de la tienda (arriba, en «Entrar»)."; }
 }
 function pinta() {
   const cs = [...PEND.keys()].filter(c => BASE.has(c) && (PEND.get(c).src === "mano" || Object.keys(cambios(c)).length));
@@ -581,9 +638,14 @@ function armaX() {   // estado final: diferencias contra el catálogo incrustado
     if (N.img && !t) { o.i = "n" + N.r.c; imgs.push({id: o.i, blob: N.img.blob, url: N.img.url}); }
     n.push(o); });
   const dentro = new Set(n.map(o => o.c)), igs = [...IGN].filter(c => !dentro.has(c) && !EMB.has(c)).sort((a, b) => a - b);
-  return {X: {corte, p, n, ig: igs}, imgs};
+  const pl = (PUB.pl || []).filter(o => !dentro.has(o.c) && !IGN.has(o.c) && !EMB.has(o.c));
+  return {X: {corte, p, n, ig: igs, pl, fa: PUB.fa || ""}, imgs};
 }
 async function subeImagen(im) {
+  if (clave) {
+    let r; try { r = await pu("/imagen", {method: "POST", body: JSON.stringify({id: im.id, b64: bytes64(new Uint8Array(await im.blob.arrayBuffer()))})}); } catch (e) { throw sinRed(e); }
+    if (!r.ok) throw await errPU(r); return;
+  }
   const ruta = "/contents/" + RUTA_IMG + im.id + ".webp", r0 = await gh(ruta + "?ref=" + RAMA); let sha = null;
   if (r0.ok) sha = (await r0.json()).sha; else if (r0.status !== 404) throw errGH(r0, false);
   const cuerpo = {message: "ALUCARD · imagen del producto nuevo " + im.id.slice(1), content: bytes64(new Uint8Array(await im.blob.arrayBuffer())), branch: RAMA}; if (sha) cuerpo.sha = sha;
@@ -593,30 +655,40 @@ async function publica() {
   if (ocupado) return; ocupado = true; confirma = false; pintaResumen();
   const M = $("#pubMsg"); M.className = "msg"; M.textContent = "Publicando…";
   try {
-    const leido = await leePublicado(); ponePub(leido.X);
+    if (!clave && llave && permiso !== true) { M.textContent = "Probando la llave…"; try { await pruebaLlave(); permiso = true; } catch (e) { permiso = false; pintaEstado(); $("#llaveBox").open = true; throw e; } M.textContent = "Publicando…"; }
+    const leido = await leePublicado(); ponePub(leido.X); shaPub = leido.sha;
     const k = cuenta(); if (!k.todo) throw new Error("Lo que iba a publicar ya está publicado. No hay cambios.");
     if (k.nB) throw new Error("Hay productos nuevos con datos por corregir.");
     const A = armaX();
     for (let i = 0; i < A.imgs.length; i++) { M.textContent = "Subiendo imagen " + (i + 1) + " de " + A.imgs.length + "…"; await subeImagen(A.imgs[i]); }
     M.textContent = "Publicando…";
-    const cuerpo = {message: "ALUCARD · existencias y precios · corte " + A.X.corte + " · " + k.nE + " existencias, " + k.nT + " precios, " + k.nO + " ofertas" + (k.nN ? ", " + k.nN + " nuevos" : "") + (k.nQ ? ", " + k.nQ + " bajas" : ""), content: b64a(haceArchivo(A.X)), branch: RAMA};
-    if (leido.sha) cuerpo.sha = leido.sha;
-    const r = await gh("/contents/" + RUTA, {method: "PUT", body: JSON.stringify(cuerpo)});
-    if (!r.ok) throw errGH(r, true);
-    const j = await r.json().catch(() => ({}));
-    PEND = new Map(); NUEVOS = new Map(); QUITAR = new Set(); IGN = new Set(); lect = null; $("#txt").value = ""; ponePub(A.X);
+    const mensaje = "ALUCARD · existencias y precios" + (clave ? " desde la página interna" : "") + " · corte " + A.X.corte + " · " + k.nE + " existencias, " + k.nT + " precios, " + k.nO + " ofertas" + (k.nN ? ", " + k.nN + " nuevos" : "") + (k.nQ ? ", " + k.nQ + " bajas" : "");
+    let j;
+    if (clave) {
+      let r; try { r = await pu("/pagina", {method: "POST", body: JSON.stringify({x: A.X, sha: leido.sha, mensaje})}); } catch (e) { throw sinRed(e); }
+      if (!r.ok) throw await errPU(r);
+      j = await r.json().catch(() => ({})); j = {commit: {html_url: j.commit || ""}};
+    } else {
+      const cuerpo = {message: mensaje, content: b64a(haceArchivo(A.X)), branch: RAMA};
+      if (leido.sha) cuerpo.sha = leido.sha;
+      const r = await gh("/contents/" + RUTA, {method: "PUT", body: JSON.stringify(cuerpo)});
+      if (!r.ok) throw errGH(r, true);
+      j = await r.json().catch(() => ({}));
+    }
+    PEND = new Map(); NUEVOS = new Map(); QUITAR = new Set(); IGN = new Set(); lect = null; $("#txt").value = ""; ponePub(A.X); aplicaPegado();
     const url = j && j.commit && /^https:\/\/github\.com\//.test(j.commit.html_url || "") ? j.commit.html_url : "";
     const que = [k.n ? plural(k.n, "cambio", "cambios") : "", k.nN ? plural(k.nN, "producto nuevo", "productos nuevos") : "", k.nQ ? plural(k.nQ, "baja", "bajas") : ""].filter(Boolean).join(", ") || "lista de claves ocultas";
-    M.className = "msg ok"; M.innerHTML = "<b>Publicado</b> a las " + esc(ahoraTxt().slice(11)) + " · corte " + esc(fF(A.X.corte)) + " · " + esc(que) + ". El catálogo lo muestra en 1 a 10 minutos." +
+    M.className = "msg ok"; M.innerHTML = "<b>Publicado</b> a las " + esc(ahoraTxt().slice(11)) + " · corte " + esc(fF(A.X.corte)) + " · " + esc(que) + ". El catálogo lo muestra en 1 a 2 minutos (si ya lo tenía abierto, recárguelo)." +
       (url ? ' <a target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">Ver el registro</a>' : "") + '<br><span id="vigia" class="mut">Esperando a que aparezca en la página…</span>';
-    ocupado = false; pintaEstado(); pinta(); vigila(A.X.corte, haceArchivo(A.X));
+    ocupado = false; pintaEstado(); pinta(); vigila(A.X);
   } catch (e) { ocupado = false; M.className = "msg bad"; M.textContent = e && e.message ? e.message : "No se pudo publicar. Revise su conexión."; pintaEstado(); pinta(); }
 }
-function vigila(corte, texto) {   // avisa cuando la página pública ya sirve lo publicado
-  const id = ++vigia, t0 = Date.now(); let n = 0;
+const huellaX = X => X.corte + "|" + Object.keys(X.p || {}).sort((a, b) => a - b).map(k => k + ":" + ["e", "t", "o"].map(j => X.p[k][j] === undefined ? "" : X.p[k][j]).join(",")).join(";") + "|" + (X.n || []).map(o => o.c + ":" + o.e + ":" + o.t).join(";");
+function vigila(X) {   // avisa cuando la página pública ya sirve lo publicado
+  const id = ++vigia, t0 = Date.now(), quiero = huellaX(X); let n = 0;
   const paso = async () => {
     if (id !== vigia) return; n++;
-    try { const r = await fetch("../existencias.js?t=" + Date.now(), {cache: "no-store"}); if (r.ok && (await r.text()).trim() === texto.trim()) { const el = $("#vigia"); if (el) { el.textContent = "Ya está en la página (tardó " + Math.round((Date.now() - t0) / 1000) + " s)."; el.style.color = "var(--ok)"; } return; } } catch (e) {}
+    try { const r = await fetch("../existencias.js?t=" + Date.now(), {cache: "no-store"}); if (r.ok && huellaX(leeArchivo(await r.text())) === quiero) { const el = $("#vigia"); if (el) { el.textContent = "Ya está en la página (tardó " + Math.round((Date.now() - t0) / 1000) + " s)."; el.style.color = "var(--ok)"; } return; } } catch (e) {}
     if (n < 40) setTimeout(paso, 15000); else { const el = $("#vigia"); if (el) el.textContent = "Sigue sin aparecer después de 10 minutos: abra el historial y revise que la publicación esté ahí."; }
   };
   setTimeout(paso, 15000);
@@ -633,16 +705,42 @@ function vistaPrevia() {   // el catálogo con los cambios, solo en este navegad
 }
 
 /* ---------- llave ---------- */
+async function pruebaLlave() {   // de qué cuenta es la llave y si puede escribir; no cambia ningún archivo del sitio
+  const r = await gh(""); if (!r.ok) throw errGH(r, false);
+  try {
+    const u = await fetch("https://api.github.com/user", {cache: "no-store", headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + llave}});
+    if (u.status === 401) throw errGH(u, false);
+    if (u.ok) { const j = await u.json(); if (j && j.login && j.login.toLowerCase() !== DUENO) { const e = new Error("Esta llave es de la cuenta «" + j.login + "» y el sitio es de «" + DUENO + "». Salga de GitHub, entre con " + DUENO + " y haga la llave otra vez con el enlace del paso 2."); e.fija = true; throw e; } }
+  } catch (e) { if (e.fija || /no es válida/.test(e.message)) throw e; }
+  const w = await gh("/git/blobs", {method: "POST", body: JSON.stringify({content: "ALUCARD · prueba de permiso de la página interna", encoding: "utf-8"})});   // dato suelto: no toca ningún archivo
+  if (w.status === 401) throw errGH(w, false);
+  if (!w.ok) throw w.status === 403 || w.status === 404 ? new Error(SIN_ESCRITURA) : errGH(w, true);
+}
 async function conecta(nueva, recordar) {
   const M = $("#llaveMsg"), antes = llave; llave = nueva; M.className = "msg"; M.textContent = "Probando la llave…";
   try {
-    const r = await gh(""); if (!r.ok) throw errGH(r, false);
+    await pruebaLlave(); permiso = true;
     try { if (recordar) localStorage.setItem(LS, llave); else localStorage.removeItem(LS); } catch (e) {}
-    M.className = "msg ok"; M.textContent = "Llave conectada." + (recordar ? " Queda recordada en este navegador." : " Se olvida al cerrar esta pestaña.");
+    M.className = "msg ok"; M.textContent = "Llave conectada y con permiso para publicar." + (recordar ? " Queda recordada en este navegador." : " Se olvida al cerrar esta pestaña.");
     try { ponePub((await leePublicado()).X); if (lect) aplicaPegado(); } catch (e) {}
     $("#llaveBox").open = false; pintaEstado(); pinta();
-  } catch (e) { llave = antes; M.className = "msg bad"; M.textContent = e.message; pintaEstado(); pintaResumen(); }
+  } catch (e) { llave = antes; M.className = "msg bad"; M.textContent = e.message; $("#llaveBox").open = true; pintaEstado(); pintaResumen(); }
 }
+
+/* ---------- contraseña de la tienda ---------- */
+async function entra(nueva, recordar, callado) {
+  const M = $("#claveMsg"), antes = clave; clave = nueva; if (!callado) { M.className = "msg"; M.textContent = "Revisando la contraseña…"; }
+  try {
+    const leido = await leePublicado();
+    try { if (recordar) localStorage.setItem(LS_CLAVE, clave); else localStorage.removeItem(LS_CLAVE); } catch (e) {}
+    M.className = "msg"; M.textContent = ""; ponePub(leido.X); shaPub = leido.sha; aplicaPegado(); pintaEstado(); pinta(); return true;
+  } catch (e) {
+    clave = antes; if (e.status === 401) { clave = ""; try { localStorage.removeItem(LS_CLAVE); } catch (e2) {} }
+    M.className = "msg bad"; M.textContent = e.status === 401 && callado ? "La contraseña guardada ya no sirve (quizá Kevin la cambió). Escríbala otra vez." : e.message; pintaEstado(); pintaResumen(); return false;
+  }
+}
+$("#fClave").addEventListener("submit", ev => { ev.preventDefault(); const i = $("#clave"), v = i.value; if (!v) { $("#claveMsg").className = "msg bad"; $("#claveMsg").textContent = "Escriba la contraseña primero."; return; } i.value = ""; entra(v, $("#recuerdaClave").checked); });
+$("#sale").addEventListener("click", () => { clave = ""; try { localStorage.removeItem(LS_CLAVE); } catch (e) {} $("#claveMsg").className = "msg"; $("#claveMsg").textContent = "Salió. Para publicar, escriba la contraseña otra vez."; pintaEstado(); pintaResumen(); });
 
 /* ---------- eventos ---------- */
 $("#hist").href = "https://github.com/" + REPO + "/commits/" + RAMA + "/" + RUTA;
@@ -694,20 +792,25 @@ $("#sug").addEventListener("click", ev => {
   const i = document.querySelector('#tb tr[data-c="' + c + '"] input'); if (i) i.focus();
 });
 $("#previa").addEventListener("click", vistaPrevia);
+$("#pub1").addEventListener("click", () => $("#pub").click());
 $("#pub").addEventListener("click", () => { if (!confirma) { confirma = true; $("#pubMsg").textContent = ""; $("#pubMsg").className = "msg"; pintaResumen(); return; } publica(); });
 $("#cancela").addEventListener("click", () => { confirma = false; pintaResumen(); });
 $("#fLlave").addEventListener("submit", ev => { ev.preventDefault(); const i = $("#llave"), v = i.value.trim(); if (!v) { $("#llaveMsg").className = "msg bad"; $("#llaveMsg").textContent = "Pegue la llave primero."; return; } i.value = ""; conecta(v, $("#recuerda").checked); });
-$("#olvida").addEventListener("click", () => { llave = ""; try { localStorage.removeItem(LS); } catch (e) {} $("#llave").value = ""; $("#llaveMsg").className = "msg"; $("#llaveMsg").textContent = "Llave olvidada en este navegador."; pintaEstado(); pintaResumen(); });
+$("#olvida").addEventListener("click", () => { llave = ""; permiso = null; try { localStorage.removeItem(LS); } catch (e) {} $("#llave").value = ""; $("#llaveMsg").className = "msg"; $("#llaveMsg").textContent = "Llave olvidada en este navegador."; pintaEstado(); pintaResumen(); });
 
 /* ---------- arranque ---------- */
 (async () => {
   try { llave = localStorage.getItem(LS) || ""; if (llave) $("#recuerda").checked = true; } catch (e) {}
+  let claveG = ""; try { claveG = localStorage.getItem(LS_CLAVE) || ""; } catch (e) {}
   try {
     await cargaCatalogo(); armaBase();
-    try { ponePub((await leePublicado()).X); }
+    if (claveG) await entra(claveG, true, true);
+    if (clave) { /* ya se leyó lo publicado por el intermediario */ }
+    else try { ponePub((await leePublicado()).X); }
     catch (e) { if (llave) { $("#llaveMsg").className = "msg bad"; $("#llaveMsg").textContent = e.message; $("#llaveBox").open = true; } try { ponePub((await leeSinLlave()).X); } catch (e2) {} }
-    listo = true; pintaEstado(); fijaCorte(); if ($("#txt").value) leeTexto(); else pinta();
-    if (!llave) $("#llaveBox").open = true;
+    listo = true; pintaEstado(); fijaCorte(); if ($("#txt").value) leeTexto(); else { aplicaPegado(); pinta(); }
+    if (clave || !llave) { if (!clave) $("#clave").focus(); }
+    else pruebaLlave().then(() => { permiso = true; pintaEstado(); }, e => { permiso = false; $("#llaveMsg").className = "msg bad"; $("#llaveMsg").textContent = e.message; $("#llaveBox").open = true; pintaEstado(); });
   } catch (e) { pintaEstado(e && e.message ? e.message : "No se pudo cargar el catálogo."); }
 })();
 })();
