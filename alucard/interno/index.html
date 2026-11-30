@@ -143,15 +143,14 @@ summary.ch2 { font-size: 15px; margin-top: 10px; }
   <summary>Llave de GitHub <span class="pill bad" id="llaveSt">falta</span></summary>
   <p class="mut">La llave (token) es el permiso para escribir en el sitio. Se pone una vez; se queda solo en este navegador y solo viaja a GitHub.</p>
   <ol>
-    <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a> con la cuenta dueña del sitio.</li>
-    <li>Nombre: <b>ALUCARD existencias</b>. Vencimiento: 90 días.</li>
-    <li>Repository access: <b>Only select repositories</b> y elija <b>certeza-operativa</b>.</li>
-    <li>Permissions, Repository permissions, <b>Contents: Read and write</b>. Nada más.</li>
+    <li>Entre a GitHub con la cuenta dueña del sitio, <b>keyacuevaca-dot</b>. Con otra cuenta la llave no puede publicar.</li>
+    <li>Abra <a href="https://github.com/settings/personal-access-tokens/new?name=ALUCARD+existencias&amp;description=P%C3%A1gina+interna+de+ALUCARD%3A+existencias+y+precios&amp;target_name=keyacuevaca-dot&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">este enlace</a>: ya trae el nombre, 90 días y <b>Contents: Read and write</b>.</li>
+    <li>En Repository access elija <b>Only select repositories</b> y luego <b>certeza-operativa</b>. Revise que Contents diga <b>Read and write</b>, no «Read-only».</li>
     <li>Generate token, copie la llave y péguela abajo. No la mande por chat ni la guarde en un documento.</li>
   </ol>
   <form id="fLlave" autocomplete="on">
     <div class="cols">
-      <div><label for="usr" class="mut">Usuario (fijo)</label><input type="text" id="usr" name="username" autocomplete="username" value="alucard-interno" readonly></div>
+      <div><label for="usr" class="mut">Cuenta dueña del sitio</label><input type="text" id="usr" name="username" autocomplete="username" value="keyacuevaca-dot" readonly></div>
       <div><label for="llave" class="mut">Llave</label><input type="password" id="llave" name="password" autocomplete="current-password" placeholder="github_pat_…"></div>
       <div><button type="submit" id="conecta">Conectar</button> <button type="button" id="olvida">Olvidar llave</button></div>
     </div>
@@ -184,7 +183,9 @@ const fF = c => { const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/.exec(c || 
 const ahoraTxt = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes()); };
 const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
 
-let llave = "";                       // la llave vive en memoria; en localStorage solo si se pidió recordar
+let llave = "", permiso = null;      // permiso: null sin probar · true puede publicar · false no puede
+const DUENO = "keyacuevaca-dot";
+const SIN_ESCRITURA = "La llave entra pero no puede publicar. Hágala otra vez con el enlace del paso 2 (ya trae «Contents: Read and write») y en Repository access elija certeza-operativa. Si la editó en GitHub, revise que Contents diga «Read and write», no «Read-only».";                       // la llave vive en memoria; en localStorage solo si se pidió recordar
 let EMB = new Map(), FAMS0 = [], FAMS = [], COLORES = [], BASE_CORTE = "", lee29 = false, lee30 = false;   // catálogo incrustado en la página pública
 let LOTES = [];                       // lotes y kits del catálogo: [{t, k, n, it: [[clave, cantidad]]}]
 let PUB = {corte: "", p: {}, n: [], ig: []};   // lo publicado en existencias.js
@@ -264,7 +265,7 @@ function gh(path, opt) {
 }
 function errGH(r, escribir) {
   if (r.status === 401) return new Error("La llave no es válida o ya venció. Genere una nueva en «Llave de GitHub».");
-  if (r.status === 403 || r.status === 404) return new Error(escribir ? "La llave no tiene permiso de escritura en el sitio. Revise «Contents: Read and write» y que el repositorio elegido sea certeza-operativa." : "GitHub no dejó leer el sitio (" + r.status + "). Revise la llave.");
+  if (r.status === 403 || r.status === 404) return new Error(escribir ? SIN_ESCRITURA : "GitHub no dejó leer el sitio (" + r.status + "). Revise la llave.");
   if (r.status === 409 || r.status === 422) return new Error("El archivo cambió mientras publicaba. Oprima Publicar otra vez.");
   return new Error("GitHub respondió " + r.status + ". Intente de nuevo en un minuto.");
 }
@@ -440,7 +441,7 @@ function pintaEstado(err) {
   el.innerHTML = "<b>Catálogo:</b> " + EMB.size + " productos · base al " + esc(fF(BASE_CORTE)) + (na ? " · más " + plural(na, "agregado", "agregados") + " desde aquí" : "") + "<br><b>Publicado:</b> " +
     (usaPub() ? "corte " + esc(fF(PUB.corte)) + " · " + n + (n === 1 ? " producto distinto" : " productos distintos") + " del catálogo base" : "todavía nada; la página muestra el catálogo base") +
     (lee29 ? "" : '<br><b style="color:var(--warn)">La página pública todavía no lee este archivo: falta publicar la versión nueva del catálogo.</b>');
-  $("#llaveSt").textContent = llave ? "conectada" : "falta"; $("#llaveSt").className = "pill " + (llave ? "ok" : "bad");
+  const sp = llave && permiso === false; $("#llaveSt").textContent = llave ? (sp ? "sin permiso" : "conectada") : "falta"; $("#llaveSt").className = "pill " + (llave && !sp ? "ok" : "bad");
 }
 function filaHTML(c) {
   const p = PEND.get(c), v = vigente(c), b = BASE.get(c), d = cambios(c), a = avisosDe(c);
@@ -593,6 +594,7 @@ async function publica() {
   if (ocupado) return; ocupado = true; confirma = false; pintaResumen();
   const M = $("#pubMsg"); M.className = "msg"; M.textContent = "Publicando…";
   try {
+    if (llave && permiso !== true) { M.textContent = "Probando la llave…"; try { await pruebaLlave(); permiso = true; } catch (e) { permiso = false; pintaEstado(); $("#llaveBox").open = true; throw e; } M.textContent = "Publicando…"; }
     const leido = await leePublicado(); ponePub(leido.X);
     const k = cuenta(); if (!k.todo) throw new Error("Lo que iba a publicar ya está publicado. No hay cambios.");
     if (k.nB) throw new Error("Hay productos nuevos con datos por corregir.");
@@ -633,15 +635,26 @@ function vistaPrevia() {   // el catálogo con los cambios, solo en este navegad
 }
 
 /* ---------- llave ---------- */
+async function pruebaLlave() {   // de qué cuenta es la llave y si puede escribir; no cambia ningún archivo del sitio
+  const r = await gh(""); if (!r.ok) throw errGH(r, false);
+  try {
+    const u = await fetch("https://api.github.com/user", {cache: "no-store", headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + llave}});
+    if (u.status === 401) throw errGH(u, false);
+    if (u.ok) { const j = await u.json(); if (j && j.login && j.login.toLowerCase() !== DUENO) { const e = new Error("Esta llave es de la cuenta «" + j.login + "» y el sitio es de «" + DUENO + "». Salga de GitHub, entre con " + DUENO + " y haga la llave otra vez con el enlace del paso 2."); e.fija = true; throw e; } }
+  } catch (e) { if (e.fija || /no es válida/.test(e.message)) throw e; }
+  const w = await gh("/git/blobs", {method: "POST", body: JSON.stringify({content: "ALUCARD · prueba de permiso de la página interna", encoding: "utf-8"})});   // dato suelto: no toca ningún archivo
+  if (w.status === 401) throw errGH(w, false);
+  if (!w.ok) throw w.status === 403 || w.status === 404 ? new Error(SIN_ESCRITURA) : errGH(w, true);
+}
 async function conecta(nueva, recordar) {
   const M = $("#llaveMsg"), antes = llave; llave = nueva; M.className = "msg"; M.textContent = "Probando la llave…";
   try {
-    const r = await gh(""); if (!r.ok) throw errGH(r, false);
+    await pruebaLlave(); permiso = true;
     try { if (recordar) localStorage.setItem(LS, llave); else localStorage.removeItem(LS); } catch (e) {}
-    M.className = "msg ok"; M.textContent = "Llave conectada." + (recordar ? " Queda recordada en este navegador." : " Se olvida al cerrar esta pestaña.");
+    M.className = "msg ok"; M.textContent = "Llave conectada y con permiso para publicar." + (recordar ? " Queda recordada en este navegador." : " Se olvida al cerrar esta pestaña.");
     try { ponePub((await leePublicado()).X); if (lect) aplicaPegado(); } catch (e) {}
     $("#llaveBox").open = false; pintaEstado(); pinta();
-  } catch (e) { llave = antes; M.className = "msg bad"; M.textContent = e.message; pintaEstado(); pintaResumen(); }
+  } catch (e) { llave = antes; M.className = "msg bad"; M.textContent = e.message; $("#llaveBox").open = true; pintaEstado(); pintaResumen(); }
 }
 
 /* ---------- eventos ---------- */
@@ -697,7 +710,7 @@ $("#previa").addEventListener("click", vistaPrevia);
 $("#pub").addEventListener("click", () => { if (!confirma) { confirma = true; $("#pubMsg").textContent = ""; $("#pubMsg").className = "msg"; pintaResumen(); return; } publica(); });
 $("#cancela").addEventListener("click", () => { confirma = false; pintaResumen(); });
 $("#fLlave").addEventListener("submit", ev => { ev.preventDefault(); const i = $("#llave"), v = i.value.trim(); if (!v) { $("#llaveMsg").className = "msg bad"; $("#llaveMsg").textContent = "Pegue la llave primero."; return; } i.value = ""; conecta(v, $("#recuerda").checked); });
-$("#olvida").addEventListener("click", () => { llave = ""; try { localStorage.removeItem(LS); } catch (e) {} $("#llave").value = ""; $("#llaveMsg").className = "msg"; $("#llaveMsg").textContent = "Llave olvidada en este navegador."; pintaEstado(); pintaResumen(); });
+$("#olvida").addEventListener("click", () => { llave = ""; permiso = null; try { localStorage.removeItem(LS); } catch (e) {} $("#llave").value = ""; $("#llaveMsg").className = "msg"; $("#llaveMsg").textContent = "Llave olvidada en este navegador."; pintaEstado(); pintaResumen(); });
 
 /* ---------- arranque ---------- */
 (async () => {
@@ -708,6 +721,7 @@ $("#olvida").addEventListener("click", () => { llave = ""; try { localStorage.re
     catch (e) { if (llave) { $("#llaveMsg").className = "msg bad"; $("#llaveMsg").textContent = e.message; $("#llaveBox").open = true; } try { ponePub((await leeSinLlave()).X); } catch (e2) {} }
     listo = true; pintaEstado(); fijaCorte(); if ($("#txt").value) leeTexto(); else pinta();
     if (!llave) $("#llaveBox").open = true;
+    else pruebaLlave().then(() => { permiso = true; pintaEstado(); }, e => { permiso = false; $("#llaveMsg").className = "msg bad"; $("#llaveMsg").textContent = e.message; $("#llaveBox").open = true; pintaEstado(); });
   } catch (e) { pintaEstado(e && e.message ? e.message : "No se pudo cargar el catálogo."); }
 })();
 })();
