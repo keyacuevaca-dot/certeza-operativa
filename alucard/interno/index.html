@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://api.github.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>ALUCARD · Existencias y precios (interno)</title>
+<style>
+:root { --bg: #0f1417; --card: #182026; --line: #2b3840; --ink: #e8eef1; --mut: #9fb0ba; --acc: #f0763c; --ok: #4cc38a; --warn: #f2c14e; --bad: #ff7a70; --in: #0c1114; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body { margin: 0 auto; max-width: 1100px; padding: 16px 14px 60px; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+h1 { margin: 6px 0 2px; font-size: 24px; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+p { margin: 6px 0; }
+.sub, small, .mut { color: var(--mut); }
+a { color: var(--acc); }
+.card { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+textarea, input[type=text], input[type=password], input[type=search], input[type=datetime-local] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--in); color: var(--ink); font: inherit; }
+textarea { min-height: 150px; font: 13px/1.4 Consolas, "Courier New", monospace; white-space: pre; overflow: auto; }
+input:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+button { padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: #22303a; color: var(--ink); font: 600 15px system-ui, "Segoe UI", sans-serif; cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.pri { border-color: var(--acc); background: var(--acc); color: #14100d; font-size: 17px; padding: 13px 22px; }
+button.x { padding: 3px 9px; font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 10px; }
+label.ck { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+input[type=checkbox] { width: 19px; height: 19px; accent-color: var(--acc); }
+.tw { overflow-x: auto; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
+th { color: var(--mut); font-weight: 600; font-size: 13px; }
+td.n { white-space: normal; min-width: 200px; }
+td.n small { display: block; }
+td.av { white-space: normal; min-width: 180px; color: var(--warn); font-size: 13.5px; }
+tr.warn td.k { box-shadow: inset 3px 0 0 var(--warn); }
+.a { color: var(--mut); }
+.in { width: 92px !important; padding: 6px 8px !important; text-align: right; }
+.in.dif { border-color: var(--acc); }
+.na { color: var(--mut); font-size: 13px; }
+.msg { margin-top: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--in); }
+.msg.ok { border-color: var(--ok); } .msg.warn { border-color: var(--warn); } .msg.bad { border-color: var(--bad); }
+.msg:empty { display: none; }
+.sug { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.sug button { text-align: left; font-weight: 500; }
+ol { margin: 8px 0; padding-left: 22px; }
+li { margin: 4px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+.pill { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--line); }
+.pill.ok { border-color: var(--ok); color: var(--ok); } .pill.bad { border-color: var(--warn); color: var(--warn); }
+.cols { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.cols > div { flex: 1 1 220px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ALUCARD · Existencias y precios</h1>
+  <p class="sub">Página interna. Lo que se publica aquí es lo que ve el cliente en el catálogo.</p>
+</header>
+
+<section class="card" aria-live="polite">
+  <div id="estado">Cargando el catálogo…</div>
+</section>
+
+<section class="card">
+  <h2>1 · Pegar lo que manda el libro</h2>
+  <p class="mut">En el libro: COPIAR CAMBIOS (diario) o COPIAR INVENTARIO (completo, una vez por semana). Aquí: clic en el cuadro y Ctrl+V.</p>
+  <textarea id="txt" spellcheck="false" autocomplete="off" aria-label="Texto copiado del libro" placeholder="Pegue aquí con Ctrl+V"></textarea>
+  <div class="row">
+    <label class="ck"><input type="checkbox" id="opE" checked> Actualizar existencias</label>
+    <label class="ck"><input type="checkbox" id="opP" checked> Actualizar precios</label>
+    <button type="button" id="limpiar">Limpiar todo</button>
+  </div>
+  <div class="msg" id="lectura"></div>
+  <div class="row" id="ceroBox" hidden>
+    <label class="ck"><input type="checkbox" id="opCero"> <span id="ceroTxt"></span></label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2 · Corregir un producto a mano (opcional)</h2>
+  <input type="search" id="bus" autocomplete="off" placeholder="Clave o nombre del producto" aria-label="Buscar producto por clave o nombre">
+  <div class="sug" id="sug"></div>
+</section>
+
+<section class="card">
+  <h2>3 · Revisar</h2>
+  <div id="resumen" class="mut">Sin cambios por publicar.</div>
+  <div class="msg warn" id="avisos"></div>
+  <div class="tw">
+    <table id="tabla" hidden>
+      <thead><tr><th></th><th>Clave</th><th>Producto</th><th>Existencia</th><th>Precio de tienda</th><th>Precio de oferta</th><th>Aviso</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <details id="descBox" hidden><summary id="descSum" style="font-size:15px;margin-top:10px"></summary><div id="descLista" class="mut" style="font-size:14px;margin-top:6px"></div></details>
+</section>
+
+<section class="card">
+  <h2>4 · Publicar</h2>
+  <div class="cols">
+    <div><label for="corte" class="mut">Fecha de corte que verá el cliente</label><input type="datetime-local" id="corte"></div>
+    <div><button type="button" class="pri" id="pub" disabled>Publicar en la página</button> <button type="button" id="cancela" hidden>Cancelar</button></div>
+  </div>
+  <div class="msg" id="pubMsg" aria-live="polite"></div>
+  <p class="mut" style="font-size:14px">Cada publicación queda guardada con fecha: <a id="hist" target="_blank" rel="noopener noreferrer" href="#">historial</a> · <a href="../" target="_blank" rel="noopener noreferrer">abrir el catálogo</a></p>
+</section>
+
+<details class="card" id="llaveBox">
+  <summary>Llave de GitHub <span class="pill bad" id="llaveSt">falta</span></summary>
+  <p class="mut">La llave (token) es el permiso para escribir en el sitio. Se pone una vez; se queda solo en este navegador y solo viaja a GitHub.</p>
+  <ol>
+    <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a> con la cuenta dueña del sitio.</li>
+    <li>Nombre: <b>ALUCARD existencias</b>. Vencimiento: 90 días.</li>
+    <li>Repository access: <b>Only select repositories</b> y elija <b>certeza-operativa</b>.</li>
+    <li>Permissions, Repository permissions, <b>Contents: Read and write</b>. Nada más.</li>
+    <li>Generate token, copie la llave y péguela abajo. No la mande por chat ni la guarde en un documento.</li>
+  </ol>
+  <form id="fLlave" autocomplete="on">
+    <div class="cols">
+      <div><label for="usr" class="mut">Usuario (fijo)</label><input type="text" id="usr" name="username" autocomplete="username" value="alucard-interno" readonly></div>
+      <div><label for="llave" class="mut">Llave</label><input type="password" id="llave" name="password" autocomplete="current-password" placeholder="github_pat_…"></div>
+      <div><button type="submit" id="conecta">Conectar</button> <button type="button" id="olvida">Olvidar llave</button></div>
+    </div>
+    <div class="row"><label class="ck"><input type="checkbox" id="recuerda"> Recordar la llave en este navegador (solo en una computadora suya)</label></div>
+  </form>
+  <div class="msg" id="llaveMsg" aria-live="polite"></div>
+</details>
+
+<script>
+(function () {
+"use strict";
+const REPO = "keyacuevaca-dot/certeza-operativa", RAMA = "main", RUTA = "alucard/existencias.js";
+const API = "https://api.github.com/repos/" + REPO, LS = "alucard-interno-llave";
+const CLT = {P: "Precio de proveedor", M: "Liquidación", E: "Remate", EM: "Remate"};
+const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const RX_F = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const norm = s => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+const okN = x => typeof x === "number" && isFinite(x) && x >= 0;
+const ig = (a, b) => Math.abs((a || 0) - (b || 0)) < 0.00005;
+const red = (x, d) => { const k = Math.pow(10, d); return Math.round(x * k) / k; };
+const fN = x => Number(x).toLocaleString("es-MX", {maximumFractionDigits: 4});
+const fP = x => x > 0 ? "$" + Number(x).toLocaleString("es-MX", {minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2}) : "sin precio";
+const fF = c => { const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/.exec(c || ""); return m ? (+m[3]) + "-" + MES[+m[2] - 1] + " " + m[4] : "sin fecha"; };
+const ahoraTxt = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes()); };
+
+let llave = "";                       // la llave vive en memoria; en localStorage solo si se pidió recordar
+let BASE = new Map(), BASE_CORTE = "", lee29 = false;   // catálogo incrustado en la página pública
+let PUB = {corte: "", p: {}};          // lo publicado en existencias.js
+let LOTES = [];                       // lotes y kits del catálogo: [{t, k, n, it: [[clave, cantidad]]}]
+let PEND = new Map();                 // cambios por publicar: clave -> {e, t, o, src, q, baja, neg, falta}
+let lect = null, DESC = [], listo = false, ocupado = false, confirma = false, vigia = 0;
+
+/* ---------- números y texto pegado ---------- */
+function leeNum(s) {
+  if (s == null) return null; s = String(s).replace(/[$\s]/g, ""); if (s === "") return null;
+  if (s.includes(",") && s.includes(".")) s = s.replace(/,/g, ""); else if (/^-?\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, ""); else s = s.replace(",", ".");
+  if (!/^-?(\d+(\.\d*)?|\.\d+)$/.test(s)) return null; const n = Number(s); return isFinite(n) ? n : null;
+}
+function parte(txt) {
+  const L = String(txt || "").replace(/\r/g, "").split("\n").filter(l => l.trim() !== "");
+  if (!L.length) return null;
+  const conTab = L.filter(l => l.includes("\t")).length >= Math.max(1, L.length * 0.6);
+  const filas = []; let tipo = "lista", dudosas = 0;
+  if (conTab) {
+    let rows = L.map(l => l.split("\t").map(x => x.trim())), ix;
+    const H = rows[0].map(norm), bus = (...ns) => H.findIndex(h => ns.includes(h));
+    if (H.includes("clave")) {
+      ix = {c: bus("clave"), n: bus("producto"), e: bus("existencia", "existencia hoy", "existencias"), t: bus("precio", "precio de tienda", "precio tienda"),
+            o: bus("oferta", "precio de oferta", "precio oferta", "precio bajo"), f: bus("cambio", "actualizado"), q: bus("que cambio")};
+      tipo = H.includes("que cambio") || H[0] === "cambio" ? "cambios" : (H.includes("actualizado") || H.includes("familia") ? "inventario" : "lista");
+      rows = rows.slice(1);
+    } else if (RX_F.test(rows[0][0])) { ix = {f: 0, c: 1, n: 2, q: 3, e: 4, t: 5, o: -1}; tipo = "cambios"; }
+    else if (rows[0].length >= 9) { ix = {c: 0, n: 1, e: 6, t: 7, f: 8, o: -1, q: -1}; tipo = "inventario"; }
+    else { ix = {c: 0, e: 1, t: 2, o: 3, n: -1, f: -1, q: -1}; }
+    rows.forEach(r => {
+      const g = k => ix[k] >= 0 && ix[k] < r.length ? r[ix[k]] : "", c = leeNum(g("c"));
+      if (c === null || !Number.isInteger(c)) { dudosas++; return; }
+      filas.push({c, n: g("n"), e: leeNum(g("e")), t: leeNum(g("t")), o: leeNum(g("o")), f: g("f"), q: g("q")});
+    });
+  } else {
+    // sin tabuladores (algunos chats los cambian por espacios): clave al inicio y los dos últimos números son existencia y precio
+    L.forEach(l => {
+      let s = l.trim(), f = "", m;
+      if (/^(cambio|clave)\b/i.test(s)) { tipo = /^cambio/i.test(s) ? "cambios" : "inventario"; return; }
+      if ((m = /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s+(.*)$/.exec(s))) { f = m[1]; s = m[2]; if (tipo === "lista") tipo = "cambios"; }
+      else if ((m = /^(.*?)\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2})$/.exec(s))) { f = m[2]; s = m[1]; if (tipo === "lista") tipo = "inventario"; }
+      const tk = s.split(/\s+/), c = leeNum(tk[0]);
+      if (c === null || !Number.isInteger(c)) { dudosas++; return; }
+      const cola = []; for (let i = tk.length - 1; i > 0 && cola.length < 2; i--) { const x = leeNum(tk[i]); if (x === null) break; cola.unshift(x); }
+      const q = /\bbaja\b/.test(norm(s)) ? "baja" : "";
+      if (cola.length === 2) filas.push({c, n: tk.slice(1, tk.length - 2).join(" "), e: cola[0], t: cola[1], o: null, f, q});
+      else if (cola.length === 1 && tk.length === 2) filas.push({c, n: "", e: cola[0], t: null, o: null, f, q});
+      else dudosas++;
+    });
+  }
+  let corte = ""; filas.forEach(r => { if (RX_F.test(r.f) && r.f > corte) corte = r.f; });
+  return {tipo, filas, dudosas, corte, sinTab: !conTab};
+}
+
+/* ---------- archivo publicado ---------- */
+function leeArchivo(txt) {
+  const m = /window\.ALUCARD_EXIST\s*=\s*(\{[\s\S]*\})\s*;?\s*$/.exec(String(txt).trim()); if (!m) throw new Error("El archivo publicado no tiene el formato esperado.");
+  const X = JSON.parse(m[1]); return {corte: typeof X.corte === "string" ? X.corte : "", p: X.p && typeof X.p === "object" ? X.p : {}};
+}
+function haceArchivo(X) {
+  return "/* ALUCARD · existencias y precios del día. Lo escribe la página interna (alucard/interno/). No se edita a mano. */\n" +
+         "window.ALUCARD_EXIST=" + JSON.stringify({v: 1, corte: X.corte, p: X.p}) + ";\n";
+}
+const b64a = s => { const b = new TextEncoder().encode(s); let x = ""; for (let i = 0; i < b.length; i += 0x8000) x += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(x); };
+const a64 = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, "")), c => c.charCodeAt(0)));
+function gh(path, opt) {
+  const h = {"Accept": "application/vnd.github+json"}; if (llave) h["Authorization"] = "Bearer " + llave; if (opt && opt.body) h["Content-Type"] = "application/json";
+  return fetch(API + path, Object.assign({cache: "no-store"}, opt || {}, {headers: h}));
+}
+function errGH(r, escribir) {
+  if (r.status === 401) return new Error("La llave no es válida o ya venció. Genere una nueva en «Llave de GitHub».");
+  if (r.status === 403 || r.status === 404) return new Error(escribir ? "La llave no tiene permiso de escritura en el sitio. Revise «Contents: Read and write» y que el repositorio elegido sea certeza-operativa." : "GitHub no dejó leer el sitio (" + r.status + "). Revise la llave.");
+  if (r.status === 409 || r.status === 422) return new Error("El archivo cambió mientras publicaba. Oprima Publicar otra vez.");
+  return new Error("GitHub respondió " + r.status + ". Intente de nuevo en un minuto.");
+}
+async function leePublicado() {
+  if (llave) {
+    const r = await gh("/contents/" + RUTA + "?ref=" + RAMA);
+    if (r.status === 404) return {X: {corte: "", p: {}}, sha: null};
+    if (!r.ok) throw errGH(r, false);
+    const j = await r.json(); return {X: leeArchivo(a64(j.content)), sha: j.sha};
+  }
+  return leeSinLlave();
+}
+async function leeSinLlave() {   // lo que sirve la página pública (puede ir hasta 10 minutos atrás)
+  const r = await fetch("../existencias.js?t=" + Date.now(), {cache: "no-store"});
+  if (!r.ok) return {X: {corte: "", p: {}}, sha: null};
+  return {X: leeArchivo(await r.text()), sha: null};
+}
+async function cargaCatalogo() {
+  const r = await fetch("../index.html?t=" + Date.now(), {cache: "no-store"}); if (!r.ok) throw new Error("No pude leer el catálogo público (" + r.status + ").");
+  const h = await r.text(), m = /<script type="application\/json" id="data">([\s\S]*?)<\/script>/.exec(h);
+  if (!m) throw new Error("El catálogo público no trae sus datos.");
+  const F = JSON.parse(m[1]), b = /const BASE_CORTE = "([^"]+)"/.exec(h);
+  BASE_CORTE = b ? b[1] : ""; lee29 = !!b; BASE = new Map();
+  try { LOTES = JSON.parse(/<script type="application\/json" id="datos-lotes">([\s\S]*?)<\/script>/.exec(h)[1]); if (!Array.isArray(LOTES)) LOTES = []; } catch (e) { LOTES = []; }
+  F.forEach(f => f.t.forEach(t => t.v.forEach(v => {
+    const cl = v[5] || "";
+    BASE.set(v[1], {c: v[1], n: t.n + (v[0] && v[0] !== "Único" ? " · " + v[0] : ""), k: norm(t.n + " " + v[0] + " " + f.n), e: v[3] || 0, t: cl ? (v[4] || 0) : (v[2] || 0), o: cl ? (v[2] || 0) : 0, cl});
+  })));
+}
+
+/* ---------- estado vigente y cambios ---------- */
+const usaPub = () => RX_F.test(PUB.corte) && PUB.corte >= BASE_CORTE;   // misma regla que la página pública
+function vigente(c) {
+  const b = BASE.get(c), o = usaPub() ? PUB.p[c] : null; let e = b.e, t = b.t, of = b.o;
+  if (o && typeof o === "object") { if (okN(o.e)) e = o.e; if (okN(o.t)) t = o.t; if (okN(o.o)) of = o.o; }
+  return {e, t, o: b.cl ? of : 0};
+}
+function cambios(c) {
+  const p = PEND.get(c), v = vigente(c), b = BASE.get(c), d = {}; if (!p) return d;
+  if (p.e !== undefined && !ig(p.e, v.e)) d.e = p.e;
+  if (p.t !== undefined && !ig(p.t, v.t)) d.t = p.t;
+  if (b.cl && p.o !== undefined && !ig(p.o, v.o)) d.o = p.o;
+  return d;
+}
+function avisosDe(c) {
+  const p = PEND.get(c), v = vigente(c), b = BASE.get(c), a = []; if (!p) return a;
+  const t = p.t !== undefined ? p.t : v.t, o = p.o !== undefined ? p.o : v.o;
+  if (p.baja) a.push("Dado de baja en el libro: queda sin existencia.");
+  if (p.neg) a.push("Existencia negativa en el libro: se publica 0.");
+  if (p.falta) a.push("No viene en el inventario copiado: queda sin existencia.");
+  if (p.t !== undefined && !ig(p.t, v.t)) {
+    if (p.t === 0) a.push("Sin precio: se verá «Precio por WhatsApp».");
+    else if (v.t > 0 && Math.abs(p.t / v.t - 1) > 0.4) a.push("El precio cambia " + Math.round((p.t / v.t - 1) * 100) + "%: revise.");
+  }
+  if (b.cl && v.o > 0 && v.t > v.o && !(o > 0 && t > o)) a.push("La oferta deja de mostrarse: se verá solo el precio de tienda.");
+  return a;
+}
+/* lotes: la página nunca ofrece más lotes de los que alcanzan con la existencia; el que no alcanza se oculta */
+function lotesMovidos() {
+  const hayPub = usaPub() && Object.keys(PUB.p).some(c => BASE.has(+c)), salen = [], vuelven = [];
+  const fin = c => { const p = PEND.get(c); return p && p.e !== undefined ? p.e : vigente(c).e; };
+  LOTES.forEach(l => {
+    const it = (l.it || []).filter(x => BASE.has(x[0]) && x[1] > 0); if (!it.length) return;
+    const tope = f => Math.min(l.n || 1, Math.floor(Math.min(...it.map(x => f(x[0]) / x[1])) + 1e-9));
+    const antes = hayPub ? tope(c => vigente(c).e) : (l.n || 1), desp = tope(fin);
+    if (antes > 0 && desp <= 0) { const x = it.find(y => fin(y[0]) + 1e-9 < y[1]); salen.push("«" + l.t + "» (clave " + x[0] + ": quedan " + fN(fin(x[0])) + ", pide " + fN(x[1]) + ")"); }
+    else if (antes <= 0 && desp > 0) vuelven.push("«" + l.t + "»");
+  });
+  return {salen, vuelven};
+}
+function aplicaPegado() {
+  PEND.forEach((p, c) => { if (p.src === "pegado") PEND.delete(c); }); DESC = [];
+  if (!lect) return;
+  const E = $("#opE").checked, P = $("#opP").checked, vistos = new Set();
+  lect.filas.forEach(r => {
+    const b = BASE.get(r.c); if (!b) { DESC.push(r); return; }
+    vistos.add(r.c); const ya = PEND.get(r.c); if (ya && ya.src === "mano") return;   // lo corregido a mano manda
+    const p = {src: "pegado", q: r.q || ""};
+    if (E) { if (/\bbaja\b/.test(norm(r.q))) { p.e = 0; p.baja = true; } else if (r.e !== null) { p.e = Math.max(0, r.e); if (r.e < 0) p.neg = true; } }
+    if (P) { if (r.t !== null && r.t >= 0) p.t = r.t; if (b.cl && r.o !== null && r.o >= 0) p.o = r.o; }
+    PEND.set(r.c, p);
+  });
+  lect.faltan = lect.tipo === "inventario" ? [...BASE.keys()].filter(c => !vistos.has(c) && vigente(c).e > 0) : [];
+  if (E && $("#opCero").checked) lect.faltan.forEach(c => { const ya = PEND.get(c); if (!ya) PEND.set(c, {src: "pegado", q: "", e: 0, falta: true}); });
+}
+
+/* ---------- pantalla ---------- */
+function pintaEstado(err) {
+  const el = $("#estado");
+  if (err) { el.innerHTML = '<b style="color:var(--bad)">' + esc(err) + "</b>"; return; }
+  const n = usaPub() ? Object.keys(PUB.p).filter(c => BASE.has(+c)).length : 0;
+  el.innerHTML = "<b>Catálogo:</b> " + BASE.size + " productos · base al " + esc(fF(BASE_CORTE)) + "<br><b>Publicado:</b> " +
+    (usaPub() ? "corte " + esc(fF(PUB.corte)) + " · " + n + (n === 1 ? " producto distinto" : " productos distintos") + " del catálogo base" : "todavía nada; la página muestra el catálogo base") +
+    (lee29 ? "" : '<br><b style="color:var(--warn)">La página pública todavía no lee este archivo: falta publicar la versión nueva del catálogo.</b>');
+  $("#llaveSt").textContent = llave ? "conectada" : "falta"; $("#llaveSt").className = "pill " + (llave ? "ok" : "bad");
+}
+function filaHTML(c) {
+  const p = PEND.get(c), v = vigente(c), b = BASE.get(c), d = cambios(c), a = avisosDe(c);
+  const val = (k, cur) => p[k] !== undefined ? p[k] : cur;
+  const inp = (k, cur) => '<input class="in ' + k + (d[k] !== undefined ? " dif" : "") + '" type="text" inputmode="decimal" data-k="' + k + '" value="' + esc(val(k, cur)) + '" aria-label="' + (k === "e" ? "Existencia nueva" : k === "t" ? "Precio de tienda nuevo" : "Precio de oferta nuevo") + '">';
+  return '<tr data-c="' + c + '"' + (a.length ? ' class="warn"' : "") + '><td><button type="button" class="x" data-x="1" title="Quitar de la lista" aria-label="Quitar">✕</button></td><td class="k">' + c + '</td><td class="n">' + esc(b.n) +
+    (p.q ? "<small>" + esc(p.q) + "</small>" : (p.src === "mano" ? "<small>a mano</small>" : "")) + '</td><td><span class="a">' + fN(v.e) + " →</span> " + inp("e", v.e) + '</td><td><span class="a">' + fP(v.t) + " →</span> " + inp("t", v.t) + "</td><td>" +
+    (b.cl ? '<span class="a">' + (v.o > 0 && v.t > v.o ? fP(v.o) : "sin oferta") + " →</span> " + inp("o", v.o) + ' <span class="na">' + esc(CLT[b.cl] || "Remate") + "</span>" : '<span class="na">no tiene</span>') +
+    '</td><td class="av">' + a.map(esc).join("<br>") + "</td></tr>";
+}
+function cuenta() {
+  let nE = 0, nT = 0, nO = 0, nA = 0, n = 0;
+  PEND.forEach((p, c) => { const d = cambios(c); if (!Object.keys(d).length) return; n++; if (d.e !== undefined) nE++; if (d.t !== undefined) nT++; if (d.o !== undefined) nO++; if (avisosDe(c).length) nA++; });
+  return {n, nE, nT, nO, nA};
+}
+function pintaResumen() {
+  const k = cuenta(), g = [];
+  if (lect) {
+    const nom = {cambios: "COPIAR CAMBIOS", inventario: "COPIAR INVENTARIO", lista: "lista con clave"}[lect.tipo];
+    const L = $("#lectura"); L.className = "msg " + (lect.filas.length ? "ok" : "bad");
+    L.textContent = lect.filas.length ? "Leí " + lect.filas.length + (lect.filas.length === 1 ? " renglón de " : " renglones de ") + nom + (lect.corte ? " · corte " + fF(lect.corte) : "") + (lect.dudosas ? " · " + lect.dudosas + (lect.dudosas === 1 ? " renglón no se entendió y se dejó fuera" : " renglones no se entendieron y se dejaron fuera") : "") + "."
+      : "No reconozco el texto. Debe venir de COPIAR CAMBIOS o COPIAR INVENTARIO, o ser una lista con encabezado Clave, Existencia, Precio.";
+    if (lect.sinTab && lect.filas.length) g.push("El texto llegó sin tabuladores (pasa al mandarlo por algunos chats). Se leyó por posición: revise con cuidado, o pídalo por correo o como archivo.");
+    if (lect.tipo === "inventario" && usaPub() && lect.corte && lect.corte < PUB.corte) g.push("Este inventario (corte " + fF(lect.corte) + ") es más viejo que lo publicado (corte " + fF(PUB.corte) + ").");
+    const cb = $("#ceroBox"); cb.hidden = !(lect.faltan && lect.faltan.length);
+    if (!cb.hidden) $("#ceroTxt").textContent = "Poner sin existencia " + lect.faltan.length + (lect.faltan.length === 1 ? " producto" : " productos") + " de la página que no " + (lect.faltan.length === 1 ? "viene" : "vienen") + " en el inventario copiado (claves " + lect.faltan.slice(0, 12).join(", ") + (lect.faltan.length > 12 ? "…" : "") + ")";
+  } else { $("#lectura").textContent = ""; $("#lectura").className = "msg"; $("#ceroBox").hidden = true; }
+  $("#resumen").textContent = k.n ? k.n + (k.n === 1 ? " producto con cambios: " : " productos con cambios: ") + k.nE + " de existencia · " + k.nT + " de precio de tienda · " + k.nO + " de oferta" + (k.nA ? " · " + k.nA + " con aviso" : "") : "Sin cambios por publicar.";
+  if (k.nE) { const lm = lotesMovidos();
+    if (lm.salen.length) g.push((lm.salen.length === 1 ? "Con estos cambios deja de mostrarse 1 lote o kit" : "Con estos cambios dejan de mostrarse " + lm.salen.length + " lotes o kits") + " porque ya no alcanza la existencia: " + lm.salen.join("; ") + ".");
+    if (lm.vuelven.length) g.push((lm.vuelven.length === 1 ? "Vuelve a mostrarse 1 lote o kit: " : "Vuelven a mostrarse " + lm.vuelven.length + " lotes o kits: ") + lm.vuelven.join("; ") + "."); }
+  $("#avisos").innerHTML = g.map(esc).join("<br>");
+  $("#descBox").hidden = !DESC.length;
+  if (DESC.length) { $("#descSum").textContent = DESC.length + (DESC.length === 1 ? " clave del libro no está" : " claves del libro no están") + " en la página (se dan de alta en el próximo armado del catálogo)"; $("#descLista").innerHTML = DESC.slice(0, 200).map(r => esc(r.c + (r.n ? " · " + r.n : ""))).join("<br>"); }
+  const b = $("#pub"); b.disabled = !(listo && llave && k.n && !ocupado);
+  b.textContent = confirma ? "Confirmar: publicar " + k.n + (k.n === 1 ? " cambio" : " cambios") : "Publicar en la página";
+  $("#cancela").hidden = !confirma;
+  if (!llave && k.n && !ocupado) { $("#pubMsg").className = "msg warn"; $("#pubMsg").textContent = "Falta la llave de GitHub: ábrala abajo y conéctela (solo la primera vez)."; }
+}
+function pinta() {
+  const cs = [...PEND.keys()].filter(c => PEND.get(c).src === "mano" || Object.keys(cambios(c)).length);
+  cs.sort((a, b) => (avisosDe(b).length ? 1 : 0) - (avisosDe(a).length ? 1 : 0) || (PEND.get(b).src === "mano" ? 1 : 0) - (PEND.get(a).src === "mano" ? 1 : 0) || a - b);
+  $("#tb").innerHTML = cs.map(filaHTML).join(""); $("#tabla").hidden = !cs.length;
+  pintaResumen();
+}
+function fijaCorte() {
+  let c = lect && lect.tipo === "inventario" && lect.corte ? lect.corte : ahoraTxt();
+  if (usaPub() && PUB.corte > c) c = PUB.corte; if (BASE_CORTE > c) c = BASE_CORTE;
+  $("#corte").value = c.replace(" ", "T");
+}
+function leeTexto() { confirma = false; lect = parte($("#txt").value); aplicaPegado(); fijaCorte(); pinta(); }
+
+/* ---------- publicar ---------- */
+async function publica() {
+  if (ocupado) return; ocupado = true; confirma = false; pintaResumen();
+  const M = $("#pubMsg"); M.className = "msg"; M.textContent = "Publicando…";
+  try {
+    const leido = await leePublicado(); PUB = leido.X;
+    const k = cuenta(); if (!k.n) throw new Error("Lo que iba a publicar ya está publicado. No hay cambios.");
+    let corte = ($("#corte").value || "").replace("T", " ").slice(0, 16); if (!RX_F.test(corte)) corte = ahoraTxt();
+    if (usaPub() && PUB.corte > corte) corte = PUB.corte; if (BASE_CORTE > corte) corte = BASE_CORTE;
+    const p = {};
+    BASE.forEach((b, c) => {
+      const v = vigente(c), q = PEND.get(c) || {}, e = q.e !== undefined ? q.e : v.e, t = q.t !== undefined ? q.t : v.t, o = b.cl && q.o !== undefined ? q.o : v.o, d = {};
+      if (!ig(e, b.e)) d.e = red(e, 4); if (!ig(t, b.t)) d.t = red(t, 2); if (b.cl && !ig(o, b.o)) d.o = red(o, 2);
+      if (Object.keys(d).length) p[c] = d;
+    });
+    const cuerpo = {message: "ALUCARD · existencias y precios · corte " + corte + " · " + k.nE + " existencias, " + k.nT + " precios, " + k.nO + " ofertas", content: b64a(haceArchivo({corte, p})), branch: RAMA};
+    if (leido.sha) cuerpo.sha = leido.sha;
+    const r = await gh("/contents/" + RUTA, {method: "PUT", body: JSON.stringify(cuerpo)});
+    if (!r.ok) throw errGH(r, true);
+    const j = await r.json().catch(() => ({}));
+    PUB = {corte, p}; PEND = new Map(); lect = null; DESC = []; $("#txt").value = "";
+    const url = j && j.commit && /^https:\/\/github\.com\//.test(j.commit.html_url || "") ? j.commit.html_url : "";
+    M.className = "msg ok"; M.innerHTML = "<b>Publicado</b> a las " + esc(ahoraTxt().slice(11)) + " · corte " + esc(fF(corte)) + " · " + k.n + (k.n === 1 ? " cambio" : " cambios") + ". El catálogo lo muestra en 1 a 10 minutos." +
+      (url ? ' <a target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">Ver el registro</a>' : "") + '<br><span id="vigia" class="mut">Esperando a que aparezca en la página…</span>';
+    ocupado = false; pintaEstado(); pinta(); vigila(corte);
+  } catch (e) { ocupado = false; M.className = "msg bad"; M.textContent = e && e.message ? e.message : "No se pudo publicar. Revise su conexión."; pintaResumen(); }
+}
+function vigila(corte) {   // avisa cuando la página pública ya sirve el corte nuevo
+  const id = ++vigia, t0 = Date.now(); let n = 0;
+  const paso = async () => {
+    if (id !== vigia) return; n++;
+    try { const r = await fetch("../existencias.js?t=" + Date.now(), {cache: "no-store"}); if (r.ok && leeArchivo(await r.text()).corte === corte) { const el = $("#vigia"); if (el) { el.textContent = "Ya está en la página (tardó " + Math.round((Date.now() - t0) / 1000) + " s)."; el.style.color = "var(--ok)"; } return; } } catch (e) {}
+    if (n < 40) setTimeout(paso, 15000); else { const el = $("#vigia"); if (el) el.textContent = "Sigue sin aparecer después de 10 minutos: abra el historial y revise que la publicación esté ahí."; }
+  };
+  setTimeout(paso, 15000);
+}
+
+/* ---------- llave ---------- */
+async function conecta(nueva, recordar) {
+  const M = $("#llaveMsg"), antes = llave; llave = nueva; M.className = "msg"; M.textContent = "Probando la llave…";
+  try {
+    const r = await gh(""); if (!r.ok) throw errGH(r, false);
+    try { if (recordar) localStorage.setItem(LS, llave); else localStorage.removeItem(LS); } catch (e) {}
+    M.className = "msg ok"; M.textContent = "Llave conectada." + (recordar ? " Queda recordada en este navegador." : " Se olvida al cerrar esta pestaña.");
+    try { PUB = (await leePublicado()).X; } catch (e) {}
+    $("#llaveBox").open = false; pintaEstado(); pinta();
+  } catch (e) { llave = antes; M.className = "msg bad"; M.textContent = e.message; pintaEstado(); pintaResumen(); }
+}
+
+/* ---------- eventos ---------- */
+$("#hist").href = "https://github.com/" + REPO + "/commits/" + RAMA + "/" + RUTA;
+$("#txt").addEventListener("input", leeTexto);
+$("#opE").addEventListener("change", leeTexto); $("#opP").addEventListener("change", leeTexto);
+$("#opCero").addEventListener("change", () => { aplicaPegado(); pinta(); });
+$("#limpiar").addEventListener("click", () => { $("#txt").value = ""; $("#opCero").checked = false; PEND = new Map(); lect = null; DESC = []; confirma = false; $("#pubMsg").textContent = ""; $("#pubMsg").className = "msg"; pinta(); });
+$("#tb").addEventListener("click", ev => { const b = ev.target.closest("[data-x]"); if (!b) return; const c = +b.closest("tr").dataset.c; PEND.delete(c); confirma = false; pinta(); });
+$("#tb").addEventListener("input", ev => {
+  const i = ev.target.closest("input[data-k]"); if (!i) return; const tr = i.closest("tr"), c = +tr.dataset.c, p = PEND.get(c); if (!p) return;
+  const x = leeNum(i.value); if (x === null || x < 0) { i.style.borderColor = "var(--bad)"; return; } i.style.borderColor = "";
+  p[i.dataset.k] = x; p.src = "mano"; confirma = false;
+  const d = cambios(c), a = avisosDe(c); tr.querySelectorAll("input[data-k]").forEach(q => q.classList.toggle("dif", d[q.dataset.k] !== undefined));
+  tr.className = a.length ? "warn" : ""; tr.querySelector(".av").innerHTML = a.map(esc).join("<br>"); pintaResumen();
+});
+$("#bus").addEventListener("input", () => {
+  const q = norm($("#bus").value), S = $("#sug"); if (!q || !listo) { S.innerHTML = ""; return; }
+  const ws = q.split(" "), out = []; const nq = /^\d+$/.test(q) ? +q : null;
+  if (nq !== null && BASE.has(nq)) out.push(BASE.get(nq));
+  for (const b of BASE.values()) { if (out.length >= 8) break; if (b.c === nq) continue; if (ws.every(w => b.k.includes(w) || String(b.c) === w)) out.push(b); }
+  S.innerHTML = out.map(b => { const v = vigente(b.c); return '<button type="button" data-c="' + b.c + '">' + b.c + " · " + esc(b.n) + ' <span class="na">· hay ' + fN(v.e) + " · " + fP(v.t) + "</span></button>"; }).join("") || '<span class="na">No hay productos con ese texto.</span>';
+});
+$("#sug").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-c]"); if (!b) return; const c = +b.dataset.c, p = PEND.get(c) || {q: ""}; p.src = "mano"; PEND.set(c, p);
+  $("#bus").value = ""; $("#sug").innerHTML = ""; if (!$("#corte").value) fijaCorte(); pinta();
+  const i = document.querySelector('#tb tr[data-c="' + c + '"] input'); if (i) i.focus();
+});
+$("#pub").addEventListener("click", () => { if (!confirma) { confirma = true; $("#pubMsg").textContent = ""; $("#pubMsg").className = "msg"; pintaResumen(); return; } publica(); });
+$("#cancela").addEventListener("click", () => { confirma = false; pintaResumen(); });
+$("#fLlave").addEventListener("submit", ev => { ev.preventDefault(); const i = $("#llave"), v = i.value.trim(); if (!v) { $("#llaveMsg").className = "msg bad"; $("#llaveMsg").textContent = "Pegue la llave primero."; return; } i.value = ""; conecta(v, $("#recuerda").checked); });
+$("#olvida").addEventListener("click", () => { llave = ""; try { localStorage.removeItem(LS); } catch (e) {} $("#llave").value = ""; $("#llaveMsg").className = "msg"; $("#llaveMsg").textContent = "Llave olvidada en este navegador."; pintaEstado(); pintaResumen(); });
+
+/* ---------- arranque ---------- */
+(async () => {
+  try { llave = localStorage.getItem(LS) || ""; if (llave) $("#recuerda").checked = true; } catch (e) {}
+  try {
+    await cargaCatalogo();
+    try { PUB = (await leePublicado()).X; }
+    catch (e) { if (llave) { $("#llaveMsg").className = "msg bad"; $("#llaveMsg").textContent = e.message; $("#llaveBox").open = true; } try { PUB = (await leeSinLlave()).X; } catch (e2) {} }
+    listo = true; pintaEstado(); fijaCorte(); if ($("#txt").value) leeTexto(); else pinta();
+    if (!llave) $("#llaveBox").open = true;
+  } catch (e) { pintaEstado(e && e.message ? e.message : "No se pudo cargar el catálogo."); }
+})();
+})();
+</script>
+</body>
+</html>
