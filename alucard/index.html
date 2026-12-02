@@ -1257,6 +1257,12 @@ html:root{color-scheme:only light}
 .rail-band .lnk2.rem-cta i{position:absolute;right:16px;top:50%;transform:translateY(-52%);margin:0;font-size:22px}
 .rail-band .lnk2.rem-cta:hover i{transform:translate(3px,-52%)}
 @media(min-width:900px){.rail-band .lnk2.rem-cta{width:auto;min-width:380px;padding:14px 56px;font-size:18px}}
+/* ===== v34 · barra de arriba: se oculta al bajar y vuelve al subir ===== */
+.top{transition:transform .28s var(--ease,ease)}
+.finder{transition:top .28s var(--ease,ease)}
+html.top-oculta:not(.qon) .top{transform:translateY(-100%)}
+html.top-oculta:not(.qon) .finder{top:0}
+@media(prefers-reduced-motion:reduce){.top,.finder{transition:none}}
 /* catálogo completo */
 body.v-todo .bar2,body.v-todo #pager,body.v-todo #grid{display:none!important}
 .uni{margin-top:4px}
@@ -2490,6 +2496,12 @@ try { $("#q").addEventListener("keydown", e => { if (e.key === "Enter") { e.targ
 try { $("#qx").addEventListener("click", () => { q = ""; $("#q").value = ""; $("#qx").style.display = "none"; render(true); $("#q").focus(); }); } catch (e) { fallo("qx click", e); }
 try { $("#totop").addEventListener("click", () => window.scrollTo(0, 0)); } catch (e) { fallo("totop click", e); }
 let ticking = false;
+try { let yAnt = window.scrollY, tkB = false; const raiz = document.documentElement, burg = $("#burger");
+  window.addEventListener("scroll", () => { if (tkB) return; tkB = true; requestAnimationFrame(() => { tkB = false; const y = Math.max(0, window.scrollY), d = y - yAnt;
+    if (y < 90 || raiz.classList.contains("qon") || (burg && burg.getAttribute("aria-expanded") === "true")) { raiz.classList.remove("top-oculta"); yAnt = y; return; }
+    if (d > 8) { raiz.classList.add("top-oculta"); yAnt = y; } else if (d < -8) { raiz.classList.remove("top-oculta"); yAnt = y; } }); }, {passive: true});
+  document.addEventListener("focusin", e => { if (e.target.closest && e.target.closest(".top")) raiz.classList.remove("top-oculta"); });
+} catch (e) { fallo("barra arriba", e); }
 try { window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { $("#totop").classList.toggle("show", window.scrollY > 1400); ticking = false; }); }, {passive: true}); } catch (e) { fallo("window scroll", e); }
 function fromHash(h) {
   const k0 = (h || "").slice(1); if (VIEWS[k0] || k0 === "remate" || k0 === "lotes" || k0 === "arma" || k0 === "materiales" || k0 === "todo") { setView(k0, "replace"); return true; }
