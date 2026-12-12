@@ -17,7 +17,7 @@ def _ver(ruta):
     return hashlib.md5(open(os.path.join(RAIZ, ruta), 'rb').read()).hexdigest()[:8]
 
 
-V_CSS, V_JS, V_AD = _ver('assets/estilo.css'), _ver('assets/sitio.js'), _ver('assets/autodiagnostico.js')
+V_CSS, V_JS = _ver('assets/estilo.css'), _ver('assets/sitio.js')
 
 
 def wa(msg):
@@ -636,71 +636,15 @@ def portada_jsonld():
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
 
 
-# ---------- Autodiagnóstico ----------
+# ---------- Autodiagnóstico: «¿Qué necesita tu negocio?» ----------
+# La página es propia (buscador de giros, preguntas por tipo de negocio y diagnóstico) y vive en _fuente/autodiagnostico.html:
+# se copia tal cual para conservar la dirección autodiagnostico.html a la que enlazan las demás páginas.
 def autodiagnostico():
-    A = AUTODIAGNOSTICO
-
-    def opcion(nombre, k, texto, clase='ad-op'):
-        i = f'ad-{nombre}-{k}'
-        circ = '<span class="ad-circ" aria-hidden="true"></span>' if clase == 'ad-op' else ''
-        return f'<label class="{clase}" for="{i}"><input type="radio" id="{i}" name="{nombre}" value="{esc(texto)}"><span class="ad-txt">{esc(texto)}</span>{circ}</label>'
-
-    def opciones_de(p):
-        if p['opciones'] == 'CINTA':
-            return [n for n, _ in CINTA] + [p['extra']]
-        if p['opciones'] == 'NECESIDADES':
-            return [n[0] for n in NECESIDADES] + [p['extra']]
-        return p['opciones']
-
-    def cuerpo(base):
-        pasos = ''
-        for k, p in enumerate(A['pasos']):
-            if p['clave'] == 'rapido':
-                dentro = ''.join(f'<fieldset class="ad-q ad-g"><legend>{esc(q)}</legend><div class="ad-tri">'
-                                 + ''.join(opcion(f'r{j}', m, r, 'ad-op3') for m, r in enumerate(p['respuestas'])) + '</div></fieldset>'
-                                 for j, (q, _) in enumerate(p['preguntas']))
-                unica = ''
-            else:
-                dentro = '<div class="ad-ops ad-g">' + ''.join(opcion(p['clave'], m, t) for m, t in enumerate(opciones_de(p))) + '</div>'
-                unica = ' data-unica'
-            pasos += (f'<fieldset class="ad-paso" data-paso="{k + 1}"{unica}{" hidden" if k else ""}>'
-                      f'<legend class="ad-preg" tabindex="-1">{esc(p["pregunta"])}</legend>{dentro}</fieldset>')
-        rap = next(p for p in A['pasos'] if p['clave'] == 'rapido')
-        datos = {'wa': WA_NUM, 'base': base, 'cinta': {n: slug for n, slug in CINTA}, 'rapido': [n for _, n in rap['preguntas']],
-                 'va_bien': A['va_bien_sugeridas'], 'no_se': A['pasos'][2]['extra'], 'mas_250': A['pasos'][0]['opciones'][-1],
-                 'ver_industria': A['ver_industria'], 'mensaje': A['mensaje']}
-        tarjetas = ''.join(tarjeta_necesidad(base, n, ' hidden') for n in NECESIDADES)
-        return f'''
-<section class="oscuro ad" aria-labelledby="t-ad">
-  <div class="wrap ad-wrap">
-    <h1 id="t-ad">{esc(A['titulo'])}</h1>
-    <p class="ad-intro">{esc(A['intro'])}</p>
-    <div class="ad-sin-js"><p>{esc(A['sin_js'])}</p>{boton_wa(href=WA_INFO)}</div>
-    <div class="ad-app">
-      <div class="ad-nav">
-        <button type="button" class="ad-atras" aria-label="Regresar al paso anterior" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <div class="ad-avance" role="progressbar" aria-label="Avance del autodiagnóstico" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-valuetext="Paso 1 de 7">{'<i></i>' * 7}</div>
-        <a class="ad-cerrar" href="{base}index.html" aria-label="Salir del autodiagnóstico y volver al inicio">×</a>
-      </div>
-      <form class="ad-form" id="ad-form" novalidate>
-        {pasos}
-        <div class="ad-pie"><button type="submit" class="btn blanco ad-sig" disabled>{esc(A['siguiente'])}</button></div>
-      </form>
-      <section class="ad-res" aria-labelledby="t-ad-res" hidden>
-        <h2 id="t-ad-res" tabindex="-1">{esc(A['resultado'])}</h2>
-        <p class="ad-aviso" hidden>{esc(A['mas_250'])}</p>
-        <p class="ad-bien" hidden>{esc(A['va_bien'])}</p>
-        <div class="ad-tarjetas">{tarjetas}</div>
-        <p class="ad-ind" hidden><a class="link" href="{base}index.html">.</a></p>
-        <div class="actions"><a class="btn wa" data-ad-wa href="{WA_INFO}">{esc(A['boton_wa'])}</a><button type="button" class="btn ghost ad-otra">{esc(A['reiniciar'])}</button></div>
-      </section>
-    </div>
-  </div>
-</section>
-<script type="application/json" id="ad-datos">{json.dumps(datos, ensure_ascii=False).replace('</', '<\\/')}</script>
-<script src="{base}assets/autodiagnostico.js?v={V_AD}" defer></script>'''
-    return pagina('autodiagnostico.html', 'Autodiagnóstico · Certeza Operativa',
-                  '7 pasos y 2 minutos para saber qué conviene resolver primero en tu negocio. No guardamos tus respuestas.', cuerpo)
+    with open(os.path.join(RAIZ, '_fuente', 'autodiagnostico.html'), encoding='utf-8') as f:
+        html = f.read()
+    with open(os.path.join(RAIZ, 'autodiagnostico.html'), 'w', encoding='utf-8') as f:
+        f.write(html)
+    return 'autodiagnostico.html'
 
 
 if __name__ == '__main__':
