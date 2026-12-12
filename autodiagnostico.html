@@ -10,7 +10,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/Outfit-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Outfit-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/CrimsonPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/CormorantGaramond-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/CormorantGaramond-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Certeza Operativa">
@@ -24,10 +25,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1db46f27-9456-4d55-9273-a58540abc2b4"></script>
 <style>
-@font-face{font-family:"Crimson Pro";src:url(assets/fonts/CrimsonPro-Bold.woff2) format("woff2"),url(assets/fonts/CrimsonPro-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/CormorantGaramond-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/CormorantGaramond-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Outfit;src:url(assets/fonts/Outfit-Regular.woff2) format("woff2"),url(assets/fonts/Outfit-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Outfit;src:url(assets/fonts/Outfit-Bold.woff2) format("woff2"),url(assets/fonts/Outfit-Bold.ttf) format("truetype");font-weight:600 700;font-display:swap}
-/* Oscuro de marca: #111 base, #1a1a1a tarjetas, oro #e8c468 marca, blanco lo elegido y Siguiente, verde el avance; rojo solo para «Empieza aquí». Outfit; marca en Crimson Pro. */
+/* Oscuro de marca: #111 base, #1a1a1a tarjetas, oro #e8c468 marca, blanco lo elegido y Siguiente, verde el avance; rojo solo para «Empieza aquí». Outfit; títulos y marca en Cormorant Garamond. */
 :root{color-scheme:dark;--bg:#111;--sf:#1a1a1a;--ln:#2a2a2a;--ed:#6b6b6b;--tx:#ededed;--tx2:#a6a6a6;--oro:#e8c468;--bl:#f2f2f2;--ng:#111;--az:#8ec5ff;--vd:#3ddc84;--am:#f5b83d;--rj:#ff6b6b;--gr:#a9b2bd;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
@@ -80,11 +82,11 @@ a{color:var(--az);text-underline-offset:3px}
 </defs></svg>
 <style>
 .top{padding-top:18px;padding-bottom:4px}
-.marca{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.marca{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px}
 .marca svg{width:31px;height:24px;flex:none}
 .marca a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:inherit}
-.wm{font:700 14px/1 "Crimson Pro",Georgia,serif;letter-spacing:.16em;color:var(--oro)}
-.top h1{font:700 clamp(34px,9vw,46px)/1.02 "Crimson Pro",Georgia,serif;letter-spacing:-.01em}
+.wm{font:700 15px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;color:var(--oro)}
+.top h1{text-align:center;letter-spacing:.005em;font:600 44px/1 "Cormorant Garamond",Georgia,serif;font:600 clamp(40px,10.6vw,56px)/1 "Cormorant Garamond",Georgia,serif}
 .prog{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pb{display:block;height:6px;border-radius:99px;background:#262626;overflow:hidden}
 .pb i{display:block;height:100%;width:0;border-radius:99px;background:var(--vd);transition:width .45s var(--ease)}
@@ -103,7 +105,8 @@ a{color:var(--az);text-underline-offset:3px}
 </header>
 <style>
 #paso{padding-top:20px;padding-bottom:28px;min-height:60vh}
-#paso h2{font-size:clamp(26px,6.4vw,36px);font-weight:700;margin:0 0 10px}
+#paso h2{margin:0 0 12px;font:600 30px/1.1 "Cormorant Garamond",Georgia,serif;font:600 clamp(29px,7.4vw,40px)/1.1 "Cormorant Garamond",Georgia,serif}
+#paso h2 .pk{font-family:Outfit,system-ui,-apple-system,sans-serif}
 #paso h2:focus{outline:none}
 .eyebrow{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--oro)}
 .intro{margin:0 0 14px;color:var(--tx2)}
@@ -112,6 +115,7 @@ a{color:var(--az);text-underline-offset:3px}
 .retomo{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);font-size:15px;color:var(--tx2)}
 .falta{margin:12px 0 0;color:var(--am);font-weight:600}
 .falta:empty{display:none}
+.fallo{padding-top:8px}.fallo .btn{margin:6px 0 14px}
 .ops{display:grid;gap:10px;margin:16px 0 0;padding:0;border:0}
 .op{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .op input,.tipos input,.ch input{position:absolute;opacity:0;width:1px;height:1px}
@@ -209,6 +213,7 @@ a{color:var(--az);text-underline-offset:3px}
 .lnk{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:15px;color:var(--az);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .om-t{margin-top:14px}
 </style>
+<noscript><p class="wrap" style="padding-top:20px">Para hacer el autodiagnóstico, activa JavaScript en tu navegador o escríbenos por WhatsApp al 311 446 9363.</p></noscript>
 <main class="wrap" id="paso" aria-live="off"></main>
 <style>
 .rb{padding:22px 20px;border-radius:20px;background:var(--sf);border:1px solid var(--ln)}
@@ -271,7 +276,7 @@ a{color:var(--az);text-underline-offset:3px}
 .cv .c-top .ic{color:var(--rj)}.cv .c-cui .ic{color:var(--am)}
 body.cbo{padding-bottom:75vh}
 .sf{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #262626;font-size:13px;color:var(--tx2)}
-.sf b{font:700 12px/1 "Crimson Pro",Georgia,serif;letter-spacing:.14em}
+.sf b{font:700 13px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.16em}
 .fg{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .fg li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px}
 .fg .nm{font-size:16px;font-weight:600;line-height:1.25}
@@ -342,19 +347,38 @@ body.cbo{padding-bottom:75vh}
 </style>
 <nav class="bar" aria-label="Navegación"><div class="in"><button class="btn ghost" type="button" id="atras"><svg class="ic" aria-hidden="true"><use href="#i-izq"/></svg>Atrás</button><p id="cuenta" aria-live="polite"></p><button class="btn" type="button" id="sig"><span id="sig-t">Siguiente</span><svg class="ic" aria-hidden="true"><use href="#i-der"/></svg></button></div></nav>
 <script>
+/* Respaldo para teléfonos viejos (solo ES5): completa lo que les falta y, si la página no arranca, muestra un aviso con el detalle. */
+(function(){
+var hecho=false;window.__autodx=function(){hecho=true};
+if(!Object.fromEntries)Object.fromEntries=function(it){var o={};Array.prototype.forEach.call(Array.from?Array.from(it):it,function(p){o[p[0]]=p[1]});return o};
+if(!Array.prototype.flat)Object.defineProperty(Array.prototype,'flat',{configurable:true,writable:true,value:function(d){var r=[],k=d===undefined?1:Math.floor(Number(d));(function f(a,n){for(var i=0;i<a.length;i++){if(Array.isArray(a[i])&&n>0)f(a[i],n-1);else r.push(a[i])}})(this,k);return r}});
+if(!Array.prototype.flatMap)Object.defineProperty(Array.prototype,'flatMap',{configurable:true,writable:true,value:function(fn,t){return Array.prototype.map.call(this,fn,t).flat(1)}});
+if(window.Element&&!Element.prototype.getAnimations)Element.prototype.getAnimations=function(){return[]};
+if(window.NodeList&&!NodeList.prototype.forEach)NodeList.prototype.forEach=Array.prototype.forEach;
+function ios(){var m=/OS (\d+)_(\d+)/.exec(navigator.userAgent||'');return m?'iOS '+m[1]+'.'+m[2]:''}
+function falla(det){if(hecho)return;var p=document.getElementById('paso');if(!p||p.getAttribute('data-falla'))return;p.setAttribute('data-falla','1');
+var w='https://wa.me/523114469363?text='+encodeURIComponent('Hola, quiero hacer el autodiagnóstico.');
+p.innerHTML='<div class="fallo"><h2>No pudimos abrir el autodiagnóstico en este teléfono</h2><p class="lead">Escríbenos por WhatsApp y lo hacemos contigo.</p><a class="btn" href="'+w+'">Escribir por WhatsApp</a><p class="small">Detalle: '+String(det||'sin detalle').replace(/[<>&"]/g,'')+(ios()?' · '+ios():'')+'</p></div>';
+var b=document.querySelector('.bar');if(b)b.style.display='none'}
+window.addEventListener('error',function(e){var m=e&&e.message?e.message:'error';setTimeout(function(){falla(m)},0)});
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var p=document.getElementById('paso');if(p&&!p.children.length)falla('sin contenido')},2500)});
+})();
+</script>
+<script>
 {
 const TEL='523114469363',KEY='certeza-clasifica-v7',LIM=1400;
 const SITIO='https://keyacuevaca-dot.github.io/certeza-operativa/',CAT=SITIO+'catalogo.html';
 // copia sin nombre ni contacto (Cloudflare D1); solo la acepta desde el sitio de Certeza
 const API='https://certeza-respuestas.cuevak063.workers.dev';
 const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const nv=(v,d)=>v==null?d:v;  // lo mismo que v??d, para iPhone con iOS viejo
 const $=id=>document.getElementById(id);
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=t=>String(t??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc=t=>String(nv(t,'')).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(nv(t,'')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const wa=(t,libre)=>'https://wa.me/'+(libre?'':TEL)+'?text='+encodeURIComponent(t);
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ico=(n,c)=>`<svg class="ic${c?' '+c:''}" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
-const num=v=>{const n=parseInt(String(v??'').replace(/\D/g,''),10);return isNaN(n)?0:n};
+const num=v=>{const n=parseInt(String(nv(v,'')).replace(/\D/g,''),10);return isNaN(n)?0:n};
 const fecha=()=>new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
 
 // ---------- giro: grupos, giros que se buscan y tipo de negocio (el tipo decide las preguntas a fondo)
@@ -1622,7 +1646,7 @@ const FZ={
 };
 const fz=(k,v)=>FZ[k]&&v!=null&&FZ[k][v]?FZ[k][v]:null;
 const tiene=(a,v)=>Array.isArray(a)&&a.includes(v);
-const cotR=s=>num(s.cotsem)>0&&String(s.cierran??'').trim()!==''&&num(s.cierran)/num(s.cotsem)<.3?[2,'Cierras menos de 3 de cada 10 cotizaciones']:null;
+const cotR=s=>num(s.cotsem)>0&&String(nv(s.cierran,'')).trim()!==''&&num(s.cierran)/num(s.cotsem)<.3?[2,'Cierras menos de 3 de cada 10 cotizaciones']:null;
 const pl=(n,a,b)=>n===1?a:b;
 const GFZ={
  taller:s=>[{'Siempre':[0,''],'A veces':[2,'No siempre das orden al recibir el equipo'],'No':[3,'No das orden al recibir el equipo']}[s.orden],s.garantia==='No'?[2,'No das garantía']:null,num(s.espera)>=3?[2,num(s.espera)+' trabajos esperan refacción o pago']:null],
@@ -1633,7 +1657,7 @@ const GFZ={
  tallas:s=>[{'Por talla, color o serie':[0,''],'Solo por modelo':[2,'Llevas existencias solo por modelo'],'No las llevo':[3,'No llevas tus existencias']}[s.existe],tiene(s.fintemp,'Se guarda')?[1,'']:null],
  renta:s=>[{'Sí, exacto':[0,''],'Más o menos':[2,'Solo más o menos sabes qué tienes fuera'],'No':[3,'No sabes cuántos envases o piezas tienes fuera']}[s.fuera],s.deposito==='No'?[2,'No cobras depósito']:null,num(s.perdidos)>=5?[2,num(s.perdidos)+' se pierden o regresan dañados al mes']:null],
  rutas:s=>[{'Cuadra lo que trae contra lo que se llevó':[0,''],'Entrega el dinero y ya':[2,'El repartidor entrega el dinero sin cuadrar'],'Se anota después':[2,'La liquidación se anota después'],'No hay liquidación clara':[3,'No hay liquidación clara de la ruta']}[s.liquida],s.devol==='No'?[2,'No anotan lo que regresa']:null],
- cuotas:s=>{const p=num(s.pagan),a=num(s.atrasos),r=p>0&&String(s.atrasos??'').trim()!==''?Math.min(a,p)/p:null;return[{'Se manda solo':[0,''],'WhatsApp uno por uno':[1,''],'No se recuerda':[3,'No se le recuerda el pago a nadie']}[s.recuerda],r==null?null:r>=.2?[3,Math.round(r*100)+' % se atrasa cada mes']:r>=.1?[2,Math.round(r*100)+' % se atrasa cada mes']:[0,'']]},
+ cuotas:s=>{const p=num(s.pagan),a=num(s.atrasos),r=p>0&&String(nv(s.atrasos,'')).trim()!==''?Math.min(a,p)/p:null;return[{'Se manda solo':[0,''],'WhatsApp uno por uno':[1,''],'No se recuerda':[3,'No se le recuerda el pago a nadie']}[s.recuerda],r==null?null:r>=.2?[3,Math.round(r*100)+' % se atrasa cada mes']:r>=.1?[2,Math.round(r*100)+' % se atrasa cada mes']:[0,'']]},
  insumos:s=>[{'Sí':[0,''],'Más o menos':[2,'Solo más o menos sabes cuánto producto gastas'],'No':[3,'No sabes cuánto producto gastas por servicio']}[s.consumo],tiene(s.agenda,'No se anotan')?[2,'Las citas no se anotan']:null,num(s.faltan)>=3?[2,num(s.faltan)+' citas no llegan a la semana']:null],
  mayoreo:s=>[{'Sí':[0,''],'Más o menos':[2,'Tu lista de precios está más o menos al día'],'No tengo lista':[3,'No tienes lista de precios']}[s.lista],s.precios==='Depende del cliente'?[2,'El precio depende del cliente']:null],
  rapida:s=>[{'De memoria':[3,'Los precios se saben de memoria'],'Etiqueta':[0,''],'Lista':[1,''],'Programa':[0,'']}[s.precio],tiene(s.pierde,'No sé')?[2,'No sabes qué se pierde']:null],
@@ -1653,10 +1677,10 @@ let st={f:{},o:{},c:{},v:{}},guarda=true,tm=0,ptr=0,adv=0,retomo=false,seq=0;
 try{localStorage.setItem('__p','1');localStorage.removeItem('__p')}catch(e){guarda=false}
 const leer=()=>{if(!guarda)return null;try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}};
 const guardar=()=>{if(!guarda)return;clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},250)};
-const lleno=v=>Array.isArray(v)?v.length>0:!!String(v??'').trim();
+const lleno=v=>Array.isArray(v)?v.length>0:!!String(nv(v,'')).trim();
 const opc=x=>Array.isArray(x)?x:[x,x];
 const lab=q=>q.m||q.l.replace(/^¿/,'').replace(/[?…]$/,'').trim();
-const nLoc=()=>({'Uno':1,'Dos':2,'Tres o más':3,'No tengo local':0})[st.f.locales]??1;
+const nLoc=()=>nv(({'Uno':1,'Dos':2,'Tres o más':3,'No tengo local':0})[st.f.locales],1);
 const merch=()=>!(TIPOS[st.f.giro]||{}).sm&&st.f.existencias!=='No manejo mercancía';
 const cred=()=>lleno(st.f.credito)&&st.f.credito!=='No doy crédito';
 const solo=()=>st.f.personas==='Solo yo';
@@ -1711,7 +1735,7 @@ function fugas(s){const out=[],add=(k,n,arr)=>{const v=arr.filter(x=>Array.isArr
  out.forEach((x,i)=>{x.c=i===0&&x.lv>=2?'top':x.lv>=2?'cui':'ok'});
  return out}
 // Sus propios números (solo si los dio)
-function cifras(s){const C=[],tp=s.giro,dio=k=>String(s[k]??'').trim()!=='',n=k=>num(s[k]);
+function cifras(s){const C=[],tp=s.giro,dio=k=>String(nv(s[k],'')).trim()!=='',n=k=>num(s[k]);
  if(n('cotsem')>0&&dio('cierran')){const c=n('cotsem'),k=Math.min(n('cierran'),c),f=c-k;if(f>0)C.push({big:String(f),txt:`de tus ${c} cotizaciones de la semana no se cierran`,seg:[{v:k,l:'Se cierran',c:'g'},{v:f,l:'No se cierran',c:'w'}],nota:`A ese ritmo, en 4 semanas son ${f*4} cotizaciones sin cerrar.`})}
  if(tp==='cuotas'&&n('pagan')>0&&dio('atrasos')){const p=n('pagan'),a=Math.min(n('atrasos'),p);if(a>0)C.push({big:Math.round(a/p*100)+' %',txt:`de tus clientes se atrasa cada mes: ${a} de ${p}`,seg:[{v:p-a,l:'Al corriente',c:'g'},{v:a,l:'Se atrasan',c:'w'}]})}
  if(['cuotas','insumos','salud'].includes(tp)&&n('faltan')>0){const f=n('faltan');C.push({big:String(f),txt:pl(f,'cita no llega cada semana','citas no llegan cada semana'),nota:`A ese ritmo, en 4 semanas son ${f*4} citas.`})}
@@ -1857,7 +1881,7 @@ function qPaso(s){const q=s.q;
  return`<h2 id="pq"${s.giro&&s.sec==='p1'?' class="vh"':''}>${esc(q.l)}</h2>${h?`<p class="hint">${esc(h)}</p>`:''}${s.giro?giroHTML():opsHTML(q)}<p class="falta" id="falta" role="status"></p>`}
 function chipsHTML(q){const v=st.f[q.id],a=Array.isArray(v)?v:(v?[v]:[]),ty=q.t==='c'?'checkbox':'radio';
  return`<fieldset class="ch" data-q="${q.id}" data-c="${q.t}" aria-labelledby="ql-${q.id}">${q.o.map((x,i)=>`<label><input type="${ty}" name="${q.id}" id="${q.id}-${i}" value="${esc(x)}"${a.includes(x)?' checked':''}><span>${esc(x)}</span></label>`).join('')}</fieldset>`}
-function numHTML(q){const v=st.f[q.id]??'';return`<div class="num" data-q="${q.id}" data-c="n"><button type="button" class="nb" data-nb="${q.id}" data-d="-1" aria-label="Uno menos">−</button><input id="${q.id}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="0" value="${esc(v)}" aria-labelledby="ql-${q.id}"><button type="button" class="nb" data-nb="${q.id}" data-d="1" aria-label="Uno más">+</button>${q.u?`<span class="nu">${esc(q.u)}</span>`:''}</div>`}
+function numHTML(q){const v=nv(st.f[q.id],'');return`<div class="num" data-q="${q.id}" data-c="n"><button type="button" class="nb" data-nb="${q.id}" data-d="-1" aria-label="Uno menos">−</button><input id="${q.id}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="0" value="${esc(v)}" aria-labelledby="ql-${q.id}"><button type="button" class="nb" data-nb="${q.id}" data-d="1" aria-label="Uno más">+</button>${q.u?`<span class="nu">${esc(q.u)}</span>`:''}</div>`}
 function qbHTML(q){const om=!!st.o[q.id];
  const ctl=q.t==='n'?numHTML(q):q.t==='cb'?cbHTML(q.id):chipsHTML(q);
  const h=[q.h,q.t==='c'?'Puedes elegir varias.':''].filter(Boolean).join(' ');
@@ -2090,11 +2114,13 @@ document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
  e.preventDefault();ptr=Date.now();inp.click();inp.focus()});
 addEventListener('hashchange',()=>{if(location.hash==='#a-fondo')irP3()});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{deckAlto();barra()},120)});
-window.claude?.hot?.snapshot?.(()=>st);
+const HOT=window.claude&&window.claude.hot;
+if(HOT&&HOT.snapshot)HOT.snapshot(()=>st);
 const arranca=h=>{const g=h&&h.f?h:leer();if(g)st={f:g.f||{},o:g.o||{},c:g.c||{},v:g.v||{}};
  retomo=!!st.v.at&&st.v.at!=='giro';
- const p=pos();if(location.hash==='#a-fondo'&&['p1','res'].includes(p.s.sec)){retomo=false;irP3()}else render()};
-window.claude?.hot?.ready?window.claude.hot.ready(arranca):arranca(window.claude?.hot?.data??{});
+ const p=pos();if(location.hash==='#a-fondo'&&['p1','res'].includes(p.s.sec)){retomo=false;irP3()}else render();
+ if(window.__autodx)window.__autodx()};
+if(HOT&&HOT.ready)HOT.ready(arranca);else arranca(nv(HOT&&HOT.data,{}));
 }
 </script>
 </body>
