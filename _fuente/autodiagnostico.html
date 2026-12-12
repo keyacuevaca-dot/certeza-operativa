@@ -360,12 +360,14 @@ function falla(det){if(hecho)return;var p=document.getElementById('paso');if(!p|
 var w='https://wa.me/523114469363?text='+encodeURIComponent('Hola, quiero hacer el autodiagnóstico.');
 p.innerHTML='<div class="fallo"><h2>No pudimos abrir el autodiagnóstico en este teléfono</h2><p class="lead">Escríbenos por WhatsApp y lo hacemos contigo.</p><a class="btn" href="'+w+'">Escribir por WhatsApp</a><p class="small">Detalle: '+String(det||'sin detalle').replace(/[<>&"]/g,'')+(ios()?' · '+ios():'')+'</p></div>';
 var b=document.querySelector('.bar');if(b)b.style.display='none'}
-window.addEventListener('error',function(e){var m=e&&e.message?e.message:'error';setTimeout(function(){falla(m)},0)});
+window.addEventListener('error',function(e){var m=(e&&e.message?e.message:'error')+(e&&e.lineno?' · línea '+e.lineno:'');setTimeout(function(){falla(m)},0)});
 document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var p=document.getElementById('paso');if(p&&!p.children.length)falla('sin contenido')},2500)});
 })();
 </script>
 <script>
-{
+/* Todo va dentro de una función y no de un bloque { }: Safari de iOS 16 y anteriores no deja que las funciones
+   de un bloque global vean las variables del bloque (let/const) y truena con «Can't find variable». */
+(function(){
 const TEL='523114469363',KEY='certeza-clasifica-v7',LIM=1400;
 const SITIO='https://keyacuevaca-dot.github.io/certeza-operativa/',CAT=SITIO+'catalogo.html';
 // copia sin nombre ni contacto (Cloudflare D1); solo la acepta desde el sitio de Certeza
@@ -2121,7 +2123,7 @@ const arranca=h=>{const g=h&&h.f?h:leer();if(g)st={f:g.f||{},o:g.o||{},c:g.c||{}
  const p=pos();if(location.hash==='#a-fondo'&&['p1','res'].includes(p.s.sec)){retomo=false;irP3()}else render();
  if(window.__autodx)window.__autodx()};
 if(HOT&&HOT.ready)HOT.ready(arranca);else arranca(nv(HOT&&HOT.data,{}));
-}
+})();
 </script>
 </body>
 </html>
