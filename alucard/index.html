@@ -1437,7 +1437,7 @@ body.v-todo .bar2,body.v-todo #pager,body.v-todo #grid{display:none!important}
     <img class="hero-img" src="assets/hero-aluminio.webp" alt="" width="1600" height="716" loading="lazy" decoding="async">
     <div class="wrap hero-in">
       <h1 id="t-hero">Aluminio y herrajes <span>con precio</span></h1>
-      <p class="lead"><span id="nPre">Más de</span> <b class="n-ex" id="nEx">500</b> productos con existencias</p>
+      <p class="lead"><span id="nPre">Más de</span> <b class="n-ex" id="nEx">400</b> productos con existencias</p>
     </div>
     <div class="hero-q"><div class="wrap"><button type="button" class="hq" id="heroQ" aria-label="Buscar en el catálogo"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Busca por producto, medida o clave</span></button></div></div>
   </section>
@@ -1737,12 +1737,11 @@ VEND.forEach((c, i) => { RANK[c] = VEND.length - i; });
 T.forEach(t => { t.r = Math.max(0, ...t.v.map(v => RANK[v[1]] || 0)); });   /* v21 · «Más vendidos» con ventas reales del libro */
 const N_EX = T.reduce((s, t) => s + t.v.filter(v => v[3] > 0).length, 0), N_REM = T.reduce((s, t) => s + t.v.filter(v => v[5]).length, 0);
 /* v22 · productos con existencia + lotes y kits que se compran (cada uno es un producto del catálogo); nunca más de lo que hay */
-/* v27 · cifra de la portada declarada por Kevin (29-nov 17:27). La cuenta del catálogo sigue en nRed(). */
-const LEAD_D = ["Más de", 500];
+/* v36 · la portada vuelve a contar sola (Kevin, 12-dic): productos con existencia más lotes y kits que alcanzan, redondeado a la centena. Antes era la cifra fija «Más de 500» del 29-nov. */
 function nRed() { let nl = 0; try { nl = LT.filter(l => l.n > 0 && l.items.length).length; } catch (e) {} const N = N_EX + nl, c = Math.round(N / 100) * 100;
   if (N > c && c >= 100) return ["Más de", c, N]; if (N < c && c - N <= 20) return ["Casi", c, N]; return ["", N, N]; } { const nr = $("#nRem"); if (nr) nr.textContent = N_REM; }
 const N_PROV = T.reduce((s, t) => s + t.v.filter(v => v[5] === "P" || v[5] === "M").length, 0); try { $("#nProv").textContent = N_PROV; } catch (e) {}
-setTimeout(() => { try { { const r = LEAD_D, np = $("#nPre"); if (np) { np.textContent = r[0]; np.hidden = !r[0]; } cuenta($("#nEx"), r[1]); } cuenta($("#nRem"), N_REM); } catch (e) {} }, 250);
+setTimeout(() => { try { { const r = nRed(), np = $("#nPre"); if (np) { np.textContent = r[0]; np.hidden = !r[0]; } cuenta($("#nEx"), r[1]); } cuenta($("#nRem"), N_REM); } catch (e) {} }, 250);
 let cat = "Todo", sub = "", fin = "", q = "", rem = false, view = "fam", sortBy = "disp", shown = 0, res = [];
 
 /* ---------- pedido ---------- */
@@ -2555,7 +2554,9 @@ function tileTxt(k) {
   if (k === "materiales") { const n = T.filter(t => MATS.has(t.f.id)).length; return n + (n === 1 ? " producto" : " productos"); }
   if (k === "todo") return T.length + " productos";
   if (k === "arma") { const n = T.filter(t => t.v.some(v => STAR.has(v[1]))).length; return n + " productos ★"; }
-  if (k === "lotes") { const nl = LT.filter(l => l.k !== "kit").reduce((s, l) => s + l.n, 0), nk = LT.filter(l => l.k === "kit").reduce((s, l) => s + l.n, 0); return `${nl} lotes y ${nk} kits`; }
+  if (k === "lotes") { const nl = LT.filter(l => l.k !== "kit").reduce((s, l) => s + l.n, 0), nk = LT.filter(l => l.k === "kit").reduce((s, l) => s + l.n, 0);
+    /* v36 · singular y plural: «1 kit», «1 lote» (12-dic) */ const lo = nl + (nl === 1 ? " lote" : " lotes"), ki = nk + (nk === 1 ? " kit" : " kits");
+    return nl && nk ? lo + " y " + ki : nk ? ki : lo; }
   return "";
 }
 function head() {
