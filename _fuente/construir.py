@@ -642,6 +642,10 @@ def portada_jsonld():
 def autodiagnostico():
     with open(os.path.join(RAIZ, '_fuente', 'autodiagnostico.html'), encoding='utf-8') as f:
         html = f.read()
+    # el encabezado (menú, nombre y triángulo) es el mismo de las demás páginas: se vuelve a poner en cada armado
+    i, j = html.find('<!--cab-sitio-->'), html.find('<!--/cab-sitio-->')
+    if 0 <= i < j:
+        html = html[:i] + '<!--cab-sitio-->' + menu_simple('').replace('href="#contenido"', 'href="#paso"') + html[j:]
     with open(os.path.join(RAIZ, 'autodiagnostico.html'), 'w', encoding='utf-8') as f:
         f.write(html)
     return 'autodiagnostico.html'
