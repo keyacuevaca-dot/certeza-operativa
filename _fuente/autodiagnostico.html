@@ -1968,7 +1968,7 @@ const textoDolor=s=>s.dolor==='__otra'?String(s['dolor-otra']||'').trim():(s.dol
 
 function etapa(s){
  const ok=[
-  ['En Excel','En un programa o app','En un programa o app propio'].includes(s.registro)||(['En libreta','En distintos lugares'].includes(s.registro)&&['Siempre','Casi siempre','Sí, lo reviso','Más o menos'].includes(s.caja)),
+  ['En Excel','En un programa o app','En un programa o app propio'].includes(s.registro)||(s.registro==='En libreta'&&['Siempre','Casi siempre','Sí, lo reviso','Más o menos'].includes(s.caja)),
   s.semana==='Sí',
   ['Siempre','Sí, lo reviso'].includes(s.caja)&&['Sí','No manejo mercancía'].includes(s.existencias)&&lleno(s.credito)&&s.credito!=='Sí, pero no tengo claro cuánto'&&['Sí','A veces'].includes(s.sinti),
   s.mide==='Sí',
@@ -2062,7 +2062,7 @@ function P3(){const s=st.f,n=nLoc(),so=solo(),m=merch(),cr=cred(),tp=s.giro,E=[]
    {id:'d-personal',t:'r',l:'¿Quién decide a quién contratar?',m:'Decide contratar',o:OD},falta],5,'¿Quién decide?','t5d');
   add(A,'a','t5',[
    {id:'h-atender',t:'r',l:n?(n>1?'¿Quién atiende a los clientes en tus locales?':'¿Quién atiende a los clientes en tu local?'):'¿Quién atiende a los clientes por WhatsApp o teléfono?',m:n?'Atiende en el local':'Atiende por WhatsApp o teléfono',o:['Yo','Otra persona']},
-   {id:'h-cobrar',t:'r',l:'¿Quién cobra?',m:'Cobra',o:H},
+   {id:'h-cobrar',t:'r',l:'¿Quién cobra?',m:'Cobra',o:['Yo','Otra persona']},
    {id:'h-caja',t:'r',l:'¿Quién cuenta la caja?',m:'Cuenta la caja',o:H},
    {id:'h-facturar',t:'r',l:'¿Quién factura?',m:'Factura',o:H},
    ...(m?[{id:'h-pedir',t:'r',l:'¿Quién le pide a los proveedores?',m:'Pide a proveedores',o:H}]:[]),
@@ -2200,12 +2200,12 @@ function slidesHTML(){limpiar();const av=avance(),s=st.f,k=etapa(s),i=Math.min(k
  return S.map((h,j)=>`<article class="sl" role="group" aria-roledescription="lámina" aria-label="${j+1} de ${S.length}">${h}<footer class="sf"><b>CERTEZA OPERATIVA</b><span>${j+1} / ${S.length}</span></footer></article>`)}
 function mPaso(){const f=st.v.from,can=st.f.canal,ok=listo();
  const seg=f==='res'?'<button class="btn ghost" type="button" id="m-seguir">Seguir el cuestionario</button>':f==='cp'?'<button class="btn ghost" type="button" id="m-seguir">Seguir afinando</button>':'';
- const S=ok?slidesHTML():[];
- const fin=ok?rutaFin()+'<h3 class="dk-t">El detalle, lámina por lámina</h3>':'';
+ if(ok)limpiar();const S=[];
+ const fin=ok?rutaFin():'';
  const deck=ok?`<section class="deck" aria-label="Tu diagnóstico"><div class="track" id="track" tabindex="0" aria-label="Láminas del diagnóstico; usa las flechas para pasar">${S.join('')}</div><div class="dkn"><button class="dkb" type="button" id="dk-prev" aria-label="Lámina anterior">${ico('izq')}</button><div class="dots" id="dots">${S.map((_,j)=>`<button type="button" data-dot="${j}" aria-label="Ir a la lámina ${j+1}"${j?'':' aria-current="true"'}><i></i></button>`).join('')}</div><button class="dkb" type="button" id="dk-next" aria-label="Lámina siguiente">${ico('der')}</button></div></section>`:'<p class="lead">Para armar tu diagnóstico, primero contesta la parte 1.</p><button class="btn" type="button" id="a-p1">Ir a la parte 1</button>';
  const lead='Se abre WhatsApp con tu diagnóstico escrito.'+(can==='Llamada'?' Te llamamos a ese número.':can==='Correo'?' Por ahí te pedimos tu correo.':'');
  const copia='Guardamos una copia de tus respuestas sin tus datos, para mejorar el cuestionario.';
- return`<div class="cat-cab q-cab"><span class="tile">${ico2('check')}</span><h2 id="pq">Tu diagnóstico está listo</h2></div>${fin}${deck}
+ return`<div class="cat-cab q-cab"><span class="tile">${ico2('check')}</span><h2 id="pq">Tu diagnóstico está listo</h2></div>${fin}${ok?'':deck}
 <section class="envio" id="envio" aria-labelledby="env-t"><h3 id="env-t">Mándanoslo para revisarlo contigo</h3><p class="sd2">${lead}</p>
 <p id="m-falta" role="status"></p><div class="partes" id="partes"></div>
 <p class="priv">${ico('bien')}<span>No te pedimos nombre, teléfono ni dirección. Si hace falta, te los pedimos por WhatsApp con el aviso de privacidad.</span></p>
